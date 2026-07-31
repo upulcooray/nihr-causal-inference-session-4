@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.3.450">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Session 4 - Activity 1: Counterfactuals and chance</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Session 4</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" rel="" target="" aria-current="page">
+ <span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./case-study.html" rel="" target="">
+ <span class="menu-text">Case study</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./summary.html" rel="" target="">
+ <span class="menu-text">Summary</span></a>
+  </li>  
+</ul>
+            <div class="quarto-navbar-tools ms-auto">
+</div>
+          </div> <!-- /navcollapse -->
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+      <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./activity-1.html">Activities</a></li><li class="breadcrumb-item"><a href="./activity-1.html">1 · Counterfactuals &amp; chance</a></li></ol></nav>
+      <a class="flex-grow-1" role="button" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+      </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 4 overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./case-study.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Case study</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text">Activities</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./activity-1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">1 · Counterfactuals &amp; chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./activity-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 · Controlling confounding</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./activity-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 · Realistic policies (MTPs)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./activity-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 · Acting on pathways</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./activity-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 · Risk of bias tools</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session summary</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#where-we-left-off" id="toc-where-we-left-off" class="nav-link active" data-scroll-target="#where-we-left-off">Where we left off</a></li>
+  <li><a href="#one-person-two-sets-of-odds" id="toc-one-person-two-sets-of-odds" class="nav-link" data-scroll-target="#one-person-two-sets-of-odds">One person, two sets of odds</a></li>
+  <li><a href="#chance-enters-in-three-different-places" id="toc-chance-enters-in-three-different-places" class="nav-link" data-scroll-target="#chance-enters-in-three-different-places">Chance enters in three different places</a></li>
+  <li><a href="#why-this-forces-us-to-think-about-populations" id="toc-why-this-forces-us-to-think-about-populations" class="nav-link" data-scroll-target="#why-this-forces-us-to-think-about-populations">Why this forces us to think about populations</a></li>
+  <li><a href="#reading-the-numbers-that-come-out" id="toc-reading-the-numbers-that-come-out" class="nav-link" data-scroll-target="#reading-the-numbers-that-come-out">Reading the numbers that come out</a></li>
+  <li><a href="#what-a-confidence-interval-is-actually-telling-you" id="toc-what-a-confidence-interval-is-actually-telling-you" class="nav-link" data-scroll-target="#what-a-confidence-interval-is-actually-telling-you">What a confidence interval is actually telling you</a></li>
+  <li><a href="#the-trap-intervals-that-touch-1.00" id="toc-the-trap-intervals-that-touch-1.00" class="nav-link" data-scroll-target="#the-trap-intervals-that-touch-1.00">The trap: intervals that touch 1.00</a></li>
+  <li><a href="#optional-see-chance-at-work-in-r" id="toc-optional-see-chance-at-work-in-r" class="nav-link" data-scroll-target="#optional-see-chance-at-work-in-r">Optional: see chance at work in R</a></li>
+  <li><a href="#your-response" id="toc-your-response" class="nav-link" data-scroll-target="#your-response">Your response</a></li>
+  <li><a href="#worked-solutions" id="toc-worked-solutions" class="nav-link" data-scroll-target="#worked-solutions">Worked solutions</a></li>
+  <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Activity 1: Counterfactuals and chance</h1>
+<p class="subtitle lead">Why an outcome under an option is a probability, and how that changes what you can claim</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+</header>
+
+<div class="learning-question">
+<p><strong>Learning question:</strong> Session 3 said each person has two futures and we only see one. If we could see both, would they even be fixed?</p>
+</div>
+<section id="where-we-left-off" class="level2">
+<h2 class="anchored" data-anchor-id="where-we-left-off">Where we left off</h2>
+<p>Session 3 introduced Maya, a child with two possible futures. Under high sugary-drink intake she would have five new decayed surfaces. Under low intake she would have four. The effect for Maya was the difference, one surface.</p>
+<p>Those two numbers were presented as facts about Maya, sitting there waiting to be revealed. That was a teaching simplification, and this activity removes it.</p>
+<div class="key-idea">
+<p>Maya’s future under an option is not a fixed number. It is a <strong>chance</strong>. If she drinks a lot of sugary drinks, she might end up with six new decayed surfaces, or three, or none. The option loads the dice. It does not decide the throw.</p>
+</div>
+<p>Everything in this session follows from that one change, so it is worth being slow about it.</p>
+</section>
+<section id="one-person-two-sets-of-odds" class="level2">
+<h2 class="anchored" data-anchor-id="one-person-two-sets-of-odds">One person, two sets of odds</h2>
+<p>Meet Ana. She is 47, lives below the poverty line, and has no gum disease today.</p>
+<p>Ask the causal question about Ana. What happens to her gums over the next few years if her household stays where it is, and what happens if her income rises above the poverty line?</p>
+<p>Session 3 would have given two numbers, “yes” and “no”. Here is the honest version.</p>
+<div class="figure-frame" role="img" aria-label="Ana's two futures shown as dot arrays. If her income stays below the poverty line, about 45 in 100 versions of her develop gum disease. If her income rises above it, about 28 in 100 do. Neither future is certain." tabindex="0">
+<div class="risk-pair" id="risk-pair">
+  <div class="risk-card low">
+    <span class="risk-label">Future 1</span>
+    <h4 class="anchored">Ana's income stays below the line</h4>
+    <div class="dotgrid" data-fill="45" aria-hidden="true"></div>
+    <p class="risk-read"><b>45</b> in 100 develop gum disease</p>
+  </div>
+  <div class="risk-card high">
+    <span class="risk-label">Future 2</span>
+    <h4 class="anchored">Ana's income rises above the line</h4>
+    <div class="dotgrid" data-fill="28" aria-hidden="true"></div>
+    <p class="risk-read"><b>28</b> in 100 develop gum disease</p>
+  </div>
+</div>
+<script>
+(function () {
+  document.querySelectorAll("#risk-pair .dotgrid").forEach(function (g) {
+    var fill = parseInt(g.dataset.fill, 10), html = "";
+    for (var i = 0; i < 100; i++) {
+      html += '<span class="dot' + (i < fill ? " on" : "") + '"></span>';
+    }
+    g.innerHTML = html;
+  });
+})();
+</script>
+<p class="visual-caption">
+Illustrative figures. Each square is one imagined re-run of Ana’s life under that option.
+</p>
+</div>
+<p>There is no way to run Ana’s life 100 times. The dots are a way of picturing what a probability means: out of many people identical to Ana in every respect we care about, this is the fraction who would end up with gum disease.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+What changed, and what did not
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>What changed.</strong> Ana’s potential outcome under each option is a probability rather than a result. Her causal effect is a difference between two probabilities, 45% against 28%, which is 17 fewer cases per 100.</p>
+<p><strong>What did not change.</strong> We still only ever get to observe one of the two futures. Session 3’s central difficulty is untouched. It has simply become more honest about what the missing half looks like.</p>
+</div>
+</div>
+</section>
+<section id="chance-enters-in-three-different-places" class="level2">
+<h2 class="anchored" data-anchor-id="chance-enters-in-three-different-places">Chance enters in three different places</h2>
+<p>People often use one word, “uncertainty”, for three genuinely different things. Separating them makes the rest of the session much easier.</p>
+<div class="figure-frame" role="img" aria-label="Three sources of chance: the outcome itself is uncertain for a given person, the study only measured a sample of the population, and the intervention itself may not reach everyone." tabindex="0">
+<div class="role-grid">
+<div class="role-card chance-a">
+<p><span class="chance-num">1</span></p>
+<section id="the-outcome-is-not-settled" class="level3">
+<h3 class="anchored" data-anchor-id="the-outcome-is-not-settled">The outcome is not settled</h3>
+<p>Two people with identical income, age, diet, and health can still end up differently. Biology and life are noisy.</p>
+<p><em>So:</em> even a perfectly measured, perfectly designed study reports a <strong>risk</strong>, not a verdict about any individual.</p>
+</section>
+</div>
+<div class="role-card chance-b">
+<p><span class="chance-num">2</span></p>
+<section id="we-only-measured-some-people" class="level3">
+<h3 class="anchored" data-anchor-id="we-only-measured-some-people">We only measured some people</h3>
+<p>The study measured 13,139 adults, not the whole country. A different 13,139 people would have given slightly different answers.</p>
+<p><em>So:</em> every estimate comes with a <strong>confidence interval</strong> describing how much it might have moved.</p>
+</section>
+</div>
+<div class="role-card chance-c">
+<p><span class="chance-num">3</span></p>
+<section id="the-policy-itself-is-not-certain" class="level3">
+<h3 class="anchored" data-anchor-id="the-policy-itself-is-not-certain">The policy itself is not certain</h3>
+<p>“Reduce poverty by 25%” does not say which households are lifted. Any real programme reaches some people and misses others.</p>
+<p><em>So:</em> the intervention is itself <strong>a matter of chance</strong>, which is the whole of Activity 3.</p>
+</section>
+</div>
+</div>
+<p class="visual-caption">
+The third source is unfamiliar to most people and is the reason this session exists. Session 3 only ever considered interventions that applied to everyone with certainty.
+</p>
+</div>
+<div class="key-idea">
+<p>The third box is worth pausing on. Session 3 compared two worlds where <em>everyone</em> did the same thing: all children on high intake, all children on low intake. No real policy works like that. A poverty programme lifts some households and not others, and which ones depends on circumstances nobody controls.</p>
+<p>An intervention that applies to people with a probability rather than a certainty is called a <strong>stochastic</strong> intervention. Activity 3 shows that this is not a complication to be tolerated. It is what makes the question answerable at all.</p>
+</div>
+</section>
+<section id="why-this-forces-us-to-think-about-populations" class="level2">
+<h2 class="anchored" data-anchor-id="why-this-forces-us-to-think-about-populations">Why this forces us to think about populations</h2>
+<p>Ana’s own effect, 45% against 28%, is not knowable. We cannot re-run her life, and we cannot even observe one of her two probabilities, because a probability is not something a single person displays. Ana either gets gum disease or she does not.</p>
+<p>So we ask the question of a group instead.</p>
+<div class="figure-frame" role="img" aria-label="An individual gives a single yes or no outcome, from which no probability can be read. A group of similar people gives a proportion, which estimates the underlying chance." tabindex="0">
+<div class="scale-up">
+  <div class="su-panel">
+    <h4 class="anchored">One person</h4>
+    <div class="su-person">?</div>
+    <p>Ana either develops gum disease or she does not. One yes or no. No probability is visible in it.</p>
+    <span class="su-verdict bad">Cannot estimate a chance</span>
+  </div>
+  <div class="su-arrow" aria-hidden="true">➞</div>
+  <div class="su-panel">
+    <h4 class="anchored">Many similar people</h4>
+    <div class="su-crowd" aria-hidden="true"></div>
+    <p>Among people who share Ana's age, health, and circumstances, count how many develop gum disease.</p>
+    <span class="su-verdict good">The proportion estimates the chance</span>
+  </div>
+</div>
+<script>
+(function () {
+  var c = document.querySelector(".su-crowd");
+  if (!c) return;
+  var html = "", on = [2,5,6,9,13,15,18,21,22,26,29,31,34,37,40,43];
+  for (var i = 0; i < 45; i++) {
+    html += '<span class="su-dot' + (on.indexOf(i) > -1 ? " on" : "") + '"></span>';
+  }
+  c.innerHTML = html;
+})();
+</script>
+<p class="visual-caption">
+This is the same move Session 3 made when it gave up on individual effects. Probability is the reason the move is necessary rather than merely convenient.
+</p>
+</div>
+<div class="callout callout-style-simple callout-important">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>This has a consequence that matters when you talk to clinicians and policymakers. A study reporting that reducing poverty would prevent 5.4 million cases of gum disease is <strong>not</strong> saying that any particular person would be spared. It is saying that the disease level across the population would sit lower. Those are different claims, and only the second one is supported.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="reading-the-numbers-that-come-out" class="level2">
+<h2 class="anchored" data-anchor-id="reading-the-numbers-that-come-out">Reading the numbers that come out</h2>
+<p>Once outcomes are chances, results get reported in three ways. All three appear in the poverty study, and each answers a different question.</p>
+<div class="figure-frame" role="img" aria-label="Three ways of reporting: prevalence under each option, the difference between them, and the ratio of one to the other." tabindex="0">
+<div class="report-grid">
+<section id="prevalence" class="level3 report-card">
+<h3 class="anchored" data-anchor-id="prevalence">Prevalence</h3>
+<p><span class="report-eg">33.0% and 17.3%</span></p>
+<p>The chance of the outcome under each option, on its own.</p>
+<p><strong>Answers:</strong> how common is this?</p>
+</section>
+<section id="difference" class="level3 report-card">
+<h3 class="anchored" data-anchor-id="difference">Difference</h3>
+<p><span class="report-eg">15.7 per 100</span></p>
+<p>One prevalence minus the other.</p>
+<p><strong>Answers:</strong> how many cases would change? This is the number that scales up to a population.</p>
+</section>
+<section id="ratio" class="level3 report-card">
+<h3 class="anchored" data-anchor-id="ratio">Ratio</h3>
+<p><span class="report-eg">0.88</span></p>
+<p>One prevalence divided by the other.</p>
+<p><strong>Answers:</strong> how much less common, proportionally? Travels better between populations with different baseline levels.</p>
+</section>
+</div>
+<p class="visual-caption">
+The first two figures are the real observed prevalences of gum disease below and above the relative poverty line <span class="citation" data-cites="cooray2025poverty">(<a href="#ref-cooray2025poverty" role="doc-biblioref">Cooray et al. 2025</a>)</span>. The ratio shown is the study’s estimated effect of a 50% relative poverty reduction.
+</p>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="A ratio alone can mislead">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+A ratio alone can mislead
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A prevalence ratio of 0.50 sounds impressive. If the outcome affects 2 people per 100, halving it prevents 1 case per 100. If it affects 40 per 100, halving it prevents 20.</p>
+<p>Always ask for the difference alongside the ratio. The poverty study reports both, which is why it can translate a ratio of 0.88 into 5.4 million cases.</p>
+</div>
+</div>
+</section>
+<section id="what-a-confidence-interval-is-actually-telling-you" class="level2">
+<h2 class="anchored" data-anchor-id="what-a-confidence-interval-is-actually-telling-you">What a confidence interval is actually telling you</h2>
+<p>The second source of chance, the fact that we measured a sample, is why every result in the study carries a range. Those ranges are widely misread, so here is what they mean.</p>
+<p>Imagine the study could be repeated many times, each time on a fresh sample of 13,139 adults from the same population. Each repeat gives a slightly different estimate and a slightly different interval.</p>
+<div class="figure-frame" role="img" aria-label="Twenty simulated repeats of the same study. Each produces an estimate and an interval. Most intervals contain the true value, and a few miss it. Some intervals cross the no-effect line even though the true effect is real." tabindex="0">
+<div class="anim-box" id="ci-anim">
+  <div class="std-head">
+    <p class="std-stage-title" id="ci-title">Repeat the same study 20 times</p>
+  </div>
+
+  <div class="ci-legend">
+    <span><span class="lg-swatch" style="background:#2f7d67"></span> interval contains the truth</span>
+    <span><span class="lg-swatch" style="background:#b4443a"></span> interval misses the truth</span>
+    <span><span class="lg-swatch" style="background:#b46f18"></span> interval crosses "no effect"</span>
+  </div>
+
+  <div class="ci-plot" id="ci-plot"></div>
+
+  <p class="std-desc" id="ci-desc" aria-live="polite"></p>
+
+  <div class="anim-controls">
+    <button type="button" id="ci-add">Run one more study ▶</button>
+    <button type="button" id="ci-all">Run all 20</button>
+    <button type="button" class="ghost" id="ci-reset">↻ Start again</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById("ci-anim");
+  if (!root || root.dataset.ready === "1") return;
+  root.dataset.ready = "1";
+
+  var TRUTH = 0.88, N = 20;
+  var plot = root.querySelector("#ci-plot");
+  var desc = root.querySelector("#ci-desc");
+  var shown = 0;
+
+  // Fixed, pre-drawn results so the lesson is identical for every participant.
+  var studies = [
+    [0.88,0.81,0.96],[0.85,0.78,0.93],[0.91,0.84,0.99],[0.87,0.80,0.95],
+    [0.93,0.86,1.01],[0.84,0.77,0.92],[0.89,0.82,0.97],[0.94,0.87,1.02],
+    [0.86,0.79,0.94],[0.90,0.83,0.98],[0.82,0.75,0.90],[0.94,0.87,1.02],
+    [0.88,0.81,0.96],[0.92,0.85,1.00],[0.87,0.80,0.95],[0.83,0.76,0.91],
+    [0.97,0.90,1.05],[0.90,0.83,0.98],[0.86,0.79,0.94],[0.93,0.86,1.01]
+  ];
+
+  var LO = 0.70, HI = 1.15;
+  function pct(v) { return ((v - LO) / (HI - LO)) * 100; }
+
+  function rowHTML(s, i) {
+    var miss = (TRUTH < s[1] || TRUTH > s[2]);
+    var crosses = (s[1] <= 1 && s[2] >= 1);
+    var cls = miss ? "miss" : (crosses ? "cross" : "ok");
+    return '<div class="ci-row ' + cls + '">' +
+      '<span class="ci-n">' + (i + 1) + '</span>' +
+      '<span class="ci-track">' +
+        '<span class="ci-bar" style="left:' + pct(s[1]) + '%;width:' +
+          (pct(s[2]) - pct(s[1])) + '%"></span>' +
+        '<span class="ci-pt" style="left:' + pct(s[0]) + '%"></span>' +
+      '</span>' +
+      '<span class="ci-val">' + s[0].toFixed(2) + '</span></div>';
+  }
+
+  function render() {
+    var rows = "";
+    for (var i = 0; i < shown; i++) rows += rowHTML(studies[i], i);
+    plot.innerHTML =
+      '<div class="ci-axis">' +
+        '<span class="ci-ref truth" style="left:' + pct(TRUTH) + '%"><i></i>true effect 0.88</span>' +
+        '<span class="ci-ref null" style="left:' + pct(1) + '%"><i></i>no effect 1.00</span>' +
+      '</div>' + rows;
+
+    var miss = 0, cross = 0;
+    for (var j = 0; j < shown; j++) {
+      if (TRUTH < studies[j][1] || TRUTH > studies[j][2]) miss++;
+      if (studies[j][1] <= 1 && studies[j][2] >= 1) cross++;
+    }
+    if (shown === 0) {
+      desc.innerHTML = "Press the button to run the first study.";
+    } else if (shown < N) {
+      desc.innerHTML = "<b>" + shown + "</b> studies run. <b>" + (shown - miss) +
+        "</b> intervals contain the true value of 0.88. <b>" + cross +
+        "</b> cross the no-effect line.";
+    } else {
+      desc.innerHTML = "All 20 studies run. <b>" + (N - miss) + " of 20</b> intervals contain " +
+        "the true value, which is what \"95% confidence\" means in practice. " +
+        "<b>" + cross + "</b> of them cross the no-effect line of 1.00, " +
+        "even though the effect is real in every single one of these studies.";
+    }
+    root.querySelector("#ci-title").textContent =
+      "Repeat the same study 20 times (" + shown + " of " + N + " shown)";
+  }
+
+  root.querySelector("#ci-add").addEventListener("click", function () {
+    if (shown < N) { shown++; render(); }
+  });
+  root.querySelector("#ci-all").addEventListener("click", function () {
+    shown = N; render();
+  });
+  root.querySelector("#ci-reset").addEventListener("click", function () {
+    shown = 0; render();
+  });
+
+  render();
+})();
+</script>
+<p class="visual-caption">
+A simulation in which the true prevalence ratio is 0.88 in every repeat. The variation comes entirely from which people happened to be sampled.
+</p>
+</div>
+<div class="key-idea">
+<p>A 95% confidence interval is a statement about <strong>the method</strong>, not about the particular study in front of you. If you used this method repeatedly, about 95 intervals in every 100 would contain the true value. You never know whether yours is one of them.</p>
+</div>
+</section>
+<section id="the-trap-intervals-that-touch-1.00" class="level2">
+<h2 class="anchored" data-anchor-id="the-trap-intervals-that-touch-1.00">The trap: intervals that touch 1.00</h2>
+<p>Look back at the case study table. Under a 50% reduction in <em>absolute</em> poverty, the interval for untreated decay was 0.93 to 1.01. It crosses 1.00.</p>
+<p>People routinely describe such a result as “no effect” or “not significant, so nothing there”. Both readings are wrong, and the animation above shows why. Several of those 20 studies crossed 1.00 despite the effect being real in every one of them.</p>
+<div class="figure-frame" role="img" aria-label="Three statements about an interval crossing one: two are wrong and one is correct." tabindex="0">
+<div class="verdict-list">
+<div class="verdict-row wrong">
+<p><span class="verdict-tag">Wrong</span> “Poverty reduction has no effect on untreated decay.” <small>The study did not find an absence of effect. It failed to rule one out.</small></p>
+</div>
+<div class="verdict-row wrong">
+<p><span class="verdict-tag">Wrong</span> “The result was not significant, so we should ignore it.” <small>The estimate is still 0.97, and the interval leans towards benefit. Discarding it throws away real information.</small></p>
+</div>
+<div class="verdict-row right">
+<p><span class="verdict-tag">Correct</span> “The best estimate is a 3% reduction, and the data are compatible with anything from a 7% reduction to a 1% increase.” <small>States the estimate, states the range, claims nothing more.</small></p>
+</div>
+</div>
+<p class="visual-caption">
+Report the estimate and its range. The question “is it significant” replaces a useful answer with a worse one.
+</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Why the absolute-poverty intervals were wide and the relative-poverty ones were not">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Why the absolute-poverty intervals were wide and the relative-poverty ones were not
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Only about a fifth of the sample was below the absolute poverty line, and a 50% reduction moves half of those. The intervention therefore touched roughly one person in ten, so there was limited information about its effect and the interval was wide.</p>
+<p>The relative poverty line sits higher and covers many more people, so the same percentage reduction moved many more of them. More movement means a more precisely estimated effect. This is a point about how much the policy did, not about how harmful each kind of poverty is. Activity 3 develops it.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="optional-see-chance-at-work-in-r" class="level2">
+<h2 class="anchored" data-anchor-id="optional-see-chance-at-work-in-r">Optional: see chance at work in R</h2>
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Two new things appear here. <code>rbinom()</code> flips weighted coins, and <code>quantile()</code> finds the values that cut off the middle 95% of a set of numbers. Everything else you have used before.</p>
+</div>
+</div>
+</div>
+<p class="code-purpose">
+First: the same underlying risk produces different results every time.
+</p>
+<section id="line-by-line" class="level4 code-explainer">
+<h4 class="anchored" data-anchor-id="line-by-line">Line by line</h4>
+<div class="code-walk">
+  <div class="code-walk-row">
+    <span class="cw-num">1</span>
+    <span class="cw-code">rbinom(1, 200, 0.45)</span>
+    <span class="cw-plain"><strong>One study.</strong> Take 200 people whose true chance of gum disease is 45%, and count how many get it.</span>
+  </div>
+  <div class="code-walk-row">
+    <span class="cw-num">2</span>
+    <span class="cw-code">replicate(8, ...)</span>
+    <span class="cw-plain"><strong>Eight studies.</strong> Do exactly the same thing eight times. Nothing about the population changes between runs.</span>
+  </div>
+  <div class="code-walk-row">
+    <span class="cw-num">3</span>
+    <span class="cw-code">/ 200</span>
+    <span class="cw-plain">Turn each count into a percentage so the eight answers can be compared.</span>
+  </div>
+</div>
+</section>
+<div class="cell">
+<details>
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">4</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Eight identical studies of 200 people, all with a true risk of 45%</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>counts <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">8</span>, <span class="fu">rbinom</span>(<span class="dv">1</span>, <span class="at">size =</span> <span class="dv">200</span>, <span class="at">prob =</span> <span class="fl">0.45</span>))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> counts <span class="sc">/</span> <span class="dv">200</span>, <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 40.5 46.5 48.5 56.5 46.5 40.0 47.0 52.5</code></pre>
+</div>
+</div>
+<p>Eight studies of the same population, and eight different answers. Nothing was measured wrongly and nothing was biased. This is source of chance number two.</p>
+<p class="code-purpose">
+Second: how often does a 95% interval actually contain the truth?
+</p>
+<div class="cell">
+<details>
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">11</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>truth <span class="ot">&lt;-</span> <span class="fl">0.45</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>hits <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">2000</span>, {</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, <span class="dv">200</span>, truth)          <span class="co"># run one study</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> x <span class="sc">/</span> <span class="dv">200</span>                        <span class="co"># its estimate</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">/</span> <span class="dv">200</span>)       <span class="co"># how much estimates like this bounce around</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  lower <span class="ot">&lt;-</span> p <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  upper <span class="ot">&lt;-</span> p <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  truth <span class="sc">&gt;=</span> lower <span class="sc">&amp;</span> truth <span class="sc">&lt;=</span> upper     <span class="co"># did this interval catch the truth?</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(hits), <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 94.2</code></pre>
+</div>
+</div>
+<p>Close to 95, which is exactly what the label promises. The interval is a property of the procedure repeated many times, not a probability attached to your one result.</p>
+</section>
+<section id="your-response" class="level2">
+<h2 class="anchored" data-anchor-id="your-response">Your response</h2>
+<div class="activity-card" data-activity-id="s4-a1" data-activity-title="Activity 1: Counterfactuals and chance">
+<section id="task-1-rewrite-a-certainty-as-a-chance" class="level3">
+<h3 class="anchored" data-anchor-id="task-1-rewrite-a-certainty-as-a-chance">Task 1 — Rewrite a certainty as a chance</h3>
+<p>Take an exposure and outcome from your own work. Write one sentence describing a single person’s two futures the way Session 3 would have, as fixed results. Then rewrite it the way this activity would, as two chances.</p>
+<p><label for="a1-two"><strong>Your two versions</strong></label></p>
+<textarea id="a1-two" rows="5" class="note-box" placeholder="Session 3 version: If this person ... they would ... Session 4 version: If this person ... their chance of ... would be ... rather than ..."></textarea>
+</section>
+<section id="task-2-locate-the-three-sources-of-chance" class="level3">
+<h3 class="anchored" data-anchor-id="task-2-locate-the-three-sources-of-chance">Task 2 — Locate the three sources of chance</h3>
+<p>For that same study, describe each of the three sources of chance from the grid above. For the third one, say honestly whether the intervention you have in mind would reach everyone, and if not, who it would miss.</p>
+<p><label for="a1-three"><strong>Your three sources</strong></label></p>
+<textarea id="a1-three" rows="6" class="note-box" placeholder="1. The outcome itself is uncertain because ... 2. We only sampled ... 3. The intervention would reach ... and would miss ..."></textarea>
+</section>
+<section id="task-3-interpret-an-interval-that-crosses-1.00" class="level3">
+<h3 class="anchored" data-anchor-id="task-3-interpret-an-interval-that-crosses-1.00">Task 3 — Interpret an interval that crosses 1.00</h3>
+<p>A study reports a prevalence ratio of 0.93 with an interval from 0.84 to 1.03. Write the correct one-sentence interpretation, then write down the incorrect interpretation you think a colleague is most likely to offer.</p>
+<p><label for="a1-ci"><strong>Your two interpretations</strong></label></p>
+<textarea id="a1-ci" rows="4" class="note-box" placeholder="Correct: The best estimate is ... and the data are compatible with ... Likely misreading: ..."></textarea>
+</section>
+<section id="task-4-choose-a-scale-and-defend-it" class="level3">
+<h3 class="anchored" data-anchor-id="task-4-choose-a-scale-and-defend-it">Task 4 — Choose a scale and defend it</h3>
+<p>You are presenting to a health minister who must decide whether to fund a programme. Would you lead with the prevalence ratio or the prevalence difference? Give one reason, and name one thing your chosen scale hides.</p>
+<p><label for="a1-scale"><strong>Your choice and its blind spot</strong></label></p>
+<textarea id="a1-scale" rows="4" class="note-box" placeholder="I would lead with ... because ... What it hides is ..."></textarea>
+<button type="button" class="btn btn-primary submit-activity-response">
+Send Activity 1 response
+</button>
+</section>
+</div>
+</section>
+<section id="worked-solutions" class="level2">
+<h2 class="anchored" data-anchor-id="worked-solutions">Worked solutions</h2>
+<div class="callout callout-style-default callout-tip callout-titled" title="Show worked solution — Task 1">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show worked solution — Task 1
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A good pair looks like this.</p>
+<p><em>Session 3 version:</em> “If this adult kept smoking, they would lose four teeth by age 70. If they quit, they would lose two.”</p>
+<p><em>Session 4 version:</em> “If this adult kept smoking, their chance of losing four or more teeth by 70 would be about 40%. If they quit, it would be about 22%.”</p>
+<p>The second version is weaker as a promise and stronger as a claim, because it is the one the evidence can actually support. Notice that the effect for this person is now a difference between two chances, and that no observation of this person can ever reveal either of them.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Show worked solution — Task 2">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show worked solution — Task 2
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The first two are usually straightforward. The third is the one worth thinking hard about.</p>
+<p>Almost no public health intervention reaches everyone it is aimed at. Screening programmes have uptake rates. Water fluoridation misses households on tank water. Tax changes are absorbed differently across households. If your analysis assumed the intervention applied to everyone, your estimate answers a question about a policy that could not be delivered.</p>
+<p>Naming who would be missed is the first step towards Activity 3, which shows how to build that fact into the question rather than apologise for it in the discussion section.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Show worked solution — Task 3">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show worked solution — Task 3
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Correct.</strong> The best estimate is a 7% reduction in prevalence, and the data are compatible with anything between a 16% reduction and a 3% increase.</p>
+<p><strong>Likely misreading.</strong> “The association was not statistically significant, so there is no effect.” This treats a failure to rule out no-effect as a demonstration of no-effect. An interval from 0.84 to 1.03 is far more compatible with benefit than with harm, and describing it as a null result discards that.</p>
+<p>A second common misreading is “there is a 95% probability the true value lies between 0.84 and 1.03”. The 95% belongs to the method across many repeats, not to this interval.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Show worked solution — Task 4">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show worked solution — Task 4
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Either choice can be defended, provided the blind spot is named.</p>
+<p><strong>The difference</strong> is usually the right lead for a funding decision, because it converts directly into the number of cases prevented and can be set against the cost. Its blind spot is that it depends on the baseline level of disease in your population, so it does not transfer to a setting where the outcome is much rarer or much more common. That is the transportability problem from Session 3.</p>
+<p><strong>The ratio</strong> is the right lead when comparing across populations or against other interventions, because it is more stable when baseline levels differ. Its blind spot is that it says nothing about how many people are affected. A 40% reduction in a condition affecting 1 person in 1,000 is a smaller achievement than a 5% reduction in one affecting half the population.</p>
+<p>The strongest answer notes that the poverty study reports both, and that the 5.4 million figure is what makes the 0.88 meaningful to a minister.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Coming next">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Coming next
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="./activity-2.html">Activity 2</a> returns to the practical problem. Poor and non-poor adults differ in ways that affect their teeth, so the observed gap is not the effect of poverty. There are three standard ways to fix that, and it is worth knowing why they are the same idea in different clothing.</p>
+</div>
+</div>
+
+
+</section>
+<section id="bibliography" class="level1 unnumbered">
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-cooray2025poverty" class="csl-entry" role="listitem">
+Cooray, Upul, Ankur Singh, Jun Aida, Georgios Tsakos, and Marco A. Peres. 2025. <span>“Impact of Poverty Reduction on Oral Health Outcomes Among <span>US</span> Adults.”</span> <em>Journal of Dental Research</em>. <a href="https://doi.org/10.1177/00220345251323183">https://doi.org/10.1177/00220345251323183</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<script src="forms-config.js"></script>
+<script src="forms.js"></script>
+<script>
+  document.querySelectorAll(".cell > details > summary").forEach((summary) => {
+    if (summary.textContent.trim() === "Code") {
+      summary.textContent = "Show R code";
+    }
+  });
+</script>
+
+
+
+</body></html>

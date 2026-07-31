@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.3.450">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Session 4 - Activity 2: Three ways to control confounding</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Session 4</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" rel="" target="" aria-current="page">
+ <span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./case-study.html" rel="" target="">
+ <span class="menu-text">Case study</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./summary.html" rel="" target="">
+ <span class="menu-text">Summary</span></a>
+  </li>  
+</ul>
+            <div class="quarto-navbar-tools ms-auto">
+</div>
+          </div> <!-- /navcollapse -->
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+      <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./activity-1.html">Activities</a></li><li class="breadcrumb-item"><a href="./activity-2.html">2 · Controlling confounding</a></li></ol></nav>
+      <a class="flex-grow-1" role="button" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+      </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 4 overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./case-study.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Case study</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text">Activities</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./activity-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 · Counterfactuals &amp; chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./activity-2.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">2 · Controlling confounding</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./activity-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 · Realistic policies (MTPs)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./activity-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 · Acting on pathways</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./activity-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 · Risk of bias tools</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session summary</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-gap-we-have-to-explain" id="toc-the-gap-we-have-to-explain" class="nav-link active" data-scroll-target="#the-gap-we-have-to-explain">The gap we have to explain</a></li>
+  <li><a href="#three-roads-to-the-same-destination" id="toc-three-roads-to-the-same-destination" class="nav-link" data-scroll-target="#three-roads-to-the-same-destination">Three roads to the same destination</a></li>
+  <li><a href="#road-1-regression" id="toc-road-1-regression" class="nav-link" data-scroll-target="#road-1-regression">Road 1: regression</a></li>
+  <li><a href="#road-2-weighting" id="toc-road-2-weighting" class="nav-link" data-scroll-target="#road-2-weighting">Road 2: weighting</a></li>
+  <li><a href="#road-3-standardisation" id="toc-road-3-standardisation" class="nav-link" data-scroll-target="#road-3-standardisation">Road 3: standardisation</a></li>
+  <li><a href="#the-three-roads-compared" id="toc-the-three-roads-compared" class="nav-link" data-scroll-target="#the-three-roads-compared">The three roads compared</a></li>
+  <li><a href="#what-none-of-the-three-roads-can-do-for-you" id="toc-what-none-of-the-three-roads-can-do-for-you" class="nav-link" data-scroll-target="#what-none-of-the-three-roads-can-do-for-you">What none of the three roads can do for you</a></li>
+  <li><a href="#optional-all-three-roads-in-r" id="toc-optional-all-three-roads-in-r" class="nav-link" data-scroll-target="#optional-all-three-roads-in-r">Optional: all three roads in R</a></li>
+  <li><a href="#your-response" id="toc-your-response" class="nav-link" data-scroll-target="#your-response">Your response</a></li>
+  <li><a href="#worked-solutions" id="toc-worked-solutions" class="nav-link" data-scroll-target="#worked-solutions">Worked solutions</a></li>
+  <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Activity 2: Three ways to control confounding</h1>
+<p class="subtitle lead">Regression, weighting, and standardisation, and why they answer the same question</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+</header>
+
+<div class="learning-question">
+<p><strong>Learning question:</strong> Adults in poverty have twice as much gum disease. How much of that is poverty, and how much is everything else that comes with it?</p>
+</div>
+<section id="the-gap-we-have-to-explain" class="level2">
+<h2 class="anchored" data-anchor-id="the-gap-we-have-to-explain">The gap we have to explain</h2>
+<p>In the teaching dataset, gum disease is far more common among adults below the poverty line.</p>
+<div class="figure-frame" role="img" aria-label="In the teaching data, 51.4 percent of adults below the poverty line have gum disease compared with 24.3 percent above it, a difference of 27.2 per 100." tabindex="0">
+<div class="contrast-strip">
+<div class="estimate-box naive">
+<p><span class="big">51.4%</span> <span class="lab">below the poverty line (n = 484)</span></p>
+</div>
+<div class="contrast-symbol">
+<p>−</p>
+</div>
+<div class="estimate-box">
+<p><span class="big">24.3%</span> <span class="lab">above the poverty line (n = 2,516)</span></p>
+</div>
+</div>
+<p class="visual-caption">
+A gap of 27.2 cases per 100 people, or a prevalence ratio of 2.12. Teaching data.
+</p>
+</div>
+<p>Session 3 taught us not to call this the effect of poverty, and the reason is visible in one table.</p>
+<div class="figure-frame" role="img" aria-label="The two groups differ in the confounders. Adults below the poverty line are twice as likely to have a long-term health condition and much less likely to be married. Their average age is the same." tabindex="0">
+
+<div class="table-scroll">
+
+<table class="balance-table table" data-quarto-postprocess="true">
+<caption>Are the two groups comparable?</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Characteristic</th>
+<th data-quarto-table-cell-role="th" scope="col">Below the line</th>
+<th data-quarto-table-cell-role="th" scope="col">Above the line</th>
+<th data-quarto-table-cell-role="th" scope="col">Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">Average age</td>
+<td>49.8</td>
+<td>49.9</td>
+<td class="ok">Balanced</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row">Long-term health condition</td>
+<td>27.9%</td>
+<td>13.6%</td>
+<td class="bad">Twice as common</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">Married or with a partner</td>
+<td>40.3%</td>
+<td>63.3%</td>
+<td class="bad">Much less common</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+<p class="visual-caption">
+The groups are not fair substitutes for each other. A long-term condition makes gum disease more likely on its own, so part of the 27.2 gap belongs to illness rather than to income.
+</p>
+</div>
+<div class="key-idea">
+<p>The two groups fail Session 3’s swap test. If you swapped them over, you would not get the same answer, because one group is sicker and more often living alone regardless of income.</p>
+<p>This activity fixes that. It does so three times, in three different ways, and the interesting part is that all three give the same answer.</p>
+</div>
+</section>
+<section id="three-roads-to-the-same-destination" class="level2">
+<h2 class="anchored" data-anchor-id="three-roads-to-the-same-destination">Three roads to the same destination</h2>
+<p>Everyone who works with observational data uses one of these three. They look completely different in a methods section and they are solving one problem.</p>
+<div class="figure-frame" role="img" aria-label="Three approaches: regression puts the confounders in the outcome model, weighting rebuilds a balanced population, and standardisation predicts everyone under both options. All three arrive at a fair comparison." tabindex="0">
+<div class="roads-grid">
+<div class="road-card r1">
+<p><span class="road-num">Road 1</span></p>
+<section id="regression" class="level3">
+<h3 class="anchored" data-anchor-id="regression">Regression</h3>
+<p><strong>Adjust the outcome.</strong></p>
+<p>Build one model of gum disease that includes income <em>and</em> the confounders, then read off the income part.</p>
+<p><span class="road-motto">“Compare like with like.”</span></p>
+</section>
+</div>
+<div class="road-card r2">
+<p><span class="road-num">Road 2</span></p>
+<section id="weighting" class="level3">
+<h3 class="anchored" data-anchor-id="weighting">Weighting</h3>
+<p><strong>Adjust the population.</strong></p>
+<p>Give people different importance so that the two groups end up looking alike, then compare the two groups directly.</p>
+<p><span class="road-motto">“Rebuild a fair sample.”</span></p>
+</section>
+</div>
+<div class="road-card r3">
+<p><span class="road-num">Road 3</span></p>
+<section id="standardisation" class="level3">
+<h3 class="anchored" data-anchor-id="standardisation">Standardisation</h3>
+<p><strong>Adjust by prediction.</strong></p>
+<p>Take everybody, work out their risk under each option, and average.</p>
+<p><span class="road-motto">“Same people, both worlds.”</span></p>
+</section>
+</div>
+</div>
+<p class="visual-caption">
+Road 3 is the method from Session 3 Activity 4. You already know one of the three.
+</p>
+</div>
+</section>
+<section id="road-1-regression" class="level2">
+<h2 class="anchored" data-anchor-id="road-1-regression">Road 1: regression</h2>
+<p>This is the most familiar. Put the confounders into the model alongside the exposure and read the number attached to the exposure.</p>
+<p>The intuition is that the model compares poor and non-poor people <strong>who are alike on the confounders</strong>. Among people of the same age, same health status, and same marital status, what is left of the income gap?</p>
+<div class="figure-frame" role="img" aria-label="Regression compares poor and non-poor people within strata defined by the confounders, then combines the within-stratum comparisons." tabindex="0">
+<div class="strata-viz">
+  <div class="strata-row">
+    <span class="strata-lab">Healthy,<br>with partner</span>
+    <span class="strata-cell poor">poor</span>
+    <span class="strata-vs">vs</span>
+    <span class="strata-cell rich">not poor</span>
+    <span class="strata-note">compare within</span>
+  </div>
+  <div class="strata-row">
+    <span class="strata-lab">Healthy,<br>alone</span>
+    <span class="strata-cell poor">poor</span>
+    <span class="strata-vs">vs</span>
+    <span class="strata-cell rich">not poor</span>
+    <span class="strata-note">compare within</span>
+  </div>
+  <div class="strata-row">
+    <span class="strata-lab">Condition,<br>with partner</span>
+    <span class="strata-cell poor">poor</span>
+    <span class="strata-vs">vs</span>
+    <span class="strata-cell rich">not poor</span>
+    <span class="strata-note">compare within</span>
+  </div>
+  <div class="strata-row">
+    <span class="strata-lab">Condition,<br>alone</span>
+    <span class="strata-cell poor">poor</span>
+    <span class="strata-vs">vs</span>
+    <span class="strata-cell rich">not poor</span>
+    <span class="strata-note">compare within</span>
+  </div>
+  <div class="strata-sum">Combine the four comparisons into one number</div>
+</div>
+<p class="visual-caption">
+Within each box the two groups are alike on the confounders, so the comparison inside a box is fair. Regression does this and pools the results.
+</p>
+</div>
+<p>It works, and it has two problems that matter.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Problem 1: the number you get may not be the number you want">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Problem 1: the number you get may not be the number you want
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Fit a logistic model to the teaching data and the coefficient for poverty gives an <strong>odds ratio of 2.75</strong>.</p>
+<p>An odds ratio is not a risk ratio, and it is not a difference in prevalence. It cannot be multiplied by a population to give cases averted. When the outcome is common, as gum disease is, an odds ratio is much further from 1.0 than the risk ratio and routinely gets misreported as one.</p>
+<p>Roads 2 and 3 hand you a prevalence directly, which is why the poverty study used them.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Problem 2: it answers a slightly different question">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Problem 2: it answers a slightly different question
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The regression coefficient describes the effect <strong>within</strong> groups of people who share the same age, health status, and marital status. The policy question asks what would happen to <strong>the whole population</strong> if income changed.</p>
+<p>Those two coincide only when the effect of income is identical in every subgroup. If poverty harms people with a long-term condition more than it harms others, the two questions have different answers, and only the population one is relevant to a health minister.</p>
+</div>
+</div>
+</section>
+<section id="road-2-weighting" class="level2">
+<h2 class="anchored" data-anchor-id="road-2-weighting">Road 2: weighting</h2>
+<p>This road leaves the outcome alone and repairs the population instead.</p>
+<div class="key-idea">
+<p>The problem is that people with a long-term condition are over-represented among the poor and under-represented among the not-poor. So count each person by how <strong>unusual</strong> it is for someone like them to be in the group they are in.</p>
+<p>A person with a long-term condition who is not poor is unusual, so they stand in for many people like themselves. A person with a long-term condition who is poor is common, so they stand in for fewer.</p>
+</div>
+<p>Step through it below.</p>
+<div class="anim-box ipw-anim" id="ipw-anim">
+  <div class="std-head">
+    <p class="std-stage-title" id="ipw-title">Step 1 of 5</p>
+    <div class="std-stepdots" id="ipw-dots" aria-hidden="true"></div>
+  </div>
+
+  <div class="std-legend">
+    <span><span class="lg-swatch" style="background:#b4443a"></span> long-term condition</span>
+    <span><span class="lg-swatch" style="background:#7fa8ae"></span> no condition</span>
+  </div>
+
+  <div class="std-stage" id="ipw-stage"></div>
+  <div class="std-readout" id="ipw-readout"></div>
+  <p class="std-desc" id="ipw-desc" aria-live="polite"></p>
+
+  <div class="anim-controls">
+    <button type="button" class="ghost" id="ipw-prev">◀ Back</button>
+    <button type="button" id="ipw-play">▶ Play</button>
+    <button type="button" id="ipw-next">Next ▶</button>
+    <button type="button" class="ghost" id="ipw-restart">↻ Restart</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById("ipw-anim");
+  if (!root || root.dataset.ready === "1") return;
+  root.dataset.ready = "1";
+
+  // 10 people. Among the poor, 3 of 4 have a condition. Among the not-poor, 1 of 6 does.
+  var people = [
+    { poor: 1, cond: 1, ps: 0.75, w: 1.33 },
+    { poor: 1, cond: 1, ps: 0.75, w: 1.33 },
+    { poor: 1, cond: 1, ps: 0.75, w: 1.33 },
+    { poor: 1, cond: 0, ps: 0.25, w: 4.00 },
+    { poor: 0, cond: 1, ps: 0.75, w: 4.00 },
+    { poor: 0, cond: 0, ps: 0.25, w: 1.33 },
+    { poor: 0, cond: 0, ps: 0.25, w: 1.33 },
+    { poor: 0, cond: 0, ps: 0.25, w: 1.33 },
+    { poor: 0, cond: 0, ps: 0.25, w: 1.33 },
+    { poor: 0, cond: 0, ps: 0.25, w: 1.33 }
+  ];
+
+  var elStage = root.querySelector("#ipw-stage");
+  var elRead  = root.querySelector("#ipw-readout");
+  var elDesc  = root.querySelector("#ipw-desc");
+  var elTitle = root.querySelector("#ipw-title");
+  var elDots  = root.querySelector("#ipw-dots");
+
+  var TOTAL = 5, stage = 0, timer = null;
+  for (var i = 0; i < TOTAL; i++) elDots.appendChild(document.createElement("span"));
+  var dots = elDots.querySelectorAll("span");
+
+  function personHTML(p, mode) {
+    var cls = "ipwp " + (p.cond ? "cond" : "well");
+    var extra = "";
+    if (mode === "ps")  extra = '<span class="ipw-tag">' + p.ps.toFixed(2) + "</span>";
+    if (mode === "w")   extra = '<span class="ipw-tag wt">&times;' + p.w.toFixed(2) + "</span>";
+    if (mode === "big") {
+      cls += " scaled";
+      extra = '<span class="ipw-tag wt">&times;' + p.w.toFixed(2) + "</span>";
+      return '<div class="' + cls + '" style="transform:scale(' +
+        (0.72 + 0.20 * p.w) + ')">' + extra + "</div>";
+    }
+    return '<div class="' + cls + '">' + extra + "</div>";
+  }
+
+  function groupsHTML(mode) {
+    function col(isPoor, head) {
+      var inner = people.filter(function (p) { return p.poor === isPoor; })
+        .map(function (p) { return personHTML(p, mode); }).join("");
+      return '<div class="ipw-col"><h4>' + head + "</h4>" +
+        '<div class="ipw-people">' + inner + "</div></div>";
+    }
+    return '<div class="ipw-groups">' + col(1, "Below the line") +
+      col(0, "Above the line") + "</div>";
+  }
+
+  function tile(label, value, hl) {
+    return '<div class="std-mean' + (hl ? " diff" : "") + '"><span>' + label +
+      "</span><b>" + value + "</b></div>";
+  }
+
+  var stages = [
+    {
+      title: "Step 1 of 5 &middot; The problem",
+      stage: function () { return groupsHTML("plain"); },
+      readout: function () {
+        return tile("Condition, below line", "3 of 4") +
+               tile("Condition, above line", "1 of 6") +
+               tile("Comparable?", "No", true);
+      },
+      desc: "Ten people. Three of the four below the poverty line have a long-term condition, " +
+            "against one of the six above it. Any direct comparison mixes income with illness."
+    },
+    {
+      title: "Step 2 of 5 &middot; How likely was each person to be where they are?",
+      stage: function () { return groupsHTML("ps"); },
+      readout: function () {
+        return tile("If you have a condition", "75% chance poor") +
+               tile("If you do not", "25% chance poor");
+      },
+      desc: "Using only the confounders, work out each person's chance of being below the line. " +
+            "People with a long-term condition are far more likely to be poor. " +
+            "This number is called the propensity score."
+    },
+    {
+      title: "Step 3 of 5 &middot; Turn the chance into a weight",
+      stage: function () { return groupsHTML("w"); },
+      readout: function () {
+        return tile("Weight", "1 &divide; your chance of being where you are") +
+               tile("Common situation", "small weight") +
+               tile("Unusual situation", "large weight", true);
+      },
+      desc: "Each person is weighted by one divided by the chance of ending up in the group " +
+            "they are actually in. The healthy person below the line and the unwell person above it " +
+            "are both unusual, so both get a weight of 4."
+    },
+    {
+      title: "Step 4 of 5 &middot; Rebuild the population",
+      stage: function () { return groupsHTML("big"); },
+      readout: function () {
+        return tile("Condition, below line", "33%") +
+               tile("Condition, above line", "33%") +
+               tile("Comparable?", "Yes", true);
+      },
+      desc: "Picture each person standing in for as many people as their weight says. " +
+            "In this rebuilt population, a long-term condition is equally common on both sides " +
+            "of the poverty line. Income no longer travels with illness."
+    },
+    {
+      title: "Step 5 of 5 &middot; Now compare",
+      stage: function () {
+        return '<div class="ipw-final">' +
+          '<div class="ipw-fin poor"><span>If everyone were below the line</span><b>45.7%</b></div>' +
+          '<div class="ipw-fin rich"><span>If nobody were</span><b>25.4%</b></div>' +
+          '<div class="ipw-fin gap"><span>Difference</span><b>20.3</b><small>per 100</small></div>' +
+          "</div>";
+      },
+      readout: function () {
+        return tile("Crude difference", "27.2") +
+               tile("After weighting", "20.3", true) +
+               tile("Removed by weighting", "6.9");
+      },
+      desc: "In the balanced population the two groups can be compared directly. " +
+            "Applied to the full teaching dataset this gives 20.3 per 100, " +
+            "well below the crude 27.2. The 6.9 that disappeared was never income."
+    }
+  ];
+
+  function render() {
+    var s = stages[stage];
+    elTitle.innerHTML = s.title;
+    elStage.innerHTML = s.stage();
+    elRead.innerHTML = s.readout();
+    elDesc.innerHTML = s.desc;
+    for (var i = 0; i < dots.length; i++) dots[i].classList.toggle("on", i <= stage);
+    root.querySelector("#ipw-prev").disabled = stage === 0;
+    root.querySelector("#ipw-next").disabled = stage === TOTAL - 1;
+  }
+  function go(n) { stage = Math.max(0, Math.min(TOTAL - 1, n)); render(); if (stage === TOTAL - 1) stop(); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } root.querySelector("#ipw-play").innerHTML = "&#9654; Play"; }
+  function play() {
+    if (timer) { stop(); return; }
+    if (stage === TOTAL - 1) go(0);
+    root.querySelector("#ipw-play").innerHTML = "&#10073;&#10073; Pause";
+    timer = setInterval(function () { if (stage >= TOTAL - 1) { stop(); return; } go(stage + 1); }, 2800);
+  }
+  root.querySelector("#ipw-prev").addEventListener("click", function () { stop(); go(stage - 1); });
+  root.querySelector("#ipw-next").addEventListener("click", function () { stop(); go(stage + 1); });
+  root.querySelector("#ipw-restart").addEventListener("click", function () { stop(); go(0); });
+  root.querySelector("#ipw-play").addEventListener("click", play);
+  render();
+})();
+</script>
+<p class="visual-caption">
+An illustrative schematic with ten people. The final figures come from applying the method to all 3,000 people in the teaching dataset.
+</p>
+<p>Here is the weighting working on the real teaching data. The two groups start badly mismatched and end up almost identical.</p>
+<div class="figure-frame" role="img" aria-label="Before weighting, long-term conditions affect 27.9 percent below the line and 13.6 percent above. After weighting the figures are 16.7 and 16.0. Marriage moves from 40.3 and 63.3 to 58.4 and 59.5." tabindex="0">
+
+<div class="table-scroll">
+
+<table class="balance-table wide table" data-quarto-postprocess="true">
+<caption>The teaching dataset, before and after weighting</caption>
+<thead>
+<tr class="header">
+<th rowspan="2" data-quarto-table-cell-role="th" scope="col">Characteristic</th>
+<th colspan="2" data-quarto-table-cell-role="th" scope="col">Before weighting</th>
+<th colspan="2" data-quarto-table-cell-role="th" scope="col">After weighting</th>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="col">Below</th>
+<th data-quarto-table-cell-role="th" scope="col">Above</th>
+<th data-quarto-table-cell-role="th" scope="col">Below</th>
+<th data-quarto-table-cell-role="th" scope="col">Above</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">Average age</td>
+<td>49.8</td>
+<td>49.9</td>
+<td class="ok">49.8</td>
+<td class="ok">49.9</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row">Long-term condition</td>
+<td class="bad">27.9%</td>
+<td class="bad">13.6%</td>
+<td class="ok">16.7%</td>
+<td class="ok">16.0%</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">Married or with partner</td>
+<td class="bad">40.3%</td>
+<td class="bad">63.3%</td>
+<td class="ok">58.4%</td>
+<td class="ok">59.5%</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+<p class="visual-caption">
+This table is the reason weighting is popular. You can show a reader that the comparison became fair, which no regression coefficient lets you do.
+</p>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="The failure mode of weighting">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+The failure mode of weighting
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If somebody had almost no chance of being in the group they ended up in, their weight becomes enormous and a handful of people start to drive the whole result. In the teaching data the largest weight is 13, which is tolerable. Weights in the hundreds are a warning that the data cannot support the question.</p>
+<p>That is Session 3’s <strong>positivity</strong> assumption showing up as a practical symptom. Always look at the largest weight.</p>
+</div>
+</div>
+</section>
+<section id="road-3-standardisation" class="level2">
+<h2 class="anchored" data-anchor-id="road-3-standardisation">Road 3: standardisation</h2>
+<p>You already know this one. It is Session 3, Activity 4, unchanged.</p>
+<div class="figure-frame" role="img" aria-label="Four steps: fit a model of gum disease using income and confounders, make two copies of everybody with income set below the line in one and above in the other, predict each person's risk in both, then average and subtract." tabindex="0">
+<div class="concept-flow">
+<div class="concept-step">
+<p><span class="step-number">1</span></p>
+<section id="fit" class="level3">
+<h3 class="anchored" data-anchor-id="fit">Fit</h3>
+<p>Model gum disease from income <strong>and</strong> the confounders.</p>
+</section>
+</div>
+<div class="concept-step">
+<p><span class="step-number">2</span></p>
+<section id="copy" class="level3">
+<h3 class="anchored" data-anchor-id="copy">Copy</h3>
+<p>Two copies of everybody: one below the line, one above.</p>
+</section>
+</div>
+<div class="concept-step">
+<p><span class="step-number">3</span></p>
+<section id="fill-in" class="level3">
+<h3 class="anchored" data-anchor-id="fill-in">Fill in</h3>
+<p>Predict each person’s risk in both copies.</p>
+</section>
+</div>
+<div class="concept-step">
+<p><span class="step-number">4</span></p>
+<section id="compare" class="level3">
+<h3 class="anchored" data-anchor-id="compare">Compare</h3>
+<p>Average each copy and subtract.</p>
+</section>
+</div>
+</div>
+<p class="visual-caption">
+Everybody appears in both worlds carrying their own age, health status, and marital status, so the two worlds cannot differ on those.
+</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Standardisation, g-computation, g-formula: three names for this">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Standardisation, g-computation, g-formula: three names for this
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>You will meet all three terms and they refer to the same procedure. <strong>G-computation</strong> and <strong>the g-formula</strong> come from the causal inference literature, where the “g” stands for generalised <span class="citation" data-cites="robins1986new">(<a href="#ref-robins1986new" role="doc-biblioref">Robins 1986</a>)</span>. <strong>Standardisation</strong> is the older epidemiological name for it.</p>
+<p>The poverty study describes its method as g-computation. It is doing what Session 3 called standardisation.</p>
+</div>
+</div>
+</div>
+<p>Notice that Road 3 fits exactly the same model as Road 1. The difference is what you do with it. Road 1 reads a coefficient out of the model. Road 3 uses the model to predict everybody twice and then averages. That second step is what turns a within-group comparison into a population one, and it is what lets the answer come out as a prevalence.</p>
+</section>
+<section id="the-three-roads-compared" class="level2">
+<h2 class="anchored" data-anchor-id="the-three-roads-compared">The three roads compared</h2>
+<div class="figure-frame" role="img" aria-label="The crude estimate is 27.2 per 100. Regression gives 20.7, weighting gives 20.3, and standardisation gives 19.9. All three adjusted estimates cluster together and are well below the crude figure." tabindex="0">
+<div class="concept-flow four">
+<section id="crude" class="level3 concept-step crude">
+<h3 class="anchored" data-anchor-id="crude">Crude</h3>
+<p><span class="outcome-number">27.2</span></p>
+<p>No adjustment. Contains illness and living arrangements as well as income.</p>
+</section>
+<section id="regression-1" class="level3 concept-step">
+<h3 class="anchored" data-anchor-id="regression-1">Regression</h3>
+<p><span class="outcome-number">20.7</span></p>
+<p>Confounders in the model, coefficient read off.</p>
+</section>
+<section id="weighting-1" class="level3 concept-step">
+<h3 class="anchored" data-anchor-id="weighting-1">Weighting</h3>
+<p><span class="outcome-number">20.3</span></p>
+<p>Population rebuilt so the groups match.</p>
+</section>
+<section id="standardisation-1" class="level3 concept-step">
+<h3 class="anchored" data-anchor-id="standardisation-1">Standardisation</h3>
+<p><span class="outcome-number">19.9</span></p>
+<p>Everybody predicted under both options.</p>
+</section>
+</div>
+<p class="visual-caption">
+Difference in gum disease per 100 people. Teaching data. The regression figure uses a linear model so that it is on the same scale as the other two.
+</p>
+</div>
+<div class="key-idea">
+<p>The three adjusted answers sit between 19.9 and 20.7. The crude answer sits at 27.2. The message is not that one road is right. It is that roughly seven of the 27 cases per 100 were never about income, and any of the three roads will tell you that.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="So why are they not identical?">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+So why are they not identical?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Because they lean on different things.</p>
+<p>Weighting depends on getting the <strong>exposure</strong> model right, meaning the model of who ends up poor. Standardisation depends on getting the <strong>outcome</strong> model right, meaning the model of who gets gum disease. Regression depends on the outcome model too, and additionally assumes the effect is the same in every subgroup.</p>
+<p>None of these models is exactly right, so the three answers scatter a little. The scatter here is small, which is reassuring. A large scatter would be a signal that at least one model is badly wrong.</p>
+<p>This observation is what led to <strong>doubly robust</strong> methods, which combine the exposure model and the outcome model in a way that gives the right answer if <strong>either</strong> one is adequate. You get two chances instead of one. The poverty study used a doubly robust estimator called TMLE, together with machine learning for both models so that neither had to be guessed by hand <span class="citation" data-cites="cooray2025poverty">(<a href="#ref-cooray2025poverty" role="doc-biblioref">Cooray et al. 2025</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="what-none-of-the-three-roads-can-do-for-you" class="level2">
+<h2 class="anchored" data-anchor-id="what-none-of-the-three-roads-can-do-for-you">What none of the three roads can do for you</h2>
+<p>All three rest on exactly the assumptions from Session 3, and no amount of statistical sophistication removes them.</p>
+<div class="role-grid">
+<section id="everything-that-pushed-people-into-their-group-is-in-the-model" class="level3 role-card">
+<h3 class="anchored" data-anchor-id="everything-that-pushed-people-into-their-group-is-in-the-model">Everything that pushed people into their group is in the model</h3>
+<p>We adjusted for age, long-term conditions, and marital status. If education, childhood circumstances, or local job markets also drive both income and oral health, and they are not in the model, all three roads are still wrong by the same amount.</p>
+<p><small><strong>Exchangeability.</strong> This is the one that cannot be checked.</small></p>
+</section>
+<section id="both-options-were-genuinely-possible-for-everyone" class="level3 role-card">
+<h3 class="anchored" data-anchor-id="both-options-were-genuinely-possible-for-everyone">Both options were genuinely possible for everyone</h3>
+<p>If nobody with a long-term condition and no partner ever had an income above the line, then asking what would happen if they did is unanswerable. Weighting shows this as an extreme weight. The other two roads hide it.</p>
+<p><small><strong>Positivity.</strong> Activity 3 is largely about this.</small></p>
+</section>
+<section id="the-exposure-means-one-specific-thing" class="level3 role-card">
+<h3 class="anchored" data-anchor-id="the-exposure-means-one-specific-thing">The exposure means one specific thing</h3>
+<p>“Being poor” covers a household on 20% of the poverty line and one on 95%. If those are different situations, and they are, then the single number we just calculated is an average over a mixture we never specified.</p>
+<p><small><strong>Consistency.</strong> Activity 3 is about this too.</small></p>
+</section>
+</div>
+<div class="callout callout-style-simple callout-important">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>The last two boxes are why this session continues. We have now controlled confounding three different ways and produced a defensible number for a question that, on inspection, was never properly asked. Activity 3 goes back and asks it properly.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="optional-all-three-roads-in-r" class="level2">
+<h2 class="anchored" data-anchor-id="optional-all-three-roads-in-r">Optional: all three roads in R</h2>
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>One new idea appears: <code>weighted.mean()</code>, which averages numbers while letting some count for more than others. Everything else is <code>glm()</code>, <code>predict()</code>, and arithmetic.</p>
+</div>
+</div>
+</div>
+<div class="cell">
+<details>
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/poverty_oral.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># The crude comparison: what we are trying to improve on</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>d <span class="sc">|&gt;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(poor) <span class="sc">|&gt;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">gum_disease =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(perio), <span class="dv">1</span>), <span class="at">n =</span> <span class="fu">n</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+   poor gum_disease     n
+  &lt;dbl&gt;       &lt;dbl&gt; &lt;int&gt;
+1     0        24.3  2516
+2     1        51.4   484</code></pre>
+</div>
+</div>
+<p class="code-purpose">
+Road 1: put the confounders in the model and read the coefficient.
+</p>
+<div class="cell">
+<details>
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fit_logistic <span class="ot">&lt;-</span> <span class="fu">glm</span>(perio <span class="sc">~</span> poor <span class="sc">+</span> age <span class="sc">+</span> comorbid <span class="sc">+</span> married,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>                    <span class="at">data =</span> d, <span class="at">family =</span> binomial)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># An odds ratio, which is NOT a risk ratio</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">exp</span>(<span class="fu">coef</span>(fit_logistic)[<span class="st">"poor"</span>]), <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>poor 
+2.75 </code></pre>
+</div>
+<details>
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The same idea on a scale you can actually use: difference in prevalence per 100</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>fit_linear <span class="ot">&lt;-</span> <span class="fu">lm</span>(perio <span class="sc">~</span> poor <span class="sc">+</span> age <span class="sc">+</span> comorbid <span class="sc">+</span> married, <span class="at">data =</span> d)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">coef</span>(fit_linear)[<span class="st">"poor"</span>], <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>poor 
+20.7 </code></pre>
+</div>
+</div>
+<p class="code-purpose">
+Road 2: weight everyone by one divided by their chance of being in the group they are in.
+</p>
+<section id="line-by-line" class="level4 code-explainer">
+<h4 class="anchored" data-anchor-id="line-by-line">Line by line</h4>
+<div class="code-walk">
+  <div class="code-walk-row">
+    <span class="cw-num">1</span>
+    <span class="cw-code">glm(poor ~ age + comorbid + married)</span>
+    <span class="cw-plain"><strong>Predict the exposure.</strong> Note what is missing: the outcome. This model is only about who ends up poor.</span>
+  </div>
+  <div class="code-walk-row">
+    <span class="cw-num">2</span>
+    <span class="cw-code">ifelse(poor == 1, 1/ps, 1/(1 - ps))</span>
+    <span class="cw-plain"><strong>The weight.</strong> One divided by your chance of being where you actually are. Unusual people get large weights.</span>
+  </div>
+  <div class="code-walk-row">
+    <span class="cw-num">3</span>
+    <span class="cw-code">weighted.mean(perio, w)</span>
+    <span class="cw-plain"><strong>Compare.</strong> Average the outcome in each group, letting the weights do the rebuilding.</span>
+  </div>
+</div>
+</section>
+<div class="cell">
+<details>
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>ps <span class="ot">&lt;-</span> <span class="fu">glm</span>(poor <span class="sc">~</span> age <span class="sc">+</span> comorbid <span class="sc">+</span> married,</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>          <span class="at">data =</span> d, <span class="at">family =</span> binomial) <span class="sc">|&gt;</span> <span class="fu">fitted</span>()</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>d_w <span class="ot">&lt;-</span> d <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">w =</span> <span class="fu">ifelse</span>(poor <span class="sc">==</span> <span class="dv">1</span>, <span class="dv">1</span> <span class="sc">/</span> ps, <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> ps)))</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Always look at this before believing the answer</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">max</span>(d_w<span class="sc">$</span>w), <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 13.2</code></pre>
+</div>
+<details>
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>risk_poor     <span class="ot">&lt;-</span> <span class="fu">with</span>(<span class="fu">filter</span>(d_w, poor <span class="sc">==</span> <span class="dv">1</span>), <span class="fu">weighted.mean</span>(perio, w))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>risk_not_poor <span class="ot">&lt;-</span> <span class="fu">with</span>(<span class="fu">filter</span>(d_w, poor <span class="sc">==</span> <span class="dv">0</span>), <span class="fu">weighted.mean</span>(perio, w))</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">c</span>(<span class="at">if_all_poor =</span> risk_poor,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>              <span class="at">if_none_poor =</span> risk_not_poor,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>              <span class="at">difference   =</span> risk_poor <span class="sc">-</span> risk_not_poor), <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code> if_all_poor if_none_poor   difference 
+        45.7         25.4         20.3 </code></pre>
+</div>
+</div>
+<p class="code-purpose">
+And the balance check, which is the real reason to use weighting.
+</p>
+<div class="cell">
+<details>
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>d_w <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(poor) <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_before      =</span> <span class="fu">round</span>(<span class="fu">mean</span>(age), <span class="dv">1</span>),</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_after       =</span> <span class="fu">round</span>(<span class="fu">weighted.mean</span>(age, w), <span class="dv">1</span>),</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">condition_before =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(comorbid), <span class="dv">1</span>),</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">condition_after  =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">weighted.mean</span>(comorbid, w), <span class="dv">1</span>),</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">married_before   =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(married), <span class="dv">1</span>),</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">married_after    =</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">weighted.mean</span>(married, w), <span class="dv">1</span>)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 7
+   poor age_before age_after condition_before condition_after married_before
+  &lt;dbl&gt;      &lt;dbl&gt;     &lt;dbl&gt;            &lt;dbl&gt;           &lt;dbl&gt;          &lt;dbl&gt;
+1     0       49.9      49.9             13.6            16             63.3
+2     1       49.8      49.8             27.9            16.7           40.3
+# ℹ 1 more variable: married_after &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<p class="code-purpose">
+Road 3: the Session 3 method, unchanged.
+</p>
+<div class="cell">
+<details>
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>world_poor     <span class="ot">&lt;-</span> <span class="fu">mutate</span>(d, <span class="at">poor =</span> <span class="dv">1</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>world_not_poor <span class="ot">&lt;-</span> <span class="fu">mutate</span>(d, <span class="at">poor =</span> <span class="dv">0</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>g1 <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">predict</span>(fit_logistic, world_poor,     <span class="at">type =</span> <span class="st">"response"</span>))</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>g0 <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">predict</span>(fit_logistic, world_not_poor, <span class="at">type =</span> <span class="st">"response"</span>))</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">c</span>(<span class="at">if_all_poor =</span> g1, <span class="at">if_none_poor =</span> g0, <span class="at">difference =</span> g1 <span class="sc">-</span> g0), <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code> if_all_poor if_none_poor   difference 
+        45.2         25.3         19.9 </code></pre>
+</div>
+</div>
+</section>
+<section id="your-response" class="level2">
+<h2 class="anchored" data-anchor-id="your-response">Your response</h2>
+<div class="activity-card" data-activity-id="s4-a2" data-activity-title="Activity 2: Three ways to control confounding">
+<section id="task-1-explain-the-missing-6.9" class="level3">
+<h3 class="anchored" data-anchor-id="task-1-explain-the-missing-6.9">Task 1 — Explain the missing 6.9</h3>
+<p>The crude difference was 27.2 per 100 and the adjusted estimates were around 20. Explain in plain language where the missing 6.9 went, and why it was never an effect of poverty.</p>
+<p><label for="a2-gap"><strong>Your explanation</strong></label></p>
+<textarea id="a2-gap" rows="4" class="note-box" placeholder="Adults below the poverty line were more likely to ... which independently causes ... so part of the crude gap was ..."></textarea>
+</section>
+<section id="task-2-choose-a-road-and-justify-it" class="level3">
+<h3 class="anchored" data-anchor-id="task-2-choose-a-road-and-justify-it">Task 2 — Choose a road and justify it</h3>
+<p>For a study in your own field, say which of the three roads you would use and why. Name one specific thing that could go wrong with your choice.</p>
+<p><label for="a2-road"><strong>Your choice and its weakness</strong></label></p>
+<textarea id="a2-road" rows="4" class="note-box" placeholder="I would use ... because ... The thing most likely to go wrong is ..."></textarea>
+</section>
+<section id="task-3-read-the-weights" class="level3">
+<h3 class="anchored" data-anchor-id="task-3-read-the-weights">Task 3 — Read the weights</h3>
+<p>A colleague runs a weighted analysis and reports that the largest weight is 340. What does that tell you about their data, which assumption is in trouble, and what would you ask them to do next?</p>
+<p><label for="a2-weights"><strong>Your assessment</strong></label></p>
+<textarea id="a2-weights" rows="4" class="note-box" placeholder="A weight of 340 means ... The assumption in trouble is ... I would ask them to ..."></textarea>
+</section>
+<section id="task-4-the-odds-ratio-problem" class="level3">
+<h3 class="anchored" data-anchor-id="task-4-the-odds-ratio-problem">Task 4 — The odds ratio problem</h3>
+<p>A paper reports an adjusted odds ratio of 2.75 for an outcome that affects 30% of the population, and the abstract says the exposure “nearly triples the risk”. Explain what is wrong, and write a corrected sentence.</p>
+<p><label for="a2-or"><strong>Your correction</strong></label></p>
+<textarea id="a2-or" rows="4" class="note-box" placeholder="An odds ratio is not ... When the outcome is common, ... A better sentence would be ..."></textarea>
+<button type="button" class="btn btn-primary submit-activity-response">
+Send Activity 2 response
+</button>
+</section>
+</div>
+</section>
+<section id="worked-solutions" class="level2">
+<h2 class="anchored" data-anchor-id="worked-solutions">Worked solutions</h2>
+<div class="callout callout-style-default callout-tip callout-titled" title="Show worked solution — Task 1">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show worked solution — Task 1
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Adults below the poverty line were twice as likely to have a long-term health condition, 27.9% against 13.6%, and much less likely to be living with a partner, 40.3% against 63.3%. Both of those independently raise the risk of gum disease.</p>
+<p>So when we compared the two groups directly, we were comparing poorer people against richer people <strong>and</strong> sicker people against healthier people <strong>and</strong> people living alone against people with partners, all at once. Roughly 6.9 of the 27.2 cases per 100 belonged to those other differences.</p>
+<p>The remaining 20 or so is our estimate of what income itself contributes, and it is only correct if nothing else that matters was left out of the model.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Show worked solution — Task 2">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show worked solution — Task 2
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>All three answers are defensible if the weakness is named honestly.</p>
+<p><strong>Weighting</strong> is a good choice when you want to demonstrate to a sceptical reader that the comparison became fair, because the balance table is persuasive in a way a coefficient is not. Its weakness is instability when some people had almost no chance of their observed exposure.</p>
+<p><strong>Standardisation</strong> is a good choice when you want the answer as a population risk that can be scaled up to cases averted, and when the effect might differ between subgroups. Its weakness is that it depends entirely on the outcome model being adequate, and unlike weighting it gives you no diagnostic to look at.</p>
+<p><strong>Regression</strong> is a reasonable choice when the outcome is rare, the model is simple, and you genuinely want a within-subgroup effect. Its weakness is that it silently assumes the effect is the same everywhere, and that on a logistic scale it does not give you the quantity you want.</p>
+<p>The strongest answers note that in practice you would use a doubly robust method and get two chances rather than one.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Show worked solution — Task 3">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show worked solution — Task 3
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A weight of 340 means one person is standing in for 340 people. Their single outcome, yes or no, is now driving a substantial part of the result. If that person happened to have the outcome, the estimate moves a long way. If they happened not to, it moves the other way.</p>
+<p>The assumption in trouble is <strong>positivity</strong>. Somewhere in the data there is a combination of characteristics for which one of the two exposures almost never happens, so the data contain essentially no information about what that exposure would do to those people.</p>
+<p>What to ask for: the distribution of weights rather than just the maximum; which characteristics the extreme-weight people share; whether the analysis is stable if the question is restricted to the range of people who could plausibly have gone either way. Truncating the weights is a common response and it is a patch rather than a solution, because it quietly changes the question being answered.</p>
+<p>Activity 3 shows the better response, which is to ask a question the data can support in the first place.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Show worked solution — Task 4">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show worked solution — Task 4
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>An odds ratio compares odds, not risks. The two are close only when the outcome is rare. With an outcome affecting 30% of people, an odds ratio of 2.75 corresponds to a risk ratio closer to 1.8, so “nearly triples the risk” substantially overstates the finding.</p>
+<p>A corrected sentence: “After adjustment, gum disease was about 1.8 times as common among adults below the poverty line, an absolute difference of roughly 20 cases per 100.”</p>
+<p>The general lesson is to report what you want the reader to understand. If you want a risk ratio or a risk difference, calculate one, using Road 2 or Road 3, rather than reporting an odds ratio and hoping it is read charitably.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Coming next">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Coming next
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="./activity-3.html">Activity 3</a> takes seriously the complaint at the end of this page. “Below the poverty line” is not an intervention anyone could deliver, and income is not a yes or no. There is a way to ask the question that fixes both problems at once.</p>
+</div>
+</div>
+
+
+</section>
+<section id="bibliography" class="level1 unnumbered">
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-cooray2025poverty" class="csl-entry" role="listitem">
+Cooray, Upul, Ankur Singh, Jun Aida, Georgios Tsakos, and Marco A. Peres. 2025. <span>“Impact of Poverty Reduction on Oral Health Outcomes Among <span>US</span> Adults.”</span> <em>Journal of Dental Research</em>. <a href="https://doi.org/10.1177/00220345251323183">https://doi.org/10.1177/00220345251323183</a>.
+</div>
+<div id="ref-robins1986new" class="csl-entry" role="listitem">
+Robins, James M. 1986. <span>“A New Approach to Causal Inference in Mortality Studies with a Sustained Exposure Period.”</span> <em>Mathematical Modelling</em> 7 (9–12): 1393–1512. <a href="https://doi.org/10.1016/0270-0255(86)90088-6">https://doi.org/10.1016/0270-0255(86)90088-6</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<script src="forms-config.js"></script>
+<script src="forms.js"></script>
+<script>
+  document.querySelectorAll(".cell > details > summary").forEach((summary) => {
+    if (summary.textContent.trim() === "Code") {
+      summary.textContent = "Show R code";
+    }
+  });
+</script>
+
+
+
+</body></html>
