@@ -80,3 +80,7 @@ execute:
   echo: true
   warning: false
   message: false
+  # Computed R output is frozen and committed, so the published numbers are
+  # exactly the ones checked locally and CI can build without R.
+  # Re-render locally after editing any R chunk.
+  freeze: auto
