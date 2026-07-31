@@ -1,0 +1,537 @@
+---
+title: "Activity 5: Deciding whether to believe a study"
+subtitle: "Structured risk-of-bias assessment, applied to the study in this session"
+---
+
+::: {.learning-question}
+**Learning question:** You now know four ways to produce a causal estimate. How do you decide whether any particular estimate deserves to be believed?
+:::
+
+## Why a checklist rather than a judgement
+
+Session 3 named the four sources of bias. Naming them is not the same as checking for them, and left to ourselves we check inconsistently.
+
+::: {.figure-frame role="img" aria-label="Without a tool, two reviewers reading the same paper reach different conclusions for unstated reasons. With a tool, they answer the same questions in the same order and their disagreement becomes visible and specific." tabindex="0"}
+::: {.worlds-grid .two}
+::: {.world-card .bad}
+<span class="wc-tag">Without a tool</span>
+
+### "It's a decent study"
+
+Two reviewers read the same paper. One is impressed by the sample size, the other is troubled by the design. Neither says which of the two matters more, and their disagreement never surfaces.
+
+The reader cannot tell what either of them checked.
+:::
+
+::: {.world-card .good}
+<span class="wc-tag">With a tool</span>
+
+### "High risk of bias, from confounding"
+
+Both reviewers answer the same questions in the same order and record a judgement for each. Where they disagree, they disagree about a specific domain and can argue about it.
+
+The reader can see exactly what was checked, and what was found.
+:::
+:::
+
+<p class="visual-caption">A tool does not make the judgement objective. It makes the judgement visible, comparable, and arguable.</p>
+:::
+
+## Which tool for which study
+
+The first decision is which tool applies, and it depends on the design and on whether the study is about an intervention or an exposure.
+
+::: {.figure-frame role="img" aria-label="RoB 2 is for randomised trials. ROBINS-I is for non-randomised studies of interventions. ROBINS-E is for studies of exposures. GRADE rates a body of evidence rather than a single study." tabindex="0"}
+```{=html}
+<div class="table-scroll">
+<table class="tools-table">
+  <caption>Choosing an appraisal tool</caption>
+  <thead>
+    <tr><th scope="col">Tool</th><th scope="col">Use it when</th><th scope="col">Judgements</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">RoB 2</th>
+      <td>The study is a <b>randomised trial</b>.</td>
+      <td>Low &middot; Some concerns &middot; High</td>
+    </tr>
+    <tr>
+      <th scope="row">ROBINS-I</th>
+      <td>Not randomised, and the exposure is an <b>intervention</b> somebody delivered, such as a treatment or a programme.</td>
+      <td>Low &middot; Moderate &middot; Serious &middot; Critical &middot; No information</td>
+    </tr>
+    <tr class="ours">
+      <th scope="row">ROBINS-E</th>
+      <td>Not randomised, and the exposure is a <b>characteristic or circumstance</b> rather than something delivered. Income, smoking, air pollution, diet.</td>
+      <td>Low &middot; Some concerns &middot; High &middot; Very high</td>
+    </tr>
+    <tr>
+      <th scope="row">GRADE</th>
+      <td>You are rating <b>a whole body of evidence</b> rather than one study, in order to make a recommendation.</td>
+      <td>High &middot; Moderate &middot; Low &middot; Very low certainty</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+```
+
+<p class="visual-caption">Our poverty study is an observational study of a circumstance, so ROBINS-E is the relevant tool. Older checklists such as the Newcastle-Ottawa Scale are still widely used and are much weaker, because they score studies rather than asking what could have gone wrong.</p>
+:::
+
+::: {.callout-note title="A note on versions" collapse="true"}
+These tools are revised, sometimes substantially. ROBINS-I was first published in 2016 with seven domains [@sterne2016robinsi]. Version 2, released in November 2024, reduced that to six by removing the domain on deviations from intended interventions and redistributing its content.
+
+So a paper describing "the seven ROBINS-I domains" may be working from the older version. Always cite the version you used and download the current guidance from the tool's own site rather than working from a summary table in another paper.
+:::
+
+## The move that should look familiar
+
+Before ROBINS-E asks a single question about bias, it asks you to do something else. It asks you to describe **the trial you wish had been run**.
+
+::: {.key-idea}
+This is target-trial emulation, from Session 3 Activity 4, appearing as the first step of a risk-of-bias tool [@hernan2016targettrial].
+
+The logic is that you cannot say a study is biased until you have said what it was trying to estimate. Bias is a distance between what a study got and what it was aiming at, so somebody has to state the target.
+:::
+
+For the poverty study, the target trial looks like this.
+
+::: {.figure-frame role="img" aria-label="The target trial: US adults aged 30 to 70, randomly allocated to a household income lifted above the poverty line or to no change, followed for several years, with gum disease, decay, and dental pain measured at the end." tabindex="0"}
+::: {.protocol-grid}
+::: {.protocol-card}
+<span class="protocol-label">Who</span>
+
+### The people
+
+US adults aged 30 to 70.
+:::
+
+::: {.protocol-card}
+<span class="protocol-label">What we compare</span>
+
+### Two options
+
+Household income lifted above the poverty line, or left as it is.
+:::
+
+::: {.protocol-card}
+<span class="protocol-label">How they got there</span>
+
+### The catch
+
+In a trial, at random. In these data, by circumstance.
+:::
+
+::: {.protocol-card}
+<span class="protocol-label">What we measure</span>
+
+### Outcomes
+
+Gum disease, untreated decay, and dental pain, some years later.
+:::
+
+::: {.protocol-card}
+<span class="protocol-label">The answer</span>
+
+### One number
+
+The difference in prevalence between the two options.
+:::
+:::
+
+<p class="visual-caption">Write this down first. Every domain below is a way of asking how far the actual study fell from it.</p>
+:::
+
+Look at the fourth card. It says "some years later", and the actual study measured income and oral health **at the same visit**. That gap is going to matter.
+
+## The seven domains, in plain language
+
+::: {.figure-frame role="img" aria-label="Seven ROBINS-E domains, each phrased as a plain question about what could have gone wrong." tabindex="0"}
+::: {.domain-list}
+::: {.domain-row}
+<span class="dom-n">1</span>
+
+### Confounding
+
+**Did something else cause both the exposure and the outcome, and was it dealt with?**
+
+This is the domain that sinks most observational studies, and Activities 2, 3, and 4 were all about it.
+:::
+
+::: {.domain-row}
+<span class="dom-n">2</span>
+
+### Measurement of the exposure
+
+**Was the exposure measured well, and does it match the exposure in the target trial?**
+
+Self-report, recall, a single snapshot standing in for years of circumstance.
+:::
+
+::: {.domain-row}
+<span class="dom-n">3</span>
+
+### Selection of participants
+
+**Did the people analysed differ systematically from the people the question is about?**
+
+Who was excluded, who declined, and whether that relates to both exposure and outcome.
+:::
+
+::: {.domain-row}
+<span class="dom-n">4</span>
+
+### Post-exposure interventions
+
+**Did something happen after the exposure that would not happen in the target trial?**
+
+Often not applicable. Worth checking rather than assuming.
+:::
+
+::: {.domain-row}
+<span class="dom-n">5</span>
+
+### Missing data
+
+**Who is missing, and is their absence related to what we are studying?**
+
+The question is not how much is missing. It is whether the missing differ from the present.
+:::
+
+::: {.domain-row}
+<span class="dom-n">6</span>
+
+### Measurement of the outcome
+
+**Was the outcome measured the same way regardless of exposure?**
+
+Examined by a clinician, or reported by the participant. The difference matters.
+:::
+
+::: {.domain-row}
+<span class="dom-n">7</span>
+
+### Selection of the reported result
+
+**Are we seeing everything that was analysed, or the most interesting slice of it?**
+
+Pre-registration, published code, and consistency between the protocol and the paper.
+:::
+:::
+
+<p class="visual-caption">Domains 1, 2, and 3 concern things that happened before or during the exposure. Domains 4 to 7 concern everything afterwards, including the writing of the paper.</p>
+:::
+
+::: {.callout-important title="The overall judgement is the worst domain, not the average"}
+Six domains at low risk and one at high risk gives an overall judgement of **high risk**, not "mostly fine".
+
+The reasoning is straightforward. If the study is badly confounded, it does not matter how carefully the outcome was measured. A single serious flaw is enough to make the estimate untrustworthy, and averaging would let good practice elsewhere disguise it.
+:::
+
+## Now do it
+
+Work through the seven domains for the poverty study. The evidence you need is summarised in each row. Record your own judgement, then compare it with the worked assessment below.
+
+```{=html}
+<div class="anim-box" id="rob-tool">
+  <div class="rob-head">
+    <p class="std-stage-title">Your ROBINS-E assessment</p>
+    <p class="rob-sub">Click a judgement in each row. Your overall rating appears at the bottom.</p>
+  </div>
+
+  <div class="rob-rows" id="rob-rows"></div>
+
+  <div class="rob-overall" id="rob-overall"></div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById("rob-tool");
+  if (!root || root.dataset.ready === "1") return;
+  root.dataset.ready = "1";
+
+  var LEVELS = [
+    { k: "low",  t: "Low" },
+    { k: "some", t: "Some concerns" },
+    { k: "high", t: "High" },
+    { k: "vhigh", t: "Very high" }
+  ];
+
+  var DOMAINS = [
+    { n: 1, name: "Confounding",
+      ev: "Adjusted for age, sex, race and ethnicity, comorbidity, and marital status. " +
+          "Education, occupation, childhood circumstances, and income history were not available. " +
+          "Income and oral health were measured at the same visit, so the study cannot show income came first." },
+    { n: 2, name: "Measurement of the exposure",
+      ev: "Household income was self-reported and converted to a poverty income ratio using official thresholds. " +
+          "It is a single snapshot standing in for years of financial circumstance." },
+    { n: 3, name: "Selection of participants",
+      ev: "A national probability sample with survey weights, which is a strength. " +
+          "Gum disease and decay were only examined in two of the four survey cycles, so those outcomes " +
+          "use 6,543 of the 13,139 participants. People without teeth were excluded." },
+    { n: 4, name: "Post-exposure interventions",
+      ev: "Nothing was done to participants after their income was recorded. " +
+          "Little scope for this kind of bias in a survey of this design." },
+    { n: 5, name: "Missing data",
+      ev: "Missing values were filled in using multiple imputation with random forests, " +
+          "five imputed datasets, and results pooled by standard rules. " +
+          "The pattern of missingness is reported in the appendix." },
+    { n: 6, name: "Measurement of the outcome",
+      ev: "Gum disease and decay were examined by licensed dentists trained to a common standard. " +
+          "Dental pain was self-reported over the past 12 months, which the authors note is open to " +
+          "recall error that may differ between richer and poorer participants." },
+    { n: 7, name: "Selection of the reported result",
+      ev: "Six scenarios were specified and all six are reported, for all three outcomes. " +
+          "Analysis code is publicly available and reporting follows STROBE. " +
+          "There is no registered protocol." }
+  ];
+
+  var picks = {};
+
+  function render() {
+    var html = "";
+    DOMAINS.forEach(function (d) {
+      var btns = LEVELS.map(function (L) {
+        return '<button type="button" class="rob-b ' + L.k +
+          (picks[d.n] === L.k ? " on" : "") +
+          '" data-d="' + d.n + '" data-l="' + L.k + '">' + L.t + "</button>";
+      }).join("");
+      html += '<div class="rob-row">' +
+        '<div class="rob-info"><span class="dom-n">' + d.n + "</span>" +
+        "<h4>" + d.name + "</h4><p>" + d.ev + "</p></div>" +
+        '<div class="rob-btns">' + btns + "</div></div>";
+    });
+    root.querySelector("#rob-rows").innerHTML = html;
+
+    root.querySelectorAll(".rob-b").forEach(function (b) {
+      b.addEventListener("click", function () {
+        picks[b.dataset.d] = b.dataset.l;
+        render();
+      });
+    });
+
+    var done = Object.keys(picks).length;
+    var box = root.querySelector("#rob-overall");
+    if (done < DOMAINS.length) {
+      box.className = "rob-overall waiting";
+      box.innerHTML = "<b>" + done + " of 7</b> domains judged. " +
+        "The overall rating is the <em>worst</em> single domain, so it appears once all seven are done.";
+      return;
+    }
+    var order = ["low", "some", "high", "vhigh"], worst = 0, worstDom = [];
+    DOMAINS.forEach(function (d) {
+      var i = order.indexOf(picks[d.n]);
+      if (i > worst) { worst = i; worstDom = [d.name]; }
+      else if (i === worst && i > 0) { worstDom.push(d.name); }
+    });
+    var label = LEVELS[worst].t;
+    box.className = "rob-overall done " + order[worst];
+    box.innerHTML = "<span class='rob-ov-lab'>Your overall judgement</span>" +
+      "<b>" + label + (worst > 0 ? " risk of bias" : " risk of bias") + "</b>" +
+      (worst > 0 ? "<small>driven by: " + worstDom.join(", ") + "</small>"
+                 : "<small>no domain raised concerns</small>");
+  }
+
+  render();
+})();
+</script>
+```
+
+<p class="visual-caption">Your answers are not sent anywhere. Use them for comparison with the assessment below and with your colleagues' judgements.</p>
+
+## A worked assessment
+
+Below is a defensible assessment of the poverty study. It is written by the study's own first author, which is the spirit in which appraisal tools are meant to be used.
+
+::: {.callout-tip title="Show the worked assessment" collapse="true"}
+**Domain 1, confounding: High risk.**
+The measured confounders are reasonable but incomplete. Education, occupation, and childhood circumstances all plausibly drive both income and oral health and were not available. More seriously, the design is cross-sectional, so income and gum disease were recorded at the same moment. The analysis assumes income came first, and for a slow disease like periodontitis, poor oral health could also have reduced earning capacity. This is the domain that determines the overall rating.
+
+**Domain 2, measurement of the exposure: Some concerns.**
+The poverty income ratio is a well-established measure and the thresholds are official. The concern is that one snapshot of household income is being used to represent the circumstances that shaped a person's mouth over decades. That is a mismatch with the target trial, which specified a sustained change in income.
+
+**Domain 3, selection of participants: Some concerns.**
+The sampling is a genuine strength, being a national probability sample with weights applied. Two things pull the other way. Gum disease and decay were only examined in half the survey cycles, and people with no teeth were excluded, which removes those with the most severe past disease. Tooth loss is more common in poverty, so this exclusion plausibly relates to both exposure and outcome.
+
+**Domain 4, post-exposure interventions: Low risk.**
+Nothing happened to participants between exposure and outcome that would not happen in the target trial.
+
+**Domain 5, missing data: Low risk.**
+Missing values were imputed using an appropriate method, results were pooled correctly, and the pattern of missingness is documented. This is handled better than in most papers of this kind.
+
+**Domain 6, measurement of the outcome: Some concerns.**
+Gum disease and decay were examined by trained, licensed dentists working to a standard protocol, which is close to ideal. Dental pain is self-reported over 12 months and is open to differential recall. The paper says as much, and describes its pain finding as cautious.
+
+**Domain 7, selection of the reported result: Low risk.**
+All six pre-specified scenarios are reported for all three outcomes, the code is public, and reporting follows STROBE. The absence of a registered protocol is a minor concern rather than a serious one.
+
+**Overall: High risk of bias, driven by domain 1.**
+
+That sounds damning and is not meant to be. Almost every observational study of a social exposure lands here, because you cannot randomise poverty and you rarely have the childhood data. The judgement tells a reader what the main threat is and where to look for the next study, which is what it is for.
+:::
+
+## When you cannot remove a bias, measure how much would be needed
+
+Domain 1 cannot be fixed by better analysis. What you can do is ask how strong an unmeasured confounder would have to be to explain away the result.
+
+The poverty study reports **E-values** for exactly this purpose [@vanderweele2017evalue].
+
+::: {.figure-frame role="img" aria-label="An E-value of 1.52 means an unmeasured confounder would need to be associated with both poverty and gum disease by a risk ratio of at least 1.52 each, beyond the measured confounders, to explain away the finding." tabindex="0"}
+```{=html}
+<div class="eval-viz">
+  <p class="ev-q">How strong would an unmeasured confounder have to be to wipe out the finding?</p>
+  <div class="ev-scale">
+    <span class="ev-band" style="left:26%;width:11%"></span>
+    <span class="ev-tick" style="left:0%">1.0<i></i><small>no association</small></span>
+    <span class="ev-tick hit" style="left:31.5%">1.5 to 1.7<i></i><small>all three E-values</small></span>
+    <span class="ev-tick" style="left:100%">3.0<i></i><small>strong</small></span>
+  </div>
+
+  <ul class="ev-list">
+    <li><span>Gum disease</span><b>1.52</b></li>
+    <li><span>Untreated decay</span><b>1.58</b></li>
+    <li><span>Dental pain</span><b>1.74</b></li>
+  </ul>
+  <p class="ev-note">To explain away the 50% relative poverty result, something we did not measure would have to be linked to <b>both</b> poverty <b>and</b> gum disease by a risk ratio of at least 1.52, over and above age, sex, race, comorbidity, and marital status.</p>
+</div>
+```
+
+<p class="visual-caption">Published E-values for the 50% relative poverty reduction. Reading them is a judgement about the subject, not about statistics.</p>
+:::
+
+::: {.callout-warning title="How to read an E-value honestly"}
+An E-value of 1.52 is **not** large. Education, childhood disadvantage, and neighbourhood conditions are all plausibly associated with both poverty and gum disease at around that strength.
+
+So the correct reading is: an unmeasured confounder of quite ordinary strength could account for this finding. That is not a reason to discard the result, and it is a reason to describe it as consistent with a causal effect rather than as evidence of one.
+
+An E-value does not tell you whether such a confounder exists. It tells you how hard the sceptic's job is, and the sceptic's job here is not very hard.
+:::
+
+## What risk of bias is not about
+
+This is where the whole session comes together, and it is the most useful thing on this page.
+
+::: {.figure-frame role="img" aria-label="Four things that do not reduce risk of bias: a large sample, a narrow confidence interval, a sophisticated method, and publication in a good journal." tabindex="0"}
+::: {.validity-grid}
+::: {.validity-card .myth}
+### A large sample does not help
+
+13,139 people is a lot. Bias does not shrink as the sample grows. A perfectly confounded study with a million participants is still perfectly confounded, and will report a very precise wrong answer.
+:::
+
+::: {.validity-card .myth}
+### A narrow interval does not help
+
+Confidence intervals describe the second source of chance from Activity 1, which is sampling. They say nothing at all about the first six domains above.
+:::
+
+::: {.validity-card .myth}
+### A sophisticated method does not help
+
+The poverty study used machine learning and a doubly robust estimator. Those are genuine improvements to how confounders are *modelled*. Neither has anything to say about a confounder that was never measured.
+:::
+
+::: {.validity-card .myth}
+### A good journal does not help
+
+Domain 7 is partly about publication practice, and the other six are properties of the study. Peer review checks some of them inconsistently and none of them reliably.
+:::
+:::
+
+<p class="visual-caption">Everything in Activities 2, 3, and 4 improves the analysis. None of it touches domain 1.</p>
+:::
+
+::: {.key-idea}
+This session taught you regression, weighting, standardisation, modified treatment policies, and interventional mediation. Every one of those is a better way of using the data you have.
+
+Not one of them can tell you about a confounder you did not measure. That is why the design of a study, and the honesty of its risk-of-bias assessment, matter more than the sophistication of its analysis.
+:::
+
+## Your response
+
+::: {.activity-card data-activity-id="s4-a5" data-activity-title="Activity 5: Deciding whether to believe a study"}
+
+### Task 1 — Justify your two hardest judgements
+
+From the seven domains you rated above, pick the two where you found the decision most difficult. State your rating and the evidence you leaned on. If you disagreed with the worked assessment, say where and why.
+
+<label for="a5-dom"><strong>Your two domains</strong></label>
+
+```{=html}
+<textarea id="a5-dom" rows="6" class="note-box" placeholder="Domain ...: I rated it ... because ... Domain ...: I rated it ... because ... I disagreed with the worked assessment on ... because ..."></textarea>
+```
+
+### Task 2 — Appraise one of your own studies
+
+Choose a study you have written or are working on. Name the correct tool for its design, then give your honest rating for the confounding domain and the single specific unmeasured variable that worries you most.
+
+<label for="a5-own"><strong>Your appraisal</strong></label>
+
+```{=html}
+<textarea id="a5-own" rows="5" class="note-box" placeholder="Design: ... Correct tool: ... Confounding domain rating: ... The variable I most wish I had measured is ... because it would affect both ... and ..."></textarea>
+```
+
+### Task 3 — Interpret an E-value
+
+A study reports a prevalence ratio of 0.85 with an E-value of 1.4. A colleague says this proves the finding is robust. Explain what the E-value actually says and whether you agree.
+
+<label for="a5-ev"><strong>Your interpretation</strong></label>
+
+```{=html}
+<textarea id="a5-ev" rows="4" class="note-box" placeholder="An E-value of 1.4 means ... Whether that is reassuring depends on ... In this case I would say ..."></textarea>
+```
+
+### Task 4 — Respond to a reviewer
+
+A reviewer writes: *"The authors should use a more advanced causal method, which would address the confounding concerns raised above."* Draft a short, professional reply.
+
+<label for="a5-rev"><strong>Your reply</strong></label>
+
+```{=html}
+<textarea id="a5-rev" rows="5" class="note-box" placeholder="We thank the reviewer. We would gently distinguish between ... and ... A more flexible estimator improves ... but cannot ..."></textarea>
+```
+
+<button type="button" class="btn btn-primary submit-activity-response">Send Activity 5 response</button>
+:::
+
+## Worked solutions
+
+::: {.callout-tip title="Show worked solution — Task 1" collapse="true"}
+The two most commonly contested domains are 1 and 3.
+
+**Domain 1** is sometimes rated "some concerns" rather than "high" on the grounds that the adjustment set is reasonable and E-values were reported. That is arguable. The reason for going to "high" is the cross-sectional design: the study cannot establish that income preceded the disease, and reverse causation is genuinely plausible for a condition that reduces earning capacity. A reviewer who rates this domain "some concerns" should say explicitly why they find reverse causation implausible.
+
+**Domain 3** divides people because the sampling is excellent and the exclusions are not. Whether excluding people with no teeth is a serious problem depends on how strongly you think tooth loss relates to both poverty and current gum disease, and the honest answer is that it relates strongly to both.
+
+Disagreement in a domain is a good outcome. It means the discussion is about something specific rather than about whether the paper felt convincing.
+:::
+
+::: {.callout-tip title="Show worked solution — Task 2" collapse="true"}
+The point of this task is the last part. Most researchers can name their design and pick the right tool. Naming the single variable that would most change your conclusions is harder and more useful.
+
+Common answers in oral health research include education, childhood socioeconomic circumstances, oral health literacy, dietary patterns across the life course, and access to fluoridated water in childhood. What makes an answer good is that it is specific and that the route to *both* the exposure and the outcome is stated.
+
+"Unmeasured confounding" as a phrase is not an answer. It appears in the limitations section of almost every observational paper and commits the author to nothing.
+:::
+
+::: {.callout-tip title="Show worked solution — Task 3" collapse="true"}
+An E-value of 1.4 means that to explain away the finding entirely, an unmeasured confounder would need to be associated with both the exposure and the outcome by a risk ratio of at least 1.4 each, beyond everything already adjusted for.
+
+I would not agree that this proves robustness. An association of 1.4 is modest, and in most social epidemiology there are several plausible candidates at that strength. The E-value has told us the sceptic's job is easy, and the colleague has read it as though it told us the sceptic's job is hard.
+
+The judgement is about the subject matter, not the number. If you can name a specific plausible confounder at that strength, the result is fragile. If you genuinely cannot, after trying, the result is more convincing. Either way the E-value only frames the question.
+:::
+
+::: {.callout-tip title="Show worked solution — Task 4" collapse="true"}
+A professional reply distinguishes two things the reviewer has merged.
+
+"We thank the reviewer for this suggestion. We would gently distinguish between two kinds of confounding concern. A more flexible estimator, including the doubly robust and machine-learning approaches the reviewer may have in mind, improves how we model the confounders we have measured, and reduces the risk that our results depend on an arbitrary functional form. We have [used such an estimator / now added this as a sensitivity analysis].
+
+However, no estimator can adjust for a variable that was not collected. The concern about residual confounding by [specific variable] is a limitation of the data rather than of the analysis, and we have addressed it by reporting E-values and by stating this limitation explicitly in the discussion."
+
+The reply that simply adds a fancier method without making this distinction is the more common one, and it leaves the reader with the impression that the confounding problem was solved.
+:::
+
+::: {.callout-note title="Session complete"}
+Continue to the [Session summary](summary.qmd) to pull the five activities together.
+:::

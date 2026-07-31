@@ -1,0 +1,78 @@
+---
+title: "Session 4: From a fair comparison to a realistic policy"
+subtitle: "Chance, confounding control, policy-shaped interventions, pathways, and judging a study"
+---
+
+::: {.hero}
+## Session context
+
+Session 3 ended with a method. We took one group of people, worked out what would have happened to those same people under each option, and compared the two averages. This session asks the harder questions that follow. What if the two options are not things anyone could actually do? What if the exposure is a person's income rather than a yes or no? And once you have a number, how do you decide whether to believe it?
+
+We follow one real study throughout: an analysis of what would happen to oral health in the United States if poverty were reduced [@cooray2025poverty].
+:::
+
+## Where this session sits
+
+Session 3 built the reasoning. Session 4 makes it work on a question nobody can randomise.
+
+::: {.figure-frame role="img" aria-label="Session 3 covered defining a causal question, randomisation, causal diagrams, standardisation, and validity. Session 4 adds chance, three ways to control confounding, realistic policy interventions, acting on pathways, and formal appraisal tools." tabindex="0"}
+::: {.bridge-grid}
+::: {.bridge-col .past}
+### Session 3 gave us
+
+- A causal question is a comparison of two futures
+- Randomisation makes groups fair substitutes
+- A diagram tells you what to adjust for
+- Standardisation rebuilds both futures from the same people
+- Bias and transportability threaten the answer
+:::
+
+::: {.bridge-col .now}
+### Session 4 adds
+
+- Outcomes are chances, not certainties
+- Three routes to a fair comparison, and why they agree
+- Interventions that a government could actually attempt
+- What to do when you cannot change the exposure itself
+- A checklist for judging any study, including your own
+:::
+:::
+
+<p class="visual-caption">Everything in Session 4 rests on the standardisation idea from Session 3. Nothing here replaces it.</p>
+:::
+
+## Learning objectives
+
+By the end of Session 4, you will be able to:
+
+1. explain why a person's outcome under an option is a **chance** rather than a fixed result, and what that means for reading a study's numbers;
+2. describe three ways of controlling confounding (regression, weighting, and standardisation), and explain why they are answers to the same question;
+3. explain why "set everyone's income to the average" is not a usable intervention, and how a **shift** in the exposure distribution fixes it;
+4. describe what an **interventional mediation** analysis asks, and how it differs from asking "what is the mechanism";
+5. apply a structured risk-of-bias tool to an observational study and state an overall judgement with reasons.
+
+## How to work through the session
+
+Every idea is introduced with a worked picture before any formula appears. The **Show R code** panels reproduce the numbers on the page and are entirely optional. If you did not install R for Session 3, you can complete all five activities without it.
+
+::: {.callout-note title="Session route"}
+Begin with the [Case study](case-study.qmd), which introduces the poverty and oral health study used in every activity. Then complete Activities 1 to 5 in order. Finish with the [Session summary](summary.qmd).
+:::
+
+::: {.callout-important title="A note on the numbers you will see"}
+Two kinds of numbers appear in this session, and they are always labelled.
+
+**Real results** come from the published study of US adults [@cooray2025poverty]. These are used whenever the point is about what the evidence says.
+
+**Teaching numbers** come from a small simulated dataset built for this course. These are used whenever the point is about how a method behaves, because a simulation lets us look at answers we could never see in real data.
+:::
+
+::: {.callout-tip title="Optional R setup" collapse="true"}
+The Session 3 [installation guide](https://upulcooray.github.io/nihr-causal-inference-session-3/install-r.html) still applies. This session needs only:
+
+```r
+install.packages("tidyverse")
+```
+
+No specialist causal-inference packages are required. Every method in this session is built from `glm()`, `predict()`, and arithmetic.
+:::

@@ -1,0 +1,173 @@
+---
+title: "Session 4 summary"
+subtitle: "From a fair comparison to a policy worth arguing about"
+---
+
+## The thread running through the session
+
+Every activity made the same move. Each time a question turned out to be unanswerable, the fix was to replace it with a nearby question that a real intervention could correspond to.
+
+::: {.figure-frame role="img" aria-label="Five stages: outcomes become chances, confounding is controlled three ways, the exposure becomes a shift rather than a fixed value, pathways are shifted rather than set, and the result is appraised with a structured tool." tabindex="0"}
+::: {.concept-flow .five}
+::: {.concept-step}
+<span class="step-number">1</span>
+
+### Chance
+
+An outcome under an option is a probability, so we ask the question of populations.
+:::
+
+::: {.concept-step}
+<span class="step-number">2</span>
+
+### Compare fairly
+
+Regression, weighting, or standardisation. Three routes, one destination.
+:::
+
+::: {.concept-step}
+<span class="step-number">3</span>
+
+### Shift, do not set
+
+Move people from where they are, rather than assigning a value nobody like them reaches.
+:::
+
+::: {.concept-step}
+<span class="step-number">4</span>
+
+### Shift the pathways too
+
+The same move applied to mediators turns an impossible question into a describable trial.
+:::
+
+::: {.concept-step}
+<span class="step-number">5</span>
+
+### Judge it
+
+A structured tool, applied honestly, including to your own work.
+:::
+:::
+
+<p class="visual-caption">Stages 3 and 4 are the same idea in two places. If you remember one thing from this session, make it that one.</p>
+:::
+
+## Seven conclusions
+
+1. A person's outcome under an option is a **chance**, not a result. Individual effects are differences between two probabilities and cannot be observed, so causal questions are asked of populations. A study that would prevent 5.4 million cases is not promising anything to any particular person.
+
+2. Chance enters in three distinct places: the outcome is uncertain, the sample is only a sample, and **the intervention itself may not reach everyone**. The third is unfamiliar and turns out to be the most useful.
+
+3. A confidence interval describes the method across many repeats. An interval crossing 1.00 means the data cannot rule out no effect, which is not the same as showing there is none. Report the estimate and its range, and stop asking whether it is significant.
+
+4. Regression, inverse probability weighting, and g-computation are three routes to the same fair comparison. They differ in what they must get right, which is why they scatter a little and why doubly robust methods exist. Weighting is the only one that lets you show a reader the comparison became fair.
+
+5. "Set everyone's exposure to X" fails whenever people cannot plausibly reach X, and the model will produce a number anyway. A **modified treatment policy** shifts each person from where they already are, which keeps the question inside the data and makes it something a government could attempt.
+
+6. The same substitution rescues mediation. Rather than asking about a person's mediator value in a world they are not in, **interventional effects** ask what would happen if the distribution of a pathway were shifted to match another group's. These identify intervention targets. They do not decompose a mechanism, they need not add up, and they demand stronger assumptions than a total effect.
+
+7. Better analysis cannot repair a confounder you never measured. Structured appraisal begins by describing the target trial, judges each domain separately, and takes the **worst** domain as the overall rating. Sample size, narrow intervals, sophisticated estimators, and good journals do nothing for it.
+
+## The two studies in one line each
+
+::: {.figure-frame role="img" aria-label="The published poverty study found that reducing relative poverty by half would avert 5.4 million cases of gum disease, and the teaching data showed that shifting three measured pathways closes only two thirds of the disparity." tabindex="0"}
+::: {.worlds-grid .two}
+::: {.world-card .good}
+<span class="wc-tag">Real result</span>
+
+### Relative poverty is the bigger lever
+
+Halving relative poverty would avert around 5.4 million cases of gum disease, roughly five times the effect of halving absolute poverty, because the relative line reaches many more households [@cooray2025poverty].
+:::
+
+::: {.world-card .good}
+<span class="wc-tag">Teaching result</span>
+
+### Behaviour and access are not the whole story
+
+Shifting dental insurance, smoking, and sugary drinks together closed about two thirds of the gap. A third of it ran through routes we never measured.
+:::
+:::
+
+<p class="visual-caption">The first is evidence. The second is a demonstration of a method, and a reminder that a strategy built only on behaviour and access leaves work undone.</p>
+:::
+
+## Compact glossary
+
+<dl class="glossary-grid">
+<div class="glossary-item">
+<dt>Potential outcome as a risk</dt>
+<dd>The chance of the outcome a person would face under a specified option. Each person has one for every option considered, and none of them is directly observable.</dd>
+</div>
+<div class="glossary-item">
+<dt>Stochastic intervention</dt>
+<dd>An intervention that applies to people with some probability rather than with certainty, which is how nearly all real programmes work.</dd>
+</div>
+<div class="glossary-item">
+<dt>Confidence interval</dt>
+<dd>A range produced by a method that, used repeatedly, would contain the true value about 95 times in 100. It is a property of the procedure, not a probability about your one result.</dd>
+</div>
+<div class="glossary-item">
+<dt>Inverse probability weighting</dt>
+<dd>Counting each person by one divided by their chance of receiving the exposure they actually received, which rebuilds a population where exposure groups are comparable.</dd>
+</div>
+<div class="glossary-item">
+<dt>Propensity score</dt>
+<dd>A person's probability of receiving the exposure, given their measured characteristics. The ingredient from which weights are built.</dd>
+</div>
+<div class="glossary-item">
+<dt>G-computation</dt>
+<dd>Predicting every person's outcome under each option and averaging. The same procedure epidemiology calls standardisation.</dd>
+</div>
+<div class="glossary-item">
+<dt>Doubly robust estimator</dt>
+<dd>A method combining the exposure model and the outcome model, giving the right answer if either one is adequate. TMLE is the example used in the poverty study.</dd>
+</div>
+<div class="glossary-item">
+<dt>Static intervention</dt>
+<dd>Assigning everyone the same fixed exposure value regardless of where they started. Usually violates positivity for continuous exposures such as income or weight.</dd>
+</div>
+<div class="glossary-item">
+<dt>Modified treatment policy</dt>
+<dd>A rule that changes each person's exposure relative to their own current value. Keeps the question within the range the data can support and corresponds to something deliverable.</dd>
+</div>
+<div class="glossary-item">
+<dt>Cross-world quantity</dt>
+<dd>A quantity requiring one piece from each of two futures that cannot both occur, such as a person's income from one world and their insurance status from another. Not estimable by any trial.</dd>
+</div>
+<div class="glossary-item">
+<dt>Interventional effect</dt>
+<dd>The effect of shifting the distribution of a mediator in one group to match another group's, holding everything else as it is. Answers a question about intervening rather than about mechanism.</dd>
+</div>
+<div class="glossary-item">
+<dt>Intervention target</dt>
+<dd>A construct worth acting on, identified without evaluating any specific programme. What an interventional mediation analysis delivers, and all it delivers.</dd>
+</div>
+<div class="glossary-item">
+<dt>ROBINS-E</dt>
+<dd>A structured tool for judging risk of bias in observational studies of exposures, across seven domains, with the overall rating set by the worst domain.</dd>
+</div>
+<div class="glossary-item">
+<dt>E-value</dt>
+<dd>How strongly an unmeasured confounder would need to be associated with both exposure and outcome to explain away a finding. Frames the question; does not answer it.</dd>
+</div>
+</dl>
+
+## Final reflection
+
+Take one analysis from your own work and write five short answers.
+
+1. **The question.** State it as a comparison between two specified options, and say plainly whether either option is something anyone could deliver.
+2. **The comparison.** Which of the three routes from Activity 2 did you use, and what would you have to be wrong about for it to fail?
+3. **The intervention.** Is your exposure set to a fixed value for everyone? If so, rewrite it as a shift, and name the people the original version was inventing.
+4. **The pathways.** If you have made a mediation claim, check whether it needs a person to be in two worlds at once. If it does, restate it as a shift in a distribution.
+5. **The appraisal.** Name the right tool, give your honest confounding rating, and name the one variable you most wish you had measured.
+
+The fifth answer is usually the one that decides how much the first four are worth.
+
+::: {.callout-note appearance="simple"}
+The methods in this session are developed in the causal inference, modified treatment policy, interventional mediation, and risk-of-bias literature [@hernan2020whatif; @diaz2021nonparametric; @morenobetancur2021mediation; @sterne2016robinsi]. The case study throughout is the published analysis of poverty reduction and oral health in US adults [@cooray2025poverty].
+:::
+
+[Return to the Session 4 overview](index.qmd){.btn .btn-primary}

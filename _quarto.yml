@@ -1,0 +1,82 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - forms-config.js
+    - forms.js
+    - data/
+    - images/
+  render:
+    - "index.qmd"
+    - "case-study.qmd"
+    - "activity-1.qmd"
+    - "activity-2.qmd"
+    - "activity-3.qmd"
+    - "activity-4.qmd"
+    - "activity-5.qmd"
+    - "summary.qmd"
+
+website:
+  title: "Session 4"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: case-study.qmd
+        text: Case study
+      - href: summary.qmd
+        text: Summary
+  sidebar:
+    style: docked
+    contents:
+      - href: index.qmd
+        text: Session 4 overview
+      - href: case-study.qmd
+        text: Case study
+      - section: Activities
+        contents:
+          - href: activity-1.qmd
+            text: "1 · Counterfactuals & chance"
+          - href: activity-2.qmd
+            text: "2 · Controlling confounding"
+          - href: activity-3.qmd
+            text: "3 · Realistic policies (MTPs)"
+          - href: activity-4.qmd
+            text: "4 · Acting on pathways"
+          - href: activity-5.qmd
+            text: "5 · Risk of bias tools"
+      - href: summary.qmd
+        text: Session summary
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    css: styles.css
+    html-math-method: katex
+    code-fold: true
+    code-summary: "Show R code"
+    code-tools: false
+    code-overflow: wrap
+    link-citations: true
+    include-after-body:
+      text: |
+        <script src="forms-config.js"></script>
+        <script src="forms.js"></script>
+        <script>
+          document.querySelectorAll(".cell > details > summary").forEach((summary) => {
+            if (summary.textContent.trim() === "Code") {
+              summary.textContent = "Show R code";
+            }
+          });
+        </script>
+
+engine: knitr
+
+bibliography: references.bib
+reference-section-title: "References"
+
+execute:
+  echo: true
+  warning: false
+  message: false

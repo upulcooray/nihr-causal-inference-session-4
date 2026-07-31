@@ -1,0 +1,545 @@
+---
+title: "Activity 3: Policies people could actually deliver"
+subtitle: "Why 'set everyone's income to X' fails, and what to ask instead"
+---
+
+::: {.learning-question}
+**Learning question:** Activity 2 estimated the effect of "being poor". What policy does that number describe, and could anyone put it into practice?
+:::
+
+## The question we have been dodging
+
+Activity 2 produced a careful, well-adjusted number: about 20 extra cases of gum disease per 100 people, attributable to being below the poverty line.
+
+Now try to write down what intervention that number is the effect of.
+
+::: {.figure-frame role="img" aria-label="The implied comparison in Activity 2 is between a world where every adult is below the poverty line and a world where no adult is, neither of which any policy could produce." tabindex="0"}
+::: {.worlds-grid .two}
+::: {.world-card .bad}
+<span class="wc-tag">World A</span>
+
+### Every adult in the country is below the poverty line
+
+Not a policy. Not a scenario anyone is proposing. Not a state the country has ever been in.
+:::
+
+::: {.world-card .bad}
+<span class="wc-tag">World B</span>
+
+### No adult in the country is below the poverty line
+
+A worthy aspiration, and not something any government has achieved or knows how to achieve.
+:::
+:::
+
+<p class="visual-caption">Activity 2's estimate is the difference between these two worlds. Both are fictions, so the difference between them is hard to act on.</p>
+:::
+
+::: {.key-idea}
+This is not a technical objection. It is the whole problem. An estimate is only useful if you can say what would have to happen for it to come true, and "abolish poverty entirely" does not qualify.
+
+The rest of this activity replaces that question with one a government could actually attempt.
+:::
+
+## Two more things wrong with the old question
+
+### It throws away most of what we know about income
+
+Activity 2 turned income into a yes or no. A household at 20% of the poverty line and one at 95% both became "poor", and both were treated as receiving the same exposure.
+
+::: {.figure-frame role="img" aria-label="A continuous income scale where households at 0.2 and 0.95 times the poverty line are both labelled poor, and households at 1.05 and 4.8 are both labelled not poor, losing most of the information." tabindex="0"}
+```{=html}
+<div class="collapse-viz">
+  <div class="cv-scale">
+    <span class="cv-axis-lab">Actual income (PIR)</span>
+    <div class="cv-line">
+      <span class="cv-pt" style="left:4%"><i></i>0.2</span>
+      <span class="cv-pt" style="left:19%"><i></i>0.95</span>
+      <span class="cv-pt" style="left:21%"><i></i>1.05</span>
+      <span class="cv-pt" style="left:96%"><i></i>4.8</span>
+      <span class="cv-thr" style="left:20%"><i></i>poverty line</span>
+    </div>
+  </div>
+  <div class="cv-arrow" aria-hidden="true">&#8595;&nbsp; collapse to yes or no &nbsp;&#8595;</div>
+  <div class="cv-boxes">
+    <div class="cv-box poor"><b>"Poor"</b><span>0.2 and 0.95 treated as identical</span></div>
+    <div class="cv-box rich"><b>"Not poor"</b><span>1.05 and 4.8 treated as identical</span></div>
+  </div>
+</div>
+```
+
+<p class="visual-caption">Households at 0.95 and 1.05 are put in different categories and are in nearly identical circumstances. Households at 1.05 and 4.8 are put in the same category and are not.</p>
+:::
+
+### It asks about people the data know nothing about
+
+Suppose we ignore all of the above and simply ask the model: what if everybody had a comfortable income, say a PIR of 4?
+
+The teaching data will answer. The model returns a prevalence of **20.9%**. It looks like a result.
+
+::: {.figure-frame role="img" aria-label="Among 193 people in the teaching data with a long-term condition and no partner, only 41 have an income above three times the poverty line, so the estimate for that group is produced almost entirely by extrapolation." tabindex="0"}
+```{=html}
+<div class="support-viz">
+  <p class="sv-q">Who in the data actually tells us what a PIR of 4 looks like for a disadvantaged person?</p>
+  <div class="sv-bar">
+    <span class="sv-have" style="width:21.2%">41</span>
+    <span class="sv-none" style="width:78.8%">152</span>
+  </div>
+  <div class="sv-key">
+    <span><span class="lg-swatch" style="background:#2f7d67"></span> people with a long-term condition, no partner, and income above 3&times; the line</span>
+    <span><span class="lg-swatch" style="background:#d5ded9"></span> the rest of that group, for whom the model is guessing</span>
+  </div>
+  <p class="sv-verdict">Of 193 such people, only 41 have an income anywhere near the target. The other 152 have no counterpart in the data.</p>
+</div>
+```
+
+<p class="visual-caption">Teaching data. The model still produces 20.9%, because a model always produces something. Most of that number is the model's shape, not evidence.</p>
+:::
+
+::: {.callout-warning appearance="simple"}
+This is Session 3's **positivity** assumption failing. The data contain almost no people who are both severely disadvantaged and comfortably off, because that combination is rare in the world. Asking what would happen if all of them were comfortably off asks the model to invent them.
+
+An intervention that assigns everyone the same fixed exposure value, regardless of where they started, is called a **static** intervention. Static interventions on things like income, weight, or blood pressure almost always run into this.
+:::
+
+## The fix: shift people instead of setting them
+
+Here is the idea that makes the whole thing work, and it is much simpler than its name.
+
+::: {.key-idea}
+Stop asking "what if everyone had income X". Ask "what if everyone's income were **raised from wherever it currently is**".
+
+The new income depends on the person's own current income. Nobody is teleported to a value that people like them never reach. Everybody is moved a realistic distance from where they actually are.
+
+A rule of that kind is called a **modified treatment policy**. The word "modified" is doing the work: the exposure is modified relative to its current value, rather than replaced by a fixed one [@diaz2021nonparametric].
+:::
+
+::: {.figure-frame role="img" aria-label="A static intervention moves everyone to the same fixed value regardless of starting point. A modified treatment policy moves each person a realistic distance from their own starting point." tabindex="0"}
+::: {.worlds-grid .two}
+::: {.world-card .bad}
+<span class="wc-tag">Static intervention</span>
+
+### "Everyone's income becomes 4"
+
+```{=html}
+<div class="shift-mini static">
+  <span class="sm-dot" style="left:5%"></span>
+  <span class="sm-dot" style="left:18%"></span>
+  <span class="sm-dot" style="left:40%"></span>
+  <span class="sm-arr" style="left:5%;width:75%"></span>
+  <span class="sm-arr" style="left:18%;width:62%"></span>
+  <span class="sm-arr" style="left:40%;width:40%"></span>
+  <span class="sm-target" style="left:80%"><i></i>4.0</span>
+</div>
+```
+
+Everyone lands on the same value. The person starting at 0.2 is asked to make a leap nobody like them has ever made.
+
+<span class="verdict-chip bad">Positivity fails</span>
+:::
+
+::: {.world-card .good}
+<span class="wc-tag">Modified treatment policy</span>
+
+### "Lift households over the line"
+
+```{=html}
+<div class="shift-mini mtp">
+  <span class="sm-dot" style="left:5%"></span>
+  <span class="sm-dot" style="left:18%"></span>
+  <span class="sm-dot" style="left:40%"></span>
+  <span class="sm-arr" style="left:5%;width:18%"></span>
+  <span class="sm-arr" style="left:18%;width:12%"></span>
+  <span class="sm-thr" style="left:30%"><i></i>line</span>
+</div>
+```
+
+Each household moves a short, plausible distance. The household already above the line is left alone.
+
+<span class="verdict-chip good">Positivity holds</span>
+:::
+:::
+
+<p class="visual-caption">The difference is not statistical sophistication. It is whether the question asks about people who exist.</p>
+:::
+
+::: {.callout-note title="Why this also fixes the vagueness problem" collapse="true"}
+A shift rule is a specific instruction. "Raise the income of households below the poverty line so they end up somewhere just above it, and do this for half of them" can be written down, argued about, and costed.
+
+Compare that with "reduce poverty", which was the phrase we started with. The shift rule is what turns a slogan into a target trial of the kind Session 3 described.
+:::
+
+## Watch the distribution move
+
+Below is the teaching dataset's income distribution. Choose which poverty line to target and how far to go, and watch what the policy actually does.
+
+```{=html}
+<div class="anim-box mtp-box" id="mtp-box">
+  <div class="mtp-controls">
+    <div class="mtp-ctl">
+      <span class="mtp-ctl-lab">Which poverty line?</span>
+      <div class="mtp-toggle" role="group" aria-label="Choose poverty line">
+        <button type="button" data-type="abs" class="on">Absolute (PIR 1.00)</button>
+        <button type="button" data-type="rel">Relative (PIR 1.73)</button>
+      </div>
+    </div>
+    <div class="mtp-ctl">
+      <label class="mtp-ctl-lab" for="mtp-range">Reduce poverty by</label>
+      <input type="range" id="mtp-range" min="0" max="3" step="1" value="0">
+      <div class="mtp-ticks"><span>0%</span><span>10%</span><span>25%</span><span>50%</span></div>
+    </div>
+  </div>
+
+  <div class="mtp-chart" id="mtp-chart"></div>
+
+  <div class="std-readout" id="mtp-readout"></div>
+  <p class="std-desc" id="mtp-desc" aria-live="polite"></p>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById("mtp-box");
+  if (!root || root.dataset.ready === "1") return;
+  root.dataset.ready = "1";
+
+  // Counts in 11 bins of width 0.25, covering PIR 0 to 2.75.
+  // Precomputed from the 3,000-person teaching dataset.
+  var DATA = {
+    abs: {
+      thr: 1.00, thrPct: 4 / 11,
+      steps: [
+        { pct: 0,  moved: 0,   prev: 28.70, pr: 1.000, h: [46,128,151,163,175,166,139,143,107,114,105] },
+        { pct: 10, moved: 48,  prev: 28.51, pr: 0.995, h: [42,116,136,146,202,187,139,143,107,114,105] },
+        { pct: 25, moved: 121, prev: 28.25, pr: 0.986, h: [37, 97,111,122,234,228,139,143,107,114,105] },
+        { pct: 50, moved: 242, prev: 27.87, pr: 0.972, h: [21, 68, 75, 82,307,276,139,143,107,114,105] }
+      ]
+    },
+    rel: {
+      thr: 1.73, thrPct: 6.92 / 11,
+      steps: [
+        { pct: 0,  moved: 0,   prev: 28.70, pr: 1.000, h: [46,128,151,163,175,166,139,143,107,114,105] },
+        { pct: 10, moved: 95,  prev: 28.20, pr: 0.984, h: [44,109,138,151,154,150,127,168,143,145,108] },
+        { pct: 25, moved: 238, prev: 27.55, pr: 0.961, h: [39, 93,116,125,136,115,106,233,167,201,106] },
+        { pct: 50, moved: 476, prev: 26.37, pr: 0.920, h: [28, 58, 82, 74, 87, 83, 80,306,264,263,112] }
+      ]
+    }
+  };
+
+  var MAX = 320, type = "abs", idx = 0;
+  var chart = root.querySelector("#mtp-chart");
+  var readout = root.querySelector("#mtp-readout");
+  var desc = root.querySelector("#mtp-desc");
+
+  function render() {
+    var set = DATA[type], step = set.steps[idx], base = set.steps[0].h;
+
+    var bars = "";
+    for (var i = 0; i < 11; i++) {
+      var lo = (i * 0.25).toFixed(2);
+      bars += '<div class="mtp-bar-slot" title="PIR ' + lo + ' to ' +
+        ((i + 1) * 0.25).toFixed(2) + ': ' + step.h[i] + ' people">' +
+        '<span class="mtp-ghost" style="height:' + (100 * base[i] / MAX) + '%"></span>' +
+        '<span class="mtp-bar' + (step.h[i] > base[i] ? " up" : (step.h[i] < base[i] ? " down" : "")) +
+          '" style="height:' + (100 * step.h[i] / MAX) + '%"></span>' +
+        '</div>';
+    }
+
+    chart.innerHTML =
+      '<div class="mtp-plot">' + bars +
+        '<span class="mtp-thrline" style="left:' + (100 * set.thrPct) + '%">' +
+          '<i></i><b>' + set.thr.toFixed(2) + '</b></span>' +
+      '</div>' +
+      '<div class="mtp-axis"><span>0</span><span>1.0</span><span>2.0</span><span>2.75</span></div>' +
+      '<p class="mtp-axis-lab">Household income as a multiple of the poverty line (PIR). ' +
+      'Incomes above 2.75 are not shown and are untouched by every policy here.</p>';
+
+    readout.innerHTML =
+      '<div class="std-mean"><span>Households lifted</span><b>' + step.moved + '</b></div>' +
+      '<div class="std-mean"><span>Gum disease prevalence</span><b>' + step.prev.toFixed(1) + '%</b></div>' +
+      '<div class="std-mean diff"><span>Prevalence ratio</span><b>' + step.pr.toFixed(3) + '</b></div>';
+
+    if (idx === 0) {
+      desc.innerHTML = "The distribution as it actually is. The pale bars behind every chart " +
+        "keep showing this starting point so you can see what moved.";
+    } else {
+      var pctDrop = ((1 - step.pr) * 100).toFixed(1);
+      desc.innerHTML = "<b>" + step.moved + "</b> of 3,000 households are lifted above the " +
+        (type === "abs" ? "absolute" : "relative") + " line. Bars below the line shrink, bars " +
+        "just above it grow, and the rest of the distribution never moves. Gum disease falls by <b>" +
+        pctDrop + "%</b>.";
+    }
+
+    root.querySelectorAll(".mtp-toggle button").forEach(function (b) {
+      b.classList.toggle("on", b.dataset.type === type);
+    });
+  }
+
+  root.querySelectorAll(".mtp-toggle button").forEach(function (b) {
+    b.addEventListener("click", function () { type = b.dataset.type; render(); });
+  });
+  root.querySelector("#mtp-range").addEventListener("input", function (e) {
+    idx = parseInt(e.target.value, 10); render();
+  });
+
+  render();
+})();
+</script>
+```
+
+<p class="visual-caption">Teaching data. Notice that nothing above PIR 2.75 ever changes, and that no household is moved further than a short distance. That is what keeps the question answerable.</p>
+
+::: {.callout-note title="What the policy actually does, step by step" collapse="true"}
+1. Identify every household below the chosen line.
+2. Select the stated share of them, say half. Which half is not specified, which is exactly the third source of chance from Activity 1.
+3. Raise each selected household's income to somewhere just above the line.
+4. Leave everybody else exactly as they are.
+5. Work out what the population's gum disease level would be under that new income distribution, using the standardisation machinery from Activity 2.
+
+Step 3 is the modified treatment policy. Step 5 is g-computation. The two ideas combine to answer a question neither could answer alone.
+:::
+
+## The finding this makes possible
+
+Compare the two lines in the display above at the same 50% setting. Targeting the relative line does about three times as much work as targeting the absolute line.
+
+The published study found the same thing, more strongly [@cooray2025poverty].
+
+::: {.figure-frame role="img" aria-label="For a 50 percent reduction, targeting absolute poverty gave a prevalence ratio of 0.96 and 1.1 million cases averted, while targeting relative poverty gave 0.88 and 5.4 million cases averted." tabindex="0"}
+::: {.contrast-strip}
+::: {.estimate-box .naive}
+<span class="big">0.96</span>
+<span class="lab">50% reduction in **absolute** poverty<br>1.1 million cases of gum disease averted</span>
+:::
+
+::: {.contrast-symbol}
+vs
+:::
+
+::: {.estimate-box .truth}
+<span class="big">0.88</span>
+<span class="lab">50% reduction in **relative** poverty<br>5.4 million cases averted</span>
+:::
+:::
+
+<p class="visual-caption">Published results for gum disease among US adults. Nearly five times as many cases averted from the same headline percentage reduction.</p>
+:::
+
+::: {.callout-important title="Why relative poverty did more, and why it is not what most people first assume"}
+The tempting explanation is that relative poverty is more damaging per person. That is not what the analysis shows.
+
+The relative line sits well above the absolute line, so many more households are below it. A 50% reduction therefore lifts a far larger number of people. In the teaching data, the same headline percentage moved 242 households when aimed at the absolute line and 476 when aimed at the relative one.
+
+This is Geoffrey Rose's argument about population strategies, arriving through a different door [@rose2008strategy]. A modest improvement spread across many people usually prevents more disease than a large improvement concentrated in a few. The poverty study is a worked example of that principle, and it only becomes visible once the intervention is specified as a shift rather than a category.
+:::
+
+## What this approach does not give you
+
+::: {.figure-frame role="img" aria-label="Three limits: the analysis does not say how to raise incomes, it estimates an intervention target rather than a programme, and the causal assumptions from Session 3 still apply in full." tabindex="0"}
+::: {.role-grid}
+::: {.role-card .limit}
+### It does not say **how**
+
+The analysis describes a change in the income distribution. It is silent on whether that change comes from tax credits, wages, benefits, or housing costs, and those may have different side effects.
+:::
+
+::: {.role-card .limit}
+### It estimates a target, not a programme
+
+The result identifies income as worth intervening on and quantifies the prize. It is not an evaluation of any actual scheme. No scheme was studied.
+:::
+
+::: {.role-card .limit}
+### The old assumptions have not gone anywhere
+
+Shifting rather than setting solves positivity. It does nothing for unmeasured confounding, and nothing for a cross-sectional design. Activity 5 returns to this.
+:::
+:::
+
+<p class="visual-caption">Modified treatment policies make a question answerable. They do not make it answered.</p>
+:::
+
+## Optional: build a modified treatment policy in R
+
+::: {.callout-tip appearance="simple"}
+Two new pieces appear. `sample()` picks households at random, and `poly(pir, 4)` lets the model bend rather than assuming income acts in a straight line. Everything else is the standardisation code from Activity 2.
+:::
+
+<p class="code-purpose">First, the shift rule itself. This is the whole idea, in five lines.</p>
+
+::: {.code-explainer}
+#### Line by line
+
+```{=html}
+<div class="code-walk">
+  <div class="code-walk-row">
+    <span class="cw-num">1</span>
+    <span class="cw-code">below &lt;- which(pir &lt; threshold)</span>
+    <span class="cw-plain">Find the households the policy is aimed at. Nobody else is touched.</span>
+  </div>
+  <div class="code-walk-row">
+    <span class="cw-num">2</span>
+    <span class="cw-code">sample(below, share * length(below))</span>
+    <span class="cw-plain">Choose the stated share of them. The programme does not reach everyone, and this is where that gets built in.</span>
+  </div>
+  <div class="code-walk-row">
+    <span class="cw-num">3</span>
+    <span class="cw-code">runif(n, thr * 1.02, thr * 1.45)</span>
+    <span class="cw-plain">Land them just above the line, spread out rather than piled on it. A short, realistic move.</span>
+  </div>
+  <div class="code-walk-row">
+    <span class="cw-num">4</span>
+    <span class="cw-code">new[chosen] &lt;- ...</span>
+    <span class="cw-plain">Everyone else keeps their own income exactly. That is what makes this a <em>modified</em> policy.</span>
+  </div>
+</div>
+```
+:::
+
+```{r}
+library(tidyverse)
+
+d <- read_csv("data/poverty_oral.csv", show_col_types = FALSE)
+
+lift_over_line <- function(pir, threshold, share) {
+  below  <- which(pir < threshold)
+  chosen <- sample(below, round(share * length(below)))
+  new    <- pir
+  new[chosen] <- runif(length(chosen), threshold * 1.02, threshold * 1.45)
+  new
+}
+```
+
+<p class="code-purpose">Then standardise, exactly as in Activity 2, but predicting under the shifted incomes.</p>
+
+```{r}
+fit <- glm(perio ~ poly(pir, 4) + age + comorbid + married,
+           data = d, family = binomial)
+
+prevalence_under <- function(pir_new) {
+  mean(predict(fit, mutate(d, pir = pir_new), type = "response"))
+}
+
+observed <- prevalence_under(d$pir)
+
+set.seed(99)
+absolute_50 <- lift_over_line(d$pir, threshold = 1.00, share = 0.50)
+
+set.seed(99)
+relative_50 <- lift_over_line(d$pir, threshold = 1.73, share = 0.50)
+
+round(c(
+  households_lifted_absolute = sum(absolute_50 != d$pir),
+  households_lifted_relative = sum(relative_50 != d$pir)
+))
+
+round(c(
+  observed_prevalence = 100 * observed,
+  after_absolute_50   = 100 * prevalence_under(absolute_50),
+  after_relative_50   = 100 * prevalence_under(relative_50)
+), 2)
+```
+
+The relative-poverty policy lifts about twice as many households and delivers about three times the reduction. Nothing in the code treats the two lines differently. The only thing that changed is the number 1.00 becoming 1.73.
+
+<p class="code-purpose">For contrast, the static intervention that started this activity.</p>
+
+```{r}
+# "What if everyone had a PIR of 4?" The model answers without complaint.
+round(100 * prevalence_under(rep(4, nrow(d))), 1)
+
+# How many people in the data support that question for the most disadvantaged?
+d |>
+  filter(comorbid == 1, married == 0) |>
+  summarise(group_size = n(), with_income_above_3 = sum(pir > 3))
+```
+
+Forty-one people out of 193. The 20.9% is mostly the model's assumptions, presented with the same confidence as any other number.
+
+## Your response
+
+::: {.activity-card data-activity-id="s4-a3" data-activity-title="Activity 3: Policies people could actually deliver"}
+
+### Task 1 — Diagnose a static intervention
+
+Find an exposure in your own field that is usually analysed as though it could be set to a fixed value for everyone, such as body mass index, blood pressure, sugar intake, or years of education. Describe the static version of the question, then name the group of people for whom the data almost certainly contain no evidence.
+
+<label for="a3-static"><strong>Your static question and its blind spot</strong></label>
+
+```{=html}
+<textarea id="a3-static" rows="5" class="note-box" placeholder="The static question would be: what if everyone's ... were set to ... The people the data cannot speak for are ..."></textarea>
+```
+
+### Task 2 — Write a shift rule
+
+Rewrite that same question as a modified treatment policy. Be specific about how far each person moves, who is included, and what share of them the programme reaches.
+
+<label for="a3-shift"><strong>Your shift rule</strong></label>
+
+```{=html}
+<textarea id="a3-shift" rows="5" class="note-box" placeholder="Among people whose ... is below ..., raise it to ... This would reach ... % of them. Everyone else is unchanged."></textarea>
+```
+
+### Task 3 — Explain the absolute and relative finding
+
+A colleague reads that reducing relative poverty averts five times more gum disease than reducing absolute poverty, and concludes that relative poverty is five times more harmful. Explain why that conclusion does not follow.
+
+<label for="a3-rel"><strong>Your explanation</strong></label>
+
+```{=html}
+<textarea id="a3-rel" rows="4" class="note-box" placeholder="The two policies do not move the same number of people, because ... So the comparison is between ... rather than between ..."></textarea>
+```
+
+### Task 4 — State the limits honestly
+
+Imagine presenting your shift rule from Task 2 to a funding committee. Write the two sentences you would use to describe what your estimate does **not** establish.
+
+<label for="a3-limits"><strong>Your two sentences</strong></label>
+
+```{=html}
+<textarea id="a3-limits" rows="4" class="note-box" placeholder="This estimate does not show ... and it does not tell us ..."></textarea>
+```
+
+<button type="button" class="btn btn-primary submit-activity-response">Send Activity 3 response</button>
+:::
+
+## Worked solutions
+
+::: {.callout-tip title="Show worked solution — Task 1" collapse="true"}
+Body mass index is the clearest example. A great many papers report the effect of "BMI" as though everyone could be assigned a BMI of 22.
+
+The people the data cannot speak for are those at the extremes. If someone has a BMI of 45, there is nobody in the data who resembles them in every other respect and has a BMI of 22, because the combination barely exists. The model will still produce an estimate for them, built entirely from the shape imposed on it.
+
+The same applies to years of education, where "what if everyone had a degree" asks about people whose circumstances made that essentially impossible, and to blood pressure, where the target is often below anything achievable without medication that has its own effects.
+:::
+
+::: {.callout-tip title="Show worked solution — Task 2" collapse="true"}
+A good shift rule has four parts: who is included, how far they move, what share are reached, and who is left alone.
+
+For example: "Among adults with a BMI above 30, reduce BMI by 5% over two years. Assume the programme reaches 40% of eligible adults. Everybody with a BMI of 30 or below is unchanged."
+
+Every element of that is arguable, which is the point. A committee can dispute whether 5% is achievable or whether 40% uptake is realistic. Nobody can dispute the meaning of "what if everyone had a BMI of 22", because it does not have one.
+
+Weaker answers keep a fixed target, such as "everyone reduces to a BMI of 25". That is still static for anyone starting above 25, and reintroduces the original problem.
+:::
+
+::: {.callout-tip title="Show worked solution — Task 3" collapse="true"}
+The two policies do not do the same amount of work. The relative poverty line sits above the absolute line, so many more households fall below it, and a 50% reduction therefore lifts many more households. In the teaching data the figures were 242 households against 476.
+
+The comparison is between two policies of different sizes, not between two kinds of poverty of different severity. Harmfulness per household would need a comparison holding the number of households moved constant, which is not what either analysis reports.
+
+The finding is still important, and its correct reading is a practical one: for the same headline percentage target, aiming at relative poverty reaches more people and prevents more disease. That is Rose's population strategy, and it is an argument about the reach of a policy rather than the potency of an exposure.
+:::
+
+::: {.callout-tip title="Show worked solution — Task 4" collapse="true"}
+Two honest sentences might be:
+
+"This estimate tells us how much disease would be prevented if the income distribution shifted in the way described, and it does not tell us how to bring that shift about or what it would cost."
+
+"It assumes we have accounted for everything that drives both income and oral health, which cannot be verified, and the cross-sectional design means we are assuming the income came first."
+
+Answers that promise a programme will work, or that describe the estimate as an evaluation, have overstated it. The value of this method is that it identifies where intervening would pay off and how much is at stake. Turning that into a deliverable programme is separate work.
+:::
+
+::: {.callout-note title="Coming next"}
+[Activity 4](activity-4.qmd) takes the obvious follow-up question. If shifting income is difficult and slow, could we get some of the same benefit by acting on the things that income affects, such as access to care, smoking, or diet?
+:::
