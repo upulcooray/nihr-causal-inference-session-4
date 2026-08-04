@@ -1,4 +1,4 @@
-## Session 4 teaching dataset: poverty and oral health (simulated, NHANES-shaped)
+## Session 4 teaching dataset: poverty and untreated caries (simulated, NHANES-shaped)
 suppressMessages(library(tidyverse))
 set.seed(2026)
 
@@ -25,20 +25,20 @@ sugar   <- round(pmax(0, 0.70 + 0.52 * lowinc + 0.12 * comorbid - 0.12 * married
                         rnorm(n, 0, 0.55)), 2)
 
 # ---- Outcome ---------------------------------------------------------------
-p_perio <- plogis(-1.35 + 0.50 * lowinc - 0.50 * insured + 0.70 * smoker +
+p_caries <- plogis(-1.35 + 0.50 * lowinc - 0.50 * insured + 0.70 * smoker +
                     0.28 * sugar + 0.040 * (age - 50) + 0.90 * comorbid - 0.60 * married)
-perio <- rbinom(n, 1, p_perio)
+caries <- rbinom(n, 1, p_caries)
 
 d <- tibble(
   id = sprintf("P%04d", 1:n),
-  age, comorbid, married, pir, poor, insured, smoker, sugar, perio
+  age, comorbid, married, pir, poor, insured, smoker, sugar, caries
 )
 
 cat("=== SHAPE ===\n")
 cat("n =", n, " % poor =", round(100 * mean(poor), 1),
-    " % perio =", round(100 * mean(perio), 1), "\n")
-cat("perio among poor  =", round(100 * mean(perio[poor == 1]), 1), "\n")
-cat("perio among not   =", round(100 * mean(perio[poor == 0]), 1), "\n")
+    " % caries =", round(100 * mean(caries), 1), "\n")
+cat("caries among poor  =", round(100 * mean(caries[poor == 1]), 1), "\n")
+cat("caries among not   =", round(100 * mean(caries[poor == 0]), 1), "\n")
 cat("median pir =", round(median(pir), 2), " 60% of median =", round(0.6 * median(pir), 2), "\n")
 cat("insured poor/not:", round(100*mean(insured[poor==1]),1), round(100*mean(insured[poor==0]),1), "\n")
 cat("smoker  poor/not:", round(100*mean(smoker[poor==1]),1),  round(100*mean(smoker[poor==0]),1), "\n")
@@ -52,29 +52,29 @@ write_csv(d, "poverty_oral.csv")
 cat("\n=== ACTIVITY 2 ===\n")
 
 # Crude
-crude <- mean(d$perio[d$poor == 1]) - mean(d$perio[d$poor == 0])
-crude_pr <- mean(d$perio[d$poor == 1]) / mean(d$perio[d$poor == 0])
+crude <- mean(d$caries[d$poor == 1]) - mean(d$caries[d$poor == 0])
+crude_pr <- mean(d$caries[d$poor == 1]) / mean(d$caries[d$poor == 0])
 cat("crude PD per 100 =", round(100 * crude, 1), " PR =", round(crude_pr, 2), "\n")
 
 # 1. Regression (logistic, read the coefficient -> OR)
-m_reg <- glm(perio ~ poor + age + comorbid + married, data = d, family = binomial)
+m_reg <- glm(caries ~ poor + age + comorbid + married, data = d, family = binomial)
 cat("regression OR for poor =", round(exp(coef(m_reg)["poor"]), 2), "\n")
 # linear probability version for a risk-difference reading
-m_lin <- lm(perio ~ poor + age + comorbid + married, data = d)
+m_lin <- lm(caries ~ poor + age + comorbid + married, data = d)
 cat("linear-model PD per 100 =", round(100 * coef(m_lin)["poor"], 1), "\n")
 
 # 2. IPW
 ps  <- glm(poor ~ age + comorbid + married, data = d, family = binomial)$fitted
 w   <- ifelse(d$poor == 1, 1 / ps, 1 / (1 - ps))
-ipw1 <- sum(w * d$poor * d$perio) / sum(w * d$poor)
-ipw0 <- sum(w * (1 - d$poor) * d$perio) / sum(w * (1 - d$poor))
+ipw1 <- sum(w * d$poor * d$caries) / sum(w * d$poor)
+ipw0 <- sum(w * (1 - d$poor) * d$caries) / sum(w * (1 - d$poor))
 cat("IPW: risk if all poor =", round(100*ipw1,1), " if none poor =", round(100*ipw0,1),
     " PD =", round(100 * (ipw1 - ipw0), 1), " PR =", round(ipw1/ipw0, 2), "\n")
 cat("weight range:", round(range(w), 2), " mean w poor:", round(mean(w[d$poor==1]),2),
     " mean w notpoor:", round(mean(w[d$poor==0]),2), "\n")
 
 # 3. G-computation
-gfit <- glm(perio ~ poor + age + comorbid + married, data = d, family = binomial)
+gfit <- glm(caries ~ poor + age + comorbid + married, data = d, family = binomial)
 g1 <- mean(predict(gfit, mutate(d, poor = 1), type = "response"))
 g0 <- mean(predict(gfit, mutate(d, poor = 0), type = "response"))
 cat("G-comp: all poor =", round(100*g1,1), " none poor =", round(100*g0,1),
@@ -135,12 +135,12 @@ cat("% below absolute =", round(100*mean(d$pir < 1), 1),
     " % below relative =", round(100*mean(d$pir < rel_thr), 1), "\n")
 
 # G-computation estimator for a shifted PIR (total effect: no mediators in model)
-gm <- glm(perio ~ poly(pir, 4) + age + comorbid + married, data = d, family = binomial)
+gm <- glm(caries ~ poly(pir, 4) + age + comorbid + married, data = d, family = binomial)
 est_prev <- function(pir_new) mean(predict(gm, mutate(d, pir = pir_new), type = "response"))
 
 obs_est  <- est_prev(d$pir)
 obs_true <- true_prev(d$pir)
-cat("\nobserved prevalence: raw =", round(100*mean(d$perio),1),
+cat("\nobserved prevalence: raw =", round(100*mean(d$caries),1),
     " model =", round(100*obs_est,1), " truth =", round(100*obs_true,1), "\n\n")
 
 res <- map_dfr(c(0.10, 0.25, 0.50), function(p) {
@@ -175,7 +175,7 @@ cat("\n=== ACTIVITY 4 ===\n")
 fit_ins <- glm(insured ~ poor + age + comorbid + married, data = d, family = binomial)
 fit_smk <- glm(smoker  ~ poor + age + comorbid + married, data = d, family = binomial)
 fit_sug <- lm(sugar    ~ poor + age + comorbid + married, data = d)
-fit_y   <- glm(perio ~ poor + insured + smoker + sugar + age + comorbid + married,
+fit_y   <- glm(caries ~ poor + insured + smoker + sugar + age + comorbid + married,
                data = d, family = binomial)
 sug_sd <- sigma(fit_sug)
 

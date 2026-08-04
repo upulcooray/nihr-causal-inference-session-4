@@ -4,14 +4,14 @@ subtitle: "Regression, weighting, and standardisation, and why they answer the s
 ---
 
 ::: {.learning-question}
-**Learning question:** Adults in poverty have twice as much gum disease. How much of that is poverty, and how much is everything else that comes with it?
+**Learning question:** Adults in poverty have twice as much caries. How much of that is poverty, and how much is everything else that comes with it?
 :::
 
 ## The gap we have to explain
 
-In the teaching dataset, gum disease is far more common among adults below the poverty line.
+In the teaching dataset, caries is far more common among adults below the poverty line.
 
-::: {.figure-frame role="img" aria-label="In the teaching data, 51.4 percent of adults below the poverty line have gum disease compared with 24.3 percent above it, a difference of 27.2 per 100." tabindex="0"}
+::: {.figure-frame role="img" aria-label="In the teaching data, 51.4 percent of adults below the poverty line have caries compared with 24.3 percent above it, a difference of 27.2 per 100." tabindex="0"}
 ::: {.contrast-strip}
 ::: {.estimate-box .naive}
 <span class="big">51.4%</span>
@@ -50,66 +50,66 @@ Session 3 taught us not to call this the effect of poverty, and the reason is vi
 </div>
 ```
 
-<p class="visual-caption">The groups are not fair substitutes for each other. A long-term condition makes gum disease more likely on its own, so part of the 27.2 gap belongs to illness rather than to income.</p>
+<p class="visual-caption">The groups are not fair substitutes for each other. A long-term condition makes caries more likely on its own, so part of the 27.2 gap belongs to illness rather than to income.</p>
 :::
 
 ::: {.key-idea}
 The two groups fail Session 3's swap test. If you swapped them over, you would not get the same answer, because one group is sicker and more often living alone regardless of income.
 
-This activity fixes that. It does so three times, in three different ways, and the interesting part is that all three give the same answer.
+This activity corrects that imbalance three times over, using three different methods. All three give the same answer.
 :::
 
-## Three roads to the same destination
+## Three ways of controlling confounding
 
-Everyone who works with observational data uses one of these three. They look completely different in a methods section and they are solving one problem.
+Most observational analyses use one of these three. They read very differently in a methods section and they address the same problem.
 
-::: {.figure-frame role="img" aria-label="Three approaches: regression puts the confounders in the outcome model, weighting rebuilds a balanced population, and standardisation predicts everyone under both options. All three arrive at a fair comparison." tabindex="0"}
-::: {.roads-grid}
-::: {.road-card .r1}
-<span class="road-num">Road 1</span>
+::: {.figure-frame role="img" aria-label="Three approaches: regression puts the confounders in the outcome model, weighting rebuilds a balanced population, and standardisation predicts everyone under both options. All three produce a fair comparison." tabindex="0"}
+::: {.approach-grid}
+::: {.approach-card .r1}
+<span class="approach-num">Approach 1</span>
 
 ### Regression
 
-**Adjust the outcome.**
+**Adjust in the outcome model.**
 
-Build one model of gum disease that includes income *and* the confounders, then read off the income part.
+Fit one model of caries that includes income *and* the confounders, then read the coefficient for income.
 
-<span class="road-motto">"Compare like with like."</span>
+<span class="approach-note">Depends on the outcome model.</span>
 :::
 
-::: {.road-card .r2}
-<span class="road-num">Road 2</span>
+::: {.approach-card .r2}
+<span class="approach-num">Approach 2</span>
 
 ### Weighting
 
-**Adjust the population.**
+**Adjust the composition of the population.**
 
-Give people different importance so that the two groups end up looking alike, then compare the two groups directly.
+Weight people so that the two income groups become comparable on the confounders, then compare the groups directly.
 
-<span class="road-motto">"Rebuild a fair sample."</span>
+<span class="approach-note">Depends on the exposure model.</span>
 :::
 
-::: {.road-card .r3}
-<span class="road-num">Road 3</span>
+::: {.approach-card .r3}
+<span class="approach-num">Approach 3</span>
 
 ### Standardisation
 
 **Adjust by prediction.**
 
-Take everybody, work out their risk under each option, and average.
+Estimate every person's risk under each option, then average across the whole population.
 
-<span class="road-motto">"Same people, both worlds."</span>
+<span class="approach-note">Depends on the outcome model.</span>
 :::
 :::
 
-<p class="visual-caption">Road 3 is the method from Session 3 Activity 4. You already know one of the three.</p>
+<p class="visual-caption">The third approach is the method from Session 3 Activity 4, so one of the three is already familiar.</p>
 :::
 
-## Road 1: regression
+## Regression
 
-This is the most familiar. Put the confounders into the model alongside the exposure and read the number attached to the exposure.
+Regression is the most familiar of the three. The confounders enter the model alongside the exposure, and the coefficient for the exposure is taken as the adjusted effect.
 
-The intuition is that the model compares poor and non-poor people **who are alike on the confounders**. Among people of the same age, same health status, and same marital status, what is left of the income gap?
+In effect, the model compares adults above and below the poverty line **who are alike on the confounders**. Among people of the same age, health status, and marital status, it asks how much of the income gap remains.
 
 ::: {.figure-frame role="img" aria-label="Regression compares poor and non-poor people within strata defined by the confounders, then combines the within-stratum comparisons." tabindex="0"}
 ```{=html}
@@ -149,33 +149,31 @@ The intuition is that the model compares poor and non-poor people **who are alik
 <p class="visual-caption">Within each box the two groups are alike on the confounders, so the comparison inside a box is fair. Regression does this and pools the results.</p>
 :::
 
-It works, and it has two problems that matter.
+The approach works, and it has two limitations that matter.
 
-::: {.callout-warning title="Problem 1: the number you get may not be the number you want"}
+::: {.callout-warning title="Limitation 1: the coefficient is not the quantity you want"}
 Fit a logistic model to the teaching data and the coefficient for poverty gives an **odds ratio of 2.75**.
 
-An odds ratio is not a risk ratio, and it is not a difference in prevalence. It cannot be multiplied by a population to give cases averted. When the outcome is common, as gum disease is, an odds ratio is much further from 1.0 than the risk ratio and routinely gets misreported as one.
+An odds ratio is not a risk ratio, and it is not a difference in prevalence. It cannot be multiplied by a population to give cases averted. When the outcome is common, as caries is, an odds ratio is much further from 1.0 than the risk ratio and routinely gets misreported as one.
 
-Roads 2 and 3 hand you a prevalence directly, which is why the poverty study used them.
+Weighting and standardisation give a prevalence directly, which is why the poverty study used them.
 :::
 
-::: {.callout-warning title="Problem 2: it answers a slightly different question"}
+::: {.callout-warning title="Limitation 2: it answers a different question"}
 The regression coefficient describes the effect **within** groups of people who share the same age, health status, and marital status. The policy question asks what would happen to **the whole population** if income changed.
 
 Those two coincide only when the effect of income is identical in every subgroup. If poverty harms people with a long-term condition more than it harms others, the two questions have different answers, and only the population one is relevant to a health minister.
 :::
 
-## Road 2: weighting
+## Weighting
 
-This road leaves the outcome alone and repairs the population instead.
+Weighting leaves the outcome model aside and adjusts the composition of the population instead.
 
 ::: {.key-idea}
-The problem is that people with a long-term condition are over-represented among the poor and under-represented among the not-poor. So count each person by how **unusual** it is for someone like them to be in the group they are in.
+People with a long-term condition are over-represented below the poverty line and under-represented above it. Weighting counts each person in proportion to how **unusual** their combination of characteristics and exposure is.
 
-A person with a long-term condition who is not poor is unusual, so they stand in for many people like themselves. A person with a long-term condition who is poor is common, so they stand in for fewer.
+A person with a long-term condition who is above the line is unusual, so they stand in for many people like themselves. A person with a long-term condition who is below the line is common, so they stand in for fewer.
 :::
-
-Step through it below.
 
 ```{=html}
 <div class="anim-box ipw-anim" id="ipw-anim">
@@ -357,7 +355,7 @@ Step through it below.
 
 <p class="visual-caption">An illustrative schematic with ten people. The final figures come from applying the method to all 3,000 people in the teaching dataset.</p>
 
-Here is the weighting working on the real teaching data. The two groups start badly mismatched and end up almost identical.
+Applied to the full teaching dataset, weighting has the following effect. The two groups begin badly mismatched on the confounders and end up almost identical.
 
 ::: {.figure-frame role="img" aria-label="Before weighting, long-term conditions affect 27.9 percent below the line and 13.6 percent above. After weighting the figures are 16.7 and 16.0. Marriage moves from 40.3 and 63.3 to 58.4 and 59.5." tabindex="0"}
 ```{=html}
@@ -384,27 +382,27 @@ Here is the weighting working on the real teaching data. The two groups start ba
 </div>
 ```
 
-<p class="visual-caption">This table is the reason weighting is popular. You can show a reader that the comparison became fair, which no regression coefficient lets you do.</p>
+<p class="visual-caption">This table is the main reason weighting is used. It demonstrates to a reader that the comparison became fair, which a regression coefficient cannot do.</p>
 :::
 
-::: {.callout-warning title="The failure mode of weighting"}
-If somebody had almost no chance of being in the group they ended up in, their weight becomes enormous and a handful of people start to drive the whole result. In the teaching data the largest weight is 13, which is tolerable. Weights in the hundreds are a warning that the data cannot support the question.
+::: {.callout-warning title="Where weighting fails"}
+If somebody had almost no chance of being in the group they ended up in, their weight becomes very large and a handful of people drive the whole result. In the teaching data the largest weight is 13, which is tolerable. Weights in the hundreds indicate that the data cannot support the question being asked.
 
-That is Session 3's **positivity** assumption showing up as a practical symptom. Always look at the largest weight.
+This is Session 3's **positivity** assumption appearing as a practical symptom. Always inspect the largest weight.
 :::
 
-## Road 3: standardisation
+## Standardisation
 
-You already know this one. It is Session 3, Activity 4, unchanged.
+This is the method from Session 3, Activity 4, unchanged.
 
-::: {.figure-frame role="img" aria-label="Four steps: fit a model of gum disease using income and confounders, make two copies of everybody with income set below the line in one and above in the other, predict each person's risk in both, then average and subtract." tabindex="0"}
+::: {.figure-frame role="img" aria-label="Four steps: fit a model of caries using income and confounders, make two copies of everybody with income set below the line in one and above in the other, predict each person's risk in both, then average and subtract." tabindex="0"}
 ::: {.concept-flow}
 ::: {.concept-step}
 <span class="step-number">1</span>
 
 ### Fit
 
-Model gum disease from income **and** the confounders.
+Model caries from income **and** the confounders.
 :::
 
 ::: {.concept-step}
@@ -441,9 +439,9 @@ You will meet all three terms and they refer to the same procedure. **G-computat
 The poverty study describes its method as g-computation. It is doing what Session 3 called standardisation.
 :::
 
-Notice that Road 3 fits exactly the same model as Road 1. The difference is what you do with it. Road 1 reads a coefficient out of the model. Road 3 uses the model to predict everybody twice and then averages. That second step is what turns a within-group comparison into a population one, and it is what lets the answer come out as a prevalence.
+Standardisation fits exactly the same model as regression. The difference lies in what is done with the model afterwards. Regression reads a coefficient out of it. Standardisation uses it to predict every person twice and then averages. That second step converts a within-group comparison into a population one, and it is what allows the answer to be expressed as a prevalence.
 
-## The three roads compared
+## The three estimates compared
 
 ::: {.figure-frame role="img" aria-label="The crude estimate is 27.2 per 100. Regression gives 20.7, weighting gives 20.3, and standardisation gives 19.9. All three adjusted estimates cluster together and are well below the crude figure." tabindex="0"}
 ::: {.concept-flow .four}
@@ -480,32 +478,32 @@ Everybody predicted under both options.
 :::
 :::
 
-<p class="visual-caption">Difference in gum disease per 100 people. Teaching data. The regression figure uses a linear model so that it is on the same scale as the other two.</p>
+<p class="visual-caption">Difference in caries per 100 people. Teaching data. The regression figure uses a linear model so that it is on the same scale as the other two.</p>
 :::
 
 ::: {.key-idea}
-The three adjusted answers sit between 19.9 and 20.7. The crude answer sits at 27.2. The message is not that one road is right. It is that roughly seven of the 27 cases per 100 were never about income, and any of the three roads will tell you that.
+The three adjusted estimates sit between 19.9 and 20.7. The crude estimate sits at 27.2. No one of the three methods is the correct one. What matters is that roughly seven of the 27 cases per 100 were never attributable to income, and all three methods show this.
 :::
 
 ::: {.callout-note title="So why are they not identical?" collapse="true"}
 Because they lean on different things.
 
-Weighting depends on getting the **exposure** model right, meaning the model of who ends up poor. Standardisation depends on getting the **outcome** model right, meaning the model of who gets gum disease. Regression depends on the outcome model too, and additionally assumes the effect is the same in every subgroup.
+Weighting depends on getting the **exposure** model right, meaning the model of who ends up poor. Standardisation depends on getting the **outcome** model right, meaning the model of who gets caries. Regression depends on the outcome model too, and additionally assumes the effect is the same in every subgroup.
 
 None of these models is exactly right, so the three answers scatter a little. The scatter here is small, which is reassuring. A large scatter would be a signal that at least one model is badly wrong.
 
-This observation is what led to **doubly robust** methods, which combine the exposure model and the outcome model in a way that gives the right answer if **either** one is adequate. You get two chances instead of one. The poverty study used a doubly robust estimator called TMLE, together with machine learning for both models so that neither had to be guessed by hand [@cooray2025poverty].
+This observation led to **doubly robust** methods, which combine the exposure model and the outcome model so that the estimate is correct if **either** model is adequate. That gives two opportunities for a model to be right rather than one. The poverty study used a doubly robust estimator, TMLE, together with machine learning for both models so that neither functional form had to be specified by hand [@cooray2025poverty].
 :::
 
-## What none of the three roads can do for you
+## What none of the three methods can do
 
-All three rest on exactly the assumptions from Session 3, and no amount of statistical sophistication removes them.
+All three rest on the assumptions set out in Session 3, and no degree of statistical sophistication removes them.
 
 ::: {.role-grid}
 ::: {.role-card}
 ### Everything that pushed people into their group is in the model
 
-We adjusted for age, long-term conditions, and marital status. If education, childhood circumstances, or local job markets also drive both income and oral health, and they are not in the model, all three roads are still wrong by the same amount.
+We adjusted for age, long-term conditions, and marital status. If education, childhood circumstances, or local labour markets also drive both income and oral health, and they are not in the model, all three methods remain wrong by the same amount.
 
 <small>**Exchangeability.** This is the one that cannot be checked.</small>
 :::
@@ -513,7 +511,7 @@ We adjusted for age, long-term conditions, and marital status. If education, chi
 ::: {.role-card}
 ### Both options were genuinely possible for everyone
 
-If nobody with a long-term condition and no partner ever had an income above the line, then asking what would happen if they did is unanswerable. Weighting shows this as an extreme weight. The other two roads hide it.
+If nobody with a long-term condition and no partner ever had an income above the line, then asking what would happen if they did is unanswerable. Weighting reveals this as an extreme weight. The other two methods conceal it.
 
 <small>**Positivity.** Activity 3 is largely about this.</small>
 :::
@@ -521,20 +519,20 @@ If nobody with a long-term condition and no partner ever had an income above the
 ::: {.role-card}
 ### The exposure means one specific thing
 
-"Being poor" covers a household on 20% of the poverty line and one on 95%. If those are different situations, and they are, then the single number we just calculated is an average over a mixture we never specified.
+"Being poor" covers a household on 20% of the poverty line and one on 95%. Those are different circumstances, so the single estimate calculated above averages over a mixture that was never specified.
 
 <small>**Consistency.** Activity 3 is about this too.</small>
 :::
 :::
 
 ::: {.callout-important appearance="simple"}
-The last two boxes are why this session continues. We have now controlled confounding three different ways and produced a defensible number for a question that, on inspection, was never properly asked. Activity 3 goes back and asks it properly.
+The last two boxes are the reason the session continues. Confounding has now been controlled three ways, producing a defensible estimate for a question that, on inspection, was never properly specified. Activity 3 returns and specifies it.
 :::
 
-## Optional: all three roads in R
+## Optional: the three methods in R
 
 ::: {.callout-tip appearance="simple"}
-One new idea appears: `weighted.mean()`, which averages numbers while letting some count for more than others. Everything else is `glm()`, `predict()`, and arithmetic.
+One new function appears: `weighted.mean()`, which averages numbers while allowing some to count for more than others. Everything else is `glm()`, `predict()`, and arithmetic.
 :::
 
 ```{r}
@@ -545,24 +543,24 @@ d <- read_csv("data/poverty_oral.csv", show_col_types = FALSE)
 # The crude comparison: what we are trying to improve on
 d |>
   group_by(poor) |>
-  summarise(gum_disease = round(100 * mean(perio), 1), n = n())
+  summarise(caries = round(100 * mean(caries), 1), n = n())
 ```
 
-<p class="code-purpose">Road 1: put the confounders in the model and read the coefficient.</p>
+<p class="code-purpose">Regression: put the confounders in the model and read the coefficient.</p>
 
 ```{r}
-fit_logistic <- glm(perio ~ poor + age + comorbid + married,
+fit_logistic <- glm(caries ~ poor + age + comorbid + married,
                     data = d, family = binomial)
 
 # An odds ratio, which is NOT a risk ratio
 round(exp(coef(fit_logistic)["poor"]), 2)
 
 # The same idea on a scale you can actually use: difference in prevalence per 100
-fit_linear <- lm(perio ~ poor + age + comorbid + married, data = d)
+fit_linear <- lm(caries ~ poor + age + comorbid + married, data = d)
 round(100 * coef(fit_linear)["poor"], 1)
 ```
 
-<p class="code-purpose">Road 2: weight everyone by one divided by their chance of being in the group they are in.</p>
+<p class="code-purpose">Weighting: weight each person by one divided by their chance of being in the group they are in.</p>
 
 ::: {.code-explainer}
 #### Line by line
@@ -581,7 +579,7 @@ round(100 * coef(fit_linear)["poor"], 1)
   </div>
   <div class="code-walk-row">
     <span class="cw-num">3</span>
-    <span class="cw-code">weighted.mean(perio, w)</span>
+    <span class="cw-code">weighted.mean(caries, w)</span>
     <span class="cw-plain"><strong>Compare.</strong> Average the outcome in each group, letting the weights do the rebuilding.</span>
   </div>
 </div>
@@ -597,8 +595,8 @@ d_w <- d |> mutate(w = ifelse(poor == 1, 1 / ps, 1 / (1 - ps)))
 # Always look at this before believing the answer
 round(max(d_w$w), 1)
 
-risk_poor     <- with(filter(d_w, poor == 1), weighted.mean(perio, w))
-risk_not_poor <- with(filter(d_w, poor == 0), weighted.mean(perio, w))
+risk_poor     <- with(filter(d_w, poor == 1), weighted.mean(caries, w))
+risk_not_poor <- with(filter(d_w, poor == 0), weighted.mean(caries, w))
 
 round(100 * c(if_all_poor = risk_poor,
               if_none_poor = risk_not_poor,
@@ -620,7 +618,7 @@ d_w |>
   )
 ```
 
-<p class="code-purpose">Road 3: the Session 3 method, unchanged.</p>
+<p class="code-purpose">Standardisation: the Session 3 method, unchanged.</p>
 
 ```{r}
 world_poor     <- mutate(d, poor = 1)
@@ -646,14 +644,14 @@ The crude difference was 27.2 per 100 and the adjusted estimates were around 20.
 <textarea id="a2-gap" rows="4" class="note-box" placeholder="Adults below the poverty line were more likely to ... which independently causes ... so part of the crude gap was ..."></textarea>
 ```
 
-### Task 2 — Choose a road and justify it
+### Task 2 — Choose a method and justify it
 
-For a study in your own field, say which of the three roads you would use and why. Name one specific thing that could go wrong with your choice.
+For a study in your own field, state which of the three methods you would use and why. Name one specific thing that could go wrong with your choice.
 
-<label for="a2-road"><strong>Your choice and its weakness</strong></label>
+<label for="a2-method"><strong>Your choice and its weakness</strong></label>
 
 ```{=html}
-<textarea id="a2-road" rows="4" class="note-box" placeholder="I would use ... because ... The thing most likely to go wrong is ..."></textarea>
+<textarea id="a2-method" rows="4" class="note-box" placeholder="I would use ... because ... The thing most likely to go wrong is ..."></textarea>
 ```
 
 ### Task 3 — Read the weights
@@ -682,7 +680,7 @@ A paper reports an adjusted odds ratio of 2.75 for an outcome that affects 30% o
 ## Worked solutions
 
 ::: {.callout-tip title="Show worked solution — Task 1" collapse="true"}
-Adults below the poverty line were twice as likely to have a long-term health condition, 27.9% against 13.6%, and much less likely to be living with a partner, 40.3% against 63.3%. Both of those independently raise the risk of gum disease.
+Adults below the poverty line were twice as likely to have a long-term health condition, 27.9% against 13.6%, and much less likely to be living with a partner, 40.3% against 63.3%. Both of those independently raise the risk of caries.
 
 So when we compared the two groups directly, we were comparing poorer people against richer people **and** sicker people against healthier people **and** people living alone against people with partners, all at once. Roughly 6.9 of the 27.2 cases per 100 belonged to those other differences.
 
@@ -698,7 +696,7 @@ All three answers are defensible if the weakness is named honestly.
 
 **Regression** is a reasonable choice when the outcome is rare, the model is simple, and you genuinely want a within-subgroup effect. Its weakness is that it silently assumes the effect is the same everywhere, and that on a logistic scale it does not give you the quantity you want.
 
-The strongest answers note that in practice you would use a doubly robust method and get two chances rather than one.
+The strongest answers note that in practice a doubly robust method would be used, which requires only one of the two models to be adequate.
 :::
 
 ::: {.callout-tip title="Show worked solution — Task 3" collapse="true"}
@@ -708,15 +706,15 @@ The assumption in trouble is **positivity**. Somewhere in the data there is a co
 
 What to ask for: the distribution of weights rather than just the maximum; which characteristics the extreme-weight people share; whether the analysis is stable if the question is restricted to the range of people who could plausibly have gone either way. Truncating the weights is a common response and it is a patch rather than a solution, because it quietly changes the question being answered.
 
-Activity 3 shows the better response, which is to ask a question the data can support in the first place.
+Activity 3 sets out the better response, which is to ask a question the data can support in the first place.
 :::
 
 ::: {.callout-tip title="Show worked solution — Task 4" collapse="true"}
 An odds ratio compares odds, not risks. The two are close only when the outcome is rare. With an outcome affecting 30% of people, an odds ratio of 2.75 corresponds to a risk ratio closer to 1.8, so "nearly triples the risk" substantially overstates the finding.
 
-A corrected sentence: "After adjustment, gum disease was about 1.8 times as common among adults below the poverty line, an absolute difference of roughly 20 cases per 100."
+A corrected sentence: "After adjustment, caries was about 1.8 times as common among adults below the poverty line, an absolute difference of roughly 20 cases per 100."
 
-The general lesson is to report what you want the reader to understand. If you want a risk ratio or a risk difference, calculate one, using Road 2 or Road 3, rather than reporting an odds ratio and hoping it is read charitably.
+The general lesson is to report the quantity you want the reader to take away. If that is a risk ratio or a risk difference, estimate one, using weighting or standardisation, rather than reporting an odds ratio and relying on the reader to interpret it correctly.
 :::
 
 ::: {.callout-note title="Coming next"}

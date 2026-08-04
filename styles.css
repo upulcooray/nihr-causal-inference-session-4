@@ -2168,6 +2168,12 @@ table.response-types thead th {
 .role-card.finding  { border-top: 5px solid var(--course-green); text-align: center; }
 .role-card.finding.warn { border-top-color: var(--course-gold); background: #fffaf2; }
 
+/* Frameworks for defining a direct or indirect effect (Activity 4) */
+.role-card.type-controlled    { border-top: 5px solid var(--course-muted); background: #fbfcfc; }
+.role-card.type-natural       { border-top: 5px solid var(--course-red); background: #fdf8f7; }
+.role-card.type-interventional{ border-top: 5px solid var(--course-green); background: #f6fbf9; }
+.role-card em, .validity-card em { color: var(--course-muted); }
+
 .problem-tag {
   display: inline-block;
   margin-bottom: 0.5rem;
@@ -2265,7 +2271,12 @@ table.response-types thead th {
   background: #eef2f1;
   font-size: 0.88rem;
 }
-.result-table td small { display: block; color: var(--course-muted); font-size: 0.82rem; }
+/* Quarto's table postprocessor rewrites <small> inside a table as
+   <span class="small">, so every table rule below needs both selectors. */
+.result-table td small, .result-table td .small,
+.result-table th small, .result-table th .small {
+  display: block; font-weight: 400; color: var(--course-muted); font-size: 0.82rem;
+}
 .result-table td.hi { background: #eef6f2; font-weight: 700; }
 .balance-table td.ok  { background: #eef6f2; color: #145a48; font-weight: 600; }
 .balance-table td.bad { background: #fdf1ef; color: #8e332b; font-weight: 600; }
@@ -2273,10 +2284,16 @@ table.response-types thead th {
 .tools-table tr.ours th[scope="row"] { color: #145a48; }
 .parallel-table td.bad  { background: #fdf1ef; }
 .parallel-table td.good { background: #eef6f2; }
-.parallel-table th small { display: block; font-weight: 400; color: var(--course-muted); }
+.parallel-table th small, .parallel-table th .small { display: block; font-weight: 400; color: var(--course-muted); }
 .arms-table td.hi { background: #eef6f2; color: #145a48; }
 .arms-table td.lo { background: #fdf1ef; color: #8e332b; }
 .arms-table tr.ref-hi th, .arms-table tr.ref-lo th { font-weight: 800; }
+/* Each pathway cell has two parts: what happens to the distribution, then
+   which income group's distribution it takes. */
+.arms-table td small, .arms-table td .small {
+  display: block; margin-top: 0.15rem;
+  font-size: 0.82rem; font-weight: 400; opacity: 0.85;
+}
 
 /* --- activity 1: risk dot grids ------------------------------------------- */
 .risk-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -2351,11 +2368,14 @@ table.response-types thead th {
   display: flex; flex-wrap: wrap; gap: 0.9rem;
   margin: 0.5rem 0 0.9rem; font-size: 0.85rem; color: var(--course-muted);
 }
-.ci-plot { position: relative; padding: 1.6rem 0 0.4rem; }
+/* overflow:hidden keeps the reference lines below inside the plot. Without it
+   they run the full length of the page, because their height is fixed. */
+.ci-plot { position: relative; padding: 1.6rem 0 0.4rem; overflow: hidden; }
 .ci-axis { position: relative; height: 0; }
 .ci-ref { position: absolute; top: -1.5rem; transform: translateX(-50%);
   font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
-.ci-ref i { position: absolute; left: 50%; top: 1.1rem; width: 2px; height: 1000px; }
+.ci-ref i { position: absolute; left: 50%; top: 1.1rem; width: 2px; height: 1000px;
+  pointer-events: none; }
 .ci-ref.truth { color: #145a48; }
 .ci-ref.truth i { background: rgba(47, 125, 103, 0.45); }
 .ci-ref.null { color: #8e332b; }
@@ -2387,25 +2407,25 @@ table.response-types thead th {
 .verdict-row.wrong .verdict-tag { background: #b4443a; color: #fff; }
 .verdict-row.right .verdict-tag { background: #2f7d67; color: #fff; }
 
-/* --- activity 2: three roads ---------------------------------------------- */
-.roads-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
-.road-card {
+/* --- activity 2: the three approaches -------------------------------------- */
+.approach-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+.approach-card {
   border: 1px solid #cdded9; border-radius: 10px; background: #fff;
   padding: 1rem; box-shadow: 0 2px 8px rgba(31, 45, 47, 0.06);
 }
-.road-card h3 { margin: 0.35rem 0 0.5rem; font-size: 1.08rem; }
-.road-card.r1 { border-top: 5px solid #704c9f; }
-.road-card.r2 { border-top: 5px solid var(--course-blue); }
-.road-card.r3 { border-top: 5px solid var(--course-green); }
-.road-num {
+.approach-card h3 { margin: 0.35rem 0 0.5rem; font-size: 1.08rem; }
+.approach-card.r1 { border-top: 5px solid #704c9f; }
+.approach-card.r2 { border-top: 5px solid var(--course-blue); }
+.approach-card.r3 { border-top: 5px solid var(--course-green); }
+.approach-num {
   display: inline-block; padding: 0.12rem 0.5rem; border-radius: 5px;
   background: #eef2f1; color: var(--course-muted);
   font-size: 0.76rem; font-weight: 800; text-transform: uppercase;
 }
-.road-motto {
+.approach-note {
   display: block; margin-top: 0.6rem; padding-top: 0.5rem;
   border-top: 1px dashed var(--course-border);
-  font-style: italic; color: var(--course-muted); font-size: 0.9rem;
+  color: var(--course-muted); font-size: 0.9rem;
 }
 
 /* --- activity 2: strata visual -------------------------------------------- */
@@ -2661,13 +2681,21 @@ table.response-types thead th {
 /* --- activity 5: domains --------------------------------------------------- */
 .domain-list { display: grid; grid-template-columns: 1fr; gap: 0.55rem; }
 .domain-row {
-  display: grid; grid-template-columns: 2rem 1fr; gap: 0.8rem;
+  display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.8rem;
+  align-items: start;
   border: 1px solid #cdded9; border-radius: 9px; background: #fff;
   padding: 0.75rem 0.9rem;
 }
-.domain-row h3 { margin: 0 0 0.3rem; font-size: 1rem; grid-column: 2; }
-.domain-row p { margin: 0.25rem 0; grid-column: 2; }
-.domain-row > .dom-n { grid-row: 1 / span 3; }
+/* Quarto's section-divs setting wraps each heading and its body in a <section>,
+   and wraps the bare badge span in a <p>. The grid children are therefore the
+   badge paragraph and that section, not the h3 and p elements, so place them by
+   position rather than by tag. Without this the section lands in the 2rem
+   column and every word wraps onto its own line. */
+.domain-row > * { grid-column: 2; min-width: 0; }
+.domain-row > :first-child { grid-column: 1; grid-row: 1; margin: 0; }
+.domain-row > section { margin: 0; }
+.domain-row h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+.domain-row p { margin: 0.25rem 0; }
 .dom-n {
   display: inline-flex; width: 1.9rem; height: 1.9rem;
   align-items: center; justify-content: center; border-radius: 50%;
@@ -2741,7 +2769,7 @@ table.response-types thead th {
 /* --- responsive ------------------------------------------------------------ */
 @media (max-width: 900px) {
   .concept-flow.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .roads-grid, .report-grid { grid-template-columns: 1fr; }
+  .approach-grid, .report-grid { grid-template-columns: 1fr; }
   .rob-row { grid-template-columns: 1fr; }
   .mtp-controls { grid-template-columns: 1fr; gap: 0.9rem; }
 }

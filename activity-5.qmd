@@ -7,9 +7,47 @@ subtitle: "Structured risk-of-bias assessment, applied to the study in this sess
 **Learning question:** You now know four ways to produce a causal estimate. How do you decide whether any particular estimate deserves to be believed?
 :::
 
-## Why a checklist rather than a judgement
+## From assumptions to appraisal
 
-Session 3 named the four sources of bias. Naming them is not the same as checking for them, and left to ourselves we check inconsistently.
+Everything so far has rested on assumptions. That the compared groups are exchangeable once the right things are adjusted for. That nobody entered or left the analysis in a way that depends on both exposure and outcome. That exposure and outcome were measured accurately.
+
+None of those can be checked against the data. So the question that follows is a different kind of question, and it is the one this activity answers: **how do you judge whether those assumptions are likely to have held in a study somebody else published?**
+
+Three families of things go wrong, and different designs are vulnerable to different ones.
+
+::: {.figure-frame role="img" aria-label="Three common sources of bias: confounding, selection bias, and information or measurement bias." tabindex="0"}
+::: {.role-grid}
+::: {.role-card .problem-a}
+### Confounding
+
+Something else caused both the exposure and the outcome, and the analysis did not deal with it.
+
+The dominant threat in observational work, and the reason Activities 2, 3, and 4 exist.
+:::
+
+::: {.role-card .problem-b}
+### Selection bias
+
+Who ended up in the analysis depends on the exposure and the outcome together.
+
+Refusals, exclusions, loss to follow-up, and eligibility rules that quietly condition on a collider.
+:::
+
+::: {.role-card .problem-c}
+### Information bias
+
+The exposure or the outcome was measured with error.
+
+What matters is not the size of the error but whether it differs between the groups being compared.
+:::
+:::
+
+<p class="visual-caption">A randomised trial is largely protected from the first and exposed to the other two. An observational study of a circumstance is exposed to all three.</p>
+:::
+
+## Why a structured tool rather than an unaided judgement
+
+Session 3 named the four sources of bias. Naming them is not the same as checking for them, and unaided readers check inconsistently.
 
 ::: {.figure-frame role="img" aria-label="Without a tool, two reviewers reading the same paper reach different conclusions for unstated reasons. With a tool, they answer the same questions in the same order and their disagreement becomes visible and specific." tabindex="0"}
 ::: {.worlds-grid .two}
@@ -34,7 +72,7 @@ The reader can see exactly what was checked, and what was found.
 :::
 :::
 
-<p class="visual-caption">A tool does not make the judgement objective. It makes the judgement visible, comparable, and arguable.</p>
+<p class="visual-caption">A tool does not make the judgement objective. It makes the judgement visible and comparable, so that any disagreement can be located in a specific domain.</p>
 :::
 
 ## Which tool for which study
@@ -84,19 +122,66 @@ These tools are revised, sometimes substantially. ROBINS-I was first published i
 So a paper describing "the seven ROBINS-I domains" may be working from the older version. Always cite the version you used and download the current guidance from the tool's own site rather than working from a summary table in another paper.
 :::
 
-## The move that should look familiar
+::: {.callout-note appearance="simple"}
+The three tools ask about the same families of things going wrong: confounding, selection, measurement of the exposure, measurement of the outcome, missing data, and selective reporting. What changes between them is which of those threats the design makes plausible, and therefore how hard each question presses.
+:::
 
-Before ROBINS-E asks a single question about bias, it asks you to do something else. It asks you to describe **the trial you wish had been run**.
+## Quality assessment is not risk of bias
+
+The two get used as though they were the same exercise. They are not, and reviewers conflate them constantly.
+
+::: {.figure-frame role="img" aria-label="Traditional quality tools evaluate how well a study was conducted and reported. Risk of bias tools evaluate whether the estimate is likely to be a valid estimate of the causal effect." tabindex="0"}
+```{=html}
+<div class="table-scroll">
+<table class="parallel-table">
+  <thead>
+    <tr>
+      <th scope="col"></th>
+      <th scope="col">Traditional quality tools</th>
+      <th scope="col">Risk of bias tools</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">What is being judged</th>
+      <td class="bad">The overall methodological quality or reporting of a study.</td>
+      <td class="good">The internal validity of the estimated causal effect.</td>
+    </tr>
+    <tr>
+      <th scope="row">The question asked</th>
+      <td class="bad"><i>"Was this study well conducted?"</i></td>
+      <td class="good"><i>"Is the estimated effect likely to be a valid estimate of the causal effect?"</i></td>
+    </tr>
+    <tr>
+      <th scope="row">What comes out</th>
+      <td class="bad">Usually a score, often summed across items and cut at a threshold.</td>
+      <td class="good">A judgement per domain, with the overall rating set by the worst one.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+```
+
+<p class="visual-caption">The Newcastle-Ottawa Scale is the quality tool you will meet most often in oral health systematic reviews.</p>
+:::
+
+The distinction matters in practice. A study can be conducted and reported impeccably, with a clear protocol and careful fieldwork, and still produce a badly confounded estimate, because what it needed was a variable nobody collected. A quality score rewards the visible work. A risk-of-bias judgement addresses the estimate.
+
+Scoring causes a second problem. Adding items up treats the domains as interchangeable and lets good practice in five of them cancel a fatal flaw in the sixth. That is exactly the trade a risk-of-bias tool refuses to make.
+
+## Specifying the target trial first
+
+Before ROBINS-E asks a single question about bias, it requires a description of **the trial that would have been run** had it been possible.
 
 ::: {.key-idea}
 This is target-trial emulation, from Session 3 Activity 4, appearing as the first step of a risk-of-bias tool [@hernan2016targettrial].
 
-The logic is that you cannot say a study is biased until you have said what it was trying to estimate. Bias is a distance between what a study got and what it was aiming at, so somebody has to state the target.
+A study cannot be called biased until what it was trying to estimate has been stated. Bias is the distance between what a study obtained and what it was aiming at, so the target has to be specified.
 :::
 
 For the poverty study, the target trial looks like this.
 
-::: {.figure-frame role="img" aria-label="The target trial: US adults aged 30 to 70, randomly allocated to a household income lifted above the poverty line or to no change, followed for several years, with gum disease, decay, and dental pain measured at the end." tabindex="0"}
+::: {.figure-frame role="img" aria-label="The target trial: US adults aged 30 to 70, randomly allocated to a household income lifted above the poverty line or to no change, followed for several years, with untreated caries, periodontal disease, and dental pain measured at the end." tabindex="0"}
 ::: {.protocol-grid}
 ::: {.protocol-card}
 <span class="protocol-label">Who</span>
@@ -127,7 +212,7 @@ In a trial, at random. In these data, by circumstance.
 
 ### Outcomes
 
-Gum disease, untreated decay, and dental pain, some years later.
+Untreated caries, periodontal disease, and dental pain, some years later.
 :::
 
 ::: {.protocol-card}
@@ -142,7 +227,7 @@ The difference in prevalence between the two options.
 <p class="visual-caption">Write this down first. Every domain below is a way of asking how far the actual study fell from it.</p>
 :::
 
-Look at the fourth card. It says "some years later", and the actual study measured income and oral health **at the same visit**. That gap is going to matter.
+The fourth card specifies "some years later". The study measured income and oral health **at the same visit**. That discrepancy determines the rating in domain 1.
 
 ## The seven domains, in plain language
 
@@ -193,9 +278,9 @@ Often not applicable. Worth checking rather than assuming.
 
 ### Missing data
 
-**Who is missing, and is their absence related to what we are studying?**
+**Who is missing, and is their absence related to what is being studied?**
 
-The question is not how much is missing. It is whether the missing differ from the present.
+The relevant question is whether those with missing data differ from those without, rather than how many are missing.
 :::
 
 ::: {.domain-row}
@@ -205,7 +290,7 @@ The question is not how much is missing. It is whether the missing differ from t
 
 **Was the outcome measured the same way regardless of exposure?**
 
-Examined by a clinician, or reported by the participant. The difference matters.
+Examination by a clinician and self-report by the participant are not interchangeable.
 :::
 
 ::: {.domain-row}
@@ -225,12 +310,12 @@ Pre-registration, published code, and consistency between the protocol and the p
 ::: {.callout-important title="The overall judgement is the worst domain, not the average"}
 Six domains at low risk and one at high risk gives an overall judgement of **high risk**, not "mostly fine".
 
-The reasoning is straightforward. If the study is badly confounded, it does not matter how carefully the outcome was measured. A single serious flaw is enough to make the estimate untrustworthy, and averaging would let good practice elsewhere disguise it.
+If the study is badly confounded, it does not matter how carefully the outcome was measured. A single serious flaw is enough to make the estimate untrustworthy, and averaging would let good practice elsewhere disguise it.
 :::
 
-## Now do it
+## Apply the tool
 
-Work through the seven domains for the poverty study. The evidence you need is summarised in each row. Record your own judgement, then compare it with the worked assessment below.
+Work through the seven domains for the poverty study. The evidence for each is summarised in the corresponding row. Record your own judgement, then compare it with the worked assessment below.
 
 ```{=html}
 <div class="anim-box" id="rob-tool">
@@ -267,7 +352,7 @@ Work through the seven domains for the poverty study. The evidence you need is s
           "It is a single snapshot standing in for years of financial circumstance." },
     { n: 3, name: "Selection of participants",
       ev: "A national probability sample with survey weights, which is a strength. " +
-          "Gum disease and decay were only examined in two of the four survey cycles, so those outcomes " +
+          "Caries and periodontal examinations were carried out in only two of the four survey cycles, so those outcomes " +
           "use 6,543 of the 13,139 participants. People without teeth were excluded." },
     { n: 4, name: "Post-exposure interventions",
       ev: "Nothing was done to participants after their income was recorded. " +
@@ -277,7 +362,7 @@ Work through the seven domains for the poverty study. The evidence you need is s
           "five imputed datasets, and results pooled by standard rules. " +
           "The pattern of missingness is reported in the appendix." },
     { n: 6, name: "Measurement of the outcome",
-      ev: "Gum disease and decay were examined by licensed dentists trained to a common standard. " +
+      ev: "Caries and periodontal disease were examined by licensed dentists trained to a common standard. " +
           "Dental pain was self-reported over the past 12 months, which the authors note is open to " +
           "recall error that may differ between richer and poorer participants." },
     { n: 7, name: "Selection of the reported result",
@@ -341,17 +426,17 @@ Work through the seven domains for the poverty study. The evidence you need is s
 
 ## A worked assessment
 
-Below is a defensible assessment of the poverty study. It is written by the study's own first author, which is the spirit in which appraisal tools are meant to be used.
+The following assessment was written by the study's own first author, which is the spirit in which appraisal tools are meant to be used.
 
 ::: {.callout-tip title="Show the worked assessment" collapse="true"}
 **Domain 1, confounding: High risk.**
-The measured confounders are reasonable but incomplete. Education, occupation, and childhood circumstances all plausibly drive both income and oral health and were not available. More seriously, the design is cross-sectional, so income and gum disease were recorded at the same moment. The analysis assumes income came first, and for a slow disease like periodontitis, poor oral health could also have reduced earning capacity. This is the domain that determines the overall rating.
+The measured confounders are reasonable but incomplete. Education, occupation, and childhood circumstances all plausibly drive both income and oral health and were not available. More seriously, the design is cross-sectional, so income and caries were recorded at the same moment. The analysis assumes income came first, and untreated caries accumulates over years, so poor oral health could equally have reduced earning capacity. This is the domain that determines the overall rating.
 
 **Domain 2, measurement of the exposure: Some concerns.**
 The poverty income ratio is a well-established measure and the thresholds are official. The concern is that one snapshot of household income is being used to represent the circumstances that shaped a person's mouth over decades. That is a mismatch with the target trial, which specified a sustained change in income.
 
 **Domain 3, selection of participants: Some concerns.**
-The sampling is a genuine strength, being a national probability sample with weights applied. Two things pull the other way. Gum disease and decay were only examined in half the survey cycles, and people with no teeth were excluded, which removes those with the most severe past disease. Tooth loss is more common in poverty, so this exclusion plausibly relates to both exposure and outcome.
+The sampling is a genuine strength, being a national probability sample with weights applied. Two things pull the other way. Caries and periodontal examinations were carried out in only half the survey cycles, and people with no teeth were excluded, which removes those with the most severe past disease. Tooth loss is more common in poverty, so this exclusion plausibly relates to both exposure and outcome.
 
 **Domain 4, post-exposure interventions: Low risk.**
 Nothing happened to participants between exposure and outcome that would not happen in the target trial.
@@ -360,15 +445,39 @@ Nothing happened to participants between exposure and outcome that would not hap
 Missing values were imputed using an appropriate method, results were pooled correctly, and the pattern of missingness is documented. This is handled better than in most papers of this kind.
 
 **Domain 6, measurement of the outcome: Some concerns.**
-Gum disease and decay were examined by trained, licensed dentists working to a standard protocol, which is close to ideal. Dental pain is self-reported over 12 months and is open to differential recall. The paper says as much, and describes its pain finding as cautious.
+Caries and periodontal disease were examined by trained, licensed dentists working to a standard protocol, which is close to ideal. Dental pain is self-reported over 12 months and is open to differential recall. The paper says as much, and describes its pain finding as cautious.
 
 **Domain 7, selection of the reported result: Low risk.**
 All six pre-specified scenarios are reported for all three outcomes, the code is public, and reporting follows STROBE. The absence of a registered protocol is a minor concern rather than a serious one.
 
 **Overall: High risk of bias, driven by domain 1.**
 
-That sounds damning and is not meant to be. Almost every observational study of a social exposure lands here, because you cannot randomise poverty and you rarely have the childhood data. The judgement tells a reader what the main threat is and where to look for the next study, which is what it is for.
+The rating sounds damning and is not meant to be. Almost every observational study of a social exposure reaches it, because poverty cannot be randomised and childhood data are rarely available. The judgement tells a reader what the principal threat is and what the next study would need to do, which is its purpose.
 :::
+
+## What the rating does, and what it does not
+
+A "high risk of bias" label is easy to misread as a verdict on whether a study should have been published.
+
+::: {.figure-frame role="img" aria-label="Risk of bias tools do not fix bias. They tell a reader how to interpret the evidence." tabindex="0"}
+::: {.validity-grid}
+::: {.validity-card .myth}
+### It does not fix anything
+
+The estimate is exactly what it was before the assessment. Rating a study does not adjust it, reweight it, or shrink it towards the null. Nothing about the poverty study's numbers changed when domain 1 was called high risk.
+:::
+
+::: {.validity-card}
+### It guides interpretation
+
+The rating states where the threat lies, how much weight the estimate should carry in a synthesis, whether a recommendation can rest on it, and what the next study would need to measure.
+:::
+:::
+
+<p class="visual-caption">This is why the judgement belongs in the paper rather than in a reviewer's private notes.</p>
+:::
+
+The practical consequence follows in the next section. Domain 1 is high risk and cannot be repaired by analysis, so the appropriate response is to state how much unmeasured confounding it would take to overturn the result.
 
 ## When you cannot remove a bias, measure how much would be needed
 
@@ -376,10 +485,10 @@ Domain 1 cannot be fixed by better analysis. What you can do is ask how strong a
 
 The poverty study reports **E-values** for exactly this purpose [@vanderweele2017evalue].
 
-::: {.figure-frame role="img" aria-label="An E-value of 1.52 means an unmeasured confounder would need to be associated with both poverty and gum disease by a risk ratio of at least 1.52 each, beyond the measured confounders, to explain away the finding." tabindex="0"}
+::: {.figure-frame role="img" aria-label="An E-value of 1.58 means an unmeasured confounder would need to be associated with both poverty and untreated caries by a risk ratio of at least 1.58 each, beyond the measured confounders, to explain away the finding." tabindex="0"}
 ```{=html}
 <div class="eval-viz">
-  <p class="ev-q">How strong would an unmeasured confounder have to be to wipe out the finding?</p>
+  <p class="ev-q">How strong would an unmeasured confounder have to be to account for the finding?</p>
   <div class="ev-scale">
     <span class="ev-band" style="left:26%;width:11%"></span>
     <span class="ev-tick" style="left:0%">1.0<i></i><small>no association</small></span>
@@ -388,35 +497,35 @@ The poverty study reports **E-values** for exactly this purpose [@vanderweele201
   </div>
 
   <ul class="ev-list">
-    <li><span>Gum disease</span><b>1.52</b></li>
-    <li><span>Untreated decay</span><b>1.58</b></li>
+    <li><span>Untreated caries</span><b>1.58</b></li>
+    <li><span>Periodontal disease</span><b>1.52</b></li>
     <li><span>Dental pain</span><b>1.74</b></li>
   </ul>
-  <p class="ev-note">To explain away the 50% relative poverty result, something we did not measure would have to be linked to <b>both</b> poverty <b>and</b> gum disease by a risk ratio of at least 1.52, over and above age, sex, race, comorbidity, and marital status.</p>
+  <p class="ev-note">To account for the 50% relative poverty result for caries, something we did not measure would have to be linked to <b>both</b> poverty <b>and</b> untreated caries by a risk ratio of at least 1.58, over and above age, sex, race, comorbidity, and marital status.</p>
 </div>
 ```
 
-<p class="visual-caption">Published E-values for the 50% relative poverty reduction. Reading them is a judgement about the subject, not about statistics.</p>
+<p class="visual-caption">Published E-values for the 50% relative poverty reduction. Reading them is a judgement about the subject matter, not about statistics.</p>
 :::
 
 ::: {.callout-warning title="How to read an E-value honestly"}
-An E-value of 1.52 is **not** large. Education, childhood disadvantage, and neighbourhood conditions are all plausibly associated with both poverty and gum disease at around that strength.
+An E-value of 1.58 is **not** large. Education, childhood disadvantage, and neighbourhood conditions are all plausibly associated with both poverty and untreated caries at around that strength.
 
 So the correct reading is: an unmeasured confounder of quite ordinary strength could account for this finding. That is not a reason to discard the result, and it is a reason to describe it as consistent with a causal effect rather than as evidence of one.
 
-An E-value does not tell you whether such a confounder exists. It tells you how hard the sceptic's job is, and the sceptic's job here is not very hard.
+An E-value does not establish whether such a confounder exists. It establishes how demanding the sceptic's task is, and in this case the task is not demanding.
 :::
 
-## What risk of bias is not about
+## What does not reduce risk of bias
 
-This is where the whole session comes together, and it is the most useful thing on this page.
+This is where the session comes together, and it is the most useful material on this page.
 
 ::: {.figure-frame role="img" aria-label="Four things that do not reduce risk of bias: a large sample, a narrow confidence interval, a sophisticated method, and publication in a good journal." tabindex="0"}
 ::: {.validity-grid}
 ::: {.validity-card .myth}
 ### A large sample does not help
 
-13,139 people is a lot. Bias does not shrink as the sample grows. A perfectly confounded study with a million participants is still perfectly confounded, and will report a very precise wrong answer.
+6,543 examined adults is a substantial sample. Bias does not shrink as the sample grows. A perfectly confounded study with a million participants is still perfectly confounded, and will report a very precise wrong answer.
 :::
 
 ::: {.validity-card .myth}
@@ -442,9 +551,20 @@ Domain 7 is partly about publication practice, and the other six are properties 
 :::
 
 ::: {.key-idea}
-This session taught you regression, weighting, standardisation, modified treatment policies, and interventional mediation. Every one of those is a better way of using the data you have.
+This session covered regression, weighting, standardisation, modified treatment policies, and interventional mediation. Each is a better way of using the data you have.
 
-Not one of them can tell you about a confounder you did not measure. That is why the design of a study, and the honesty of its risk-of-bias assessment, matter more than the sophistication of its analysis.
+None of them can tell you about a confounder you did not measure. That is why the design of a study, and the candour of its risk-of-bias assessment, matter more than the sophistication of its analysis.
+:::
+
+## Where to obtain the tools
+
+Each tool has its own site carrying the current version, the full guidance document, and a blank assessment template. Obtain them from there rather than from a summary table in a paper, and record which version you used.
+
+::: {.callout-note appearance="simple"}
+- **RoB 2**, for randomised trials: <https://www.riskofbias.info/welcome/rob-2-0-tool> [@higgins2019rob2]
+- **ROBINS-I V2**, for non-randomised studies of interventions: <https://www.riskofbias.info/welcome/robins-i-v2> [@sterne2016robinsi]
+- **ROBINS-E**, for studies of exposures: <https://www.riskofbias.info/welcome/robins-e-tool> [@morgan2019robinse]
+- **GRADE**, for a body of evidence rather than one study: <https://www.gradeworkinggroup.org> [@guyatt2011grade]
 :::
 
 ## Your response
@@ -501,7 +621,7 @@ The two most commonly contested domains are 1 and 3.
 
 **Domain 1** is sometimes rated "some concerns" rather than "high" on the grounds that the adjustment set is reasonable and E-values were reported. That is arguable. The reason for going to "high" is the cross-sectional design: the study cannot establish that income preceded the disease, and reverse causation is genuinely plausible for a condition that reduces earning capacity. A reviewer who rates this domain "some concerns" should say explicitly why they find reverse causation implausible.
 
-**Domain 3** divides people because the sampling is excellent and the exclusions are not. Whether excluding people with no teeth is a serious problem depends on how strongly you think tooth loss relates to both poverty and current gum disease, and the honest answer is that it relates strongly to both.
+**Domain 3** divides people because the sampling is excellent and the exclusions are not. Whether excluding people with no teeth is a serious problem depends on how strongly you think tooth loss relates to both poverty and current caries, and the honest answer is that it relates strongly to both.
 
 Disagreement in a domain is a good outcome. It means the discussion is about something specific rather than about whether the paper felt convincing.
 :::
@@ -517,7 +637,7 @@ Common answers in oral health research include education, childhood socioeconomi
 ::: {.callout-tip title="Show worked solution — Task 3" collapse="true"}
 An E-value of 1.4 means that to explain away the finding entirely, an unmeasured confounder would need to be associated with both the exposure and the outcome by a risk ratio of at least 1.4 each, beyond everything already adjusted for.
 
-I would not agree that this proves robustness. An association of 1.4 is modest, and in most social epidemiology there are several plausible candidates at that strength. The E-value has told us the sceptic's job is easy, and the colleague has read it as though it told us the sceptic's job is hard.
+I would not agree that this demonstrates robustness. An association of 1.4 is modest, and in most social epidemiology several plausible candidates exist at that strength. The E-value indicates that the sceptic's task is easy, and the colleague has read it as indicating the opposite.
 
 The judgement is about the subject matter, not the number. If you can name a specific plausible confounder at that strength, the result is fragile. If you genuinely cannot, after trying, the result is more convincing. Either way the E-value only frames the question.
 :::

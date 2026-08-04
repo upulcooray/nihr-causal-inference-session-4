@@ -1,6 +1,6 @@
 ---
 title: "Session 4: From a fair comparison to a realistic policy"
-subtitle: "Chance, confounding control, policy-shaped interventions, pathways, and judging a study"
+subtitle: "Chance, confounding control, realistic interventions, mediation, and study appraisal"
 ---
 
 ::: {.hero}
@@ -11,9 +11,9 @@ Session 3 ended with a method. We took one group of people, worked out what woul
 We follow one real study throughout: an analysis of what would happen to oral health in the United States if poverty were reduced [@cooray2025poverty].
 :::
 
-## Where this session sits
+## Relation to Session 3
 
-Session 3 built the reasoning. Session 4 makes it work on a question nobody can randomise.
+Session 3 established the reasoning. Session 4 applies it to a question that cannot be randomised.
 
 ::: {.figure-frame role="img" aria-label="Session 3 covered defining a causal question, randomisation, causal diagrams, standardisation, and validity. Session 4 adds chance, three ways to control confounding, realistic policy interventions, acting on pathways, and formal appraisal tools." tabindex="0"}
 ::: {.bridge-grid}
@@ -30,11 +30,11 @@ Session 3 built the reasoning. Session 4 makes it work on a question nobody can 
 ::: {.bridge-col .now}
 ### Session 4 adds
 
-- Outcomes are chances, not certainties
-- Three routes to a fair comparison, and why they agree
-- Interventions that a government could actually attempt
-- What to do when you cannot change the exposure itself
-- A checklist for judging any study, including your own
+- Outcomes under an option are probabilities rather than fixed results
+- Three ways of controlling confounding, and why they agree
+- Interventions a government could plausibly deliver
+- What to do when the exposure itself cannot be changed
+- A structured tool for appraising any study, including your own
 :::
 :::
 
@@ -47,13 +47,13 @@ By the end of Session 4, you will be able to:
 
 1. explain why a person's outcome under an option is a **chance** rather than a fixed result, and what that means for reading a study's numbers;
 2. describe three ways of controlling confounding (regression, weighting, and standardisation), and explain why they are answers to the same question;
-3. explain why "set everyone's income to the average" is not a usable intervention, and how a **shift** in the exposure distribution fixes it;
-4. describe what an **interventional mediation** analysis asks, and how it differs from asking "what is the mechanism";
+3. explain why "set everyone's income to the average" is not a usable intervention, and how a **shift** in the exposure distribution resolves the problem;
+4. describe what an **interventional mediation** analysis estimates, and how it differs from a claim about mechanism;
 5. apply a structured risk-of-bias tool to an observational study and state an overall judgement with reasons.
 
 ## How to work through the session
 
-Every idea is introduced with a worked picture before any formula appears. The **Show R code** panels reproduce the numbers on the page and are entirely optional. If you did not install R for Session 3, you can complete all five activities without it.
+Every idea is introduced with a worked illustration before any formula appears. The **Show R code** panels reproduce the numbers on the page and are entirely optional. If you did not install R for Session 3, you can complete all five activities without it.
 
 ::: {.callout-note title="Session route"}
 Begin with the [Case study](case-study.qmd), which introduces the poverty and oral health study used in every activity. Then complete Activities 1 to 5 in order. Finish with the [Session summary](summary.qmd).

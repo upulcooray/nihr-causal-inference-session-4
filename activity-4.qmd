@@ -4,21 +4,21 @@ subtitle: "If you cannot change income, can you change what income does?"
 ---
 
 ::: {.learning-question}
-**Learning question:** Raising incomes is slow and expensive. Poverty damages teeth through particular routes. Could we block those routes instead?
+**Learning question:** Raising incomes is slow and expensive. Poverty damages teeth through particular routes. What would be gained by acting on those routes instead?
 :::
 
-## A reasonable question, asked badly for fifty years
+## The question, and how it has usually been asked
 
-Activity 3 gave us a way to ask about income policies. Income policies are hard. A health department cannot raise wages, and a dentist certainly cannot.
+Activity 3 provided a way of asking about income policies. Income policies are difficult. A health department cannot raise wages, and a dental service certainly cannot.
 
-So the question everyone asks next is this. Poverty affects oral health through *something*. Through worse access to care, or more smoking, or more sugar, or the stress of not having enough. If we knew which of those mattered most, we could act there instead.
+The question that follows is whether the pathways can be acted on instead. Poverty affects oral health through particular routes, among them higher rates of smoking and higher consumption of sugary drinks. If the contribution of each were known, intervention could be directed there.
 
-::: {.figure-frame role="img" aria-label="Household income affects dental insurance, smoking, and sugary drinks, each of which affects gum disease. Income also affects gum disease through other routes." tabindex="0"}
+::: {#pathway-diagram .figure-frame role="img" aria-label="Household income affects smoking and sugary drink consumption, each of which affects caries. Income also affects caries through other routes." tabindex="0"}
 ```{=html}
-<svg viewBox="0 0 780 420" xmlns="http://www.w3.org/2000/svg" role="img"
+<svg viewBox="0 0 780 380" xmlns="http://www.w3.org/2000/svg" role="img"
      aria-labelledby="med-dag-t med-dag-d" style="width:100%;height:auto;font-family:inherit;">
-  <title id="med-dag-t">Pathways from income to gum disease</title>
-  <desc id="med-dag-d">Household income points to dental insurance, smoking, and sugary drinks. Each of those points to gum disease. Income also points directly to gum disease, representing every other route.</desc>
+  <title id="med-dag-t">Pathways from income to caries</title>
+  <desc id="med-dag-d">Household income points to smoking and to sugary drink consumption. Each of those points to caries. Income also points directly to caries, representing every other route.</desc>
   <defs>
     <marker id="md-a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
       <path d="M0,0 L9,3 L0,6 Z" fill="#405256"/>
@@ -29,52 +29,256 @@ So the question everyone asks next is this. Poverty affects oral health through 
   </defs>
 
   <!-- income to mediators -->
-  <path d="M148,178 L268,74"  stroke="#405256" stroke-width="2.6" fill="none" marker-end="url(#md-a)"/>
-  <path d="M152,205 L268,205" stroke="#405256" stroke-width="2.6" fill="none" marker-end="url(#md-a)"/>
-  <path d="M148,232 L268,336" stroke="#405256" stroke-width="2.6" fill="none" marker-end="url(#md-a)"/>
+  <path d="M146,165 L266,84"  stroke="#405256" stroke-width="2.6" fill="none" marker-end="url(#md-a)"/>
+  <path d="M146,215 L266,292" stroke="#405256" stroke-width="2.6" fill="none" marker-end="url(#md-a)"/>
   <!-- mediators to outcome -->
-  <path d="M492,74 L612,178"  stroke="#405256" stroke-width="2.6" fill="none" marker-end="url(#md-a)"/>
-  <path d="M492,205 L608,205" stroke="#405256" stroke-width="2.6" fill="none" marker-end="url(#md-a)"/>
-  <path d="M492,336 L612,232" stroke="#405256" stroke-width="2.6" fill="none" marker-end="url(#md-a)"/>
+  <path d="M496,84 L610,165"  stroke="#405256" stroke-width="2.6" fill="none" marker-end="url(#md-a)"/>
+  <path d="M496,292 L610,215" stroke="#405256" stroke-width="2.6" fill="none" marker-end="url(#md-a)"/>
   <!-- direct path -->
-  <path d="M110,248 Q380,412 650,248" stroke="#b46f18" stroke-width="2.6"
+  <path d="M154,190 L606,190" stroke="#b46f18" stroke-width="2.6"
         stroke-dasharray="7 5" fill="none" marker-end="url(#md-b)"/>
-  <text x="380" y="404" text-anchor="middle" font-size="13" fill="#8a5512" font-style="italic">
-    everything else income does
+  <text x="380" y="180" text-anchor="middle" font-size="13" fill="#8a5512" font-style="italic">
+    every other route from income to caries
   </text>
 
   <!-- exposure -->
-  <rect x="10" y="172" width="140" height="66" rx="33" fill="#f3ecfa" stroke="#704c9f" stroke-width="3"/>
-  <text x="80" y="199" text-anchor="middle" font-size="15" font-weight="700" fill="#2c2039">Household</text>
-  <text x="80" y="219" text-anchor="middle" font-size="15" font-weight="700" fill="#2c2039">income</text>
+  <rect x="10" y="157" width="144" height="66" rx="33" fill="#f3ecfa" stroke="#704c9f" stroke-width="3"/>
+  <text x="82" y="184" text-anchor="middle" font-size="15" font-weight="700" fill="#2c2039">Household</text>
+  <text x="82" y="204" text-anchor="middle" font-size="15" font-weight="700" fill="#2c2039">income</text>
 
   <!-- mediators -->
-  <rect x="270" y="44" width="222" height="60" rx="12" fill="#eef6f2" stroke="#2f7d67" stroke-width="2.6"/>
-  <text x="381" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#173d32">Dental insurance</text>
+  <rect x="268" y="46" width="228" height="60" rx="12" fill="#eef6f2" stroke="#2f7d67" stroke-width="2.6"/>
+  <text x="382" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#173d32">Smoking</text>
 
-  <rect x="270" y="175" width="222" height="60" rx="12" fill="#eef6f2" stroke="#2f7d67" stroke-width="2.6"/>
-  <text x="381" y="211" text-anchor="middle" font-size="15" font-weight="700" fill="#173d32">Smoking</text>
-
-  <rect x="270" y="306" width="222" height="60" rx="12" fill="#eef6f2" stroke="#2f7d67" stroke-width="2.6"/>
-  <text x="381" y="342" text-anchor="middle" font-size="15" font-weight="700" fill="#173d32">Sugary drinks</text>
+  <rect x="268" y="274" width="228" height="60" rx="12" fill="#eef6f2" stroke="#2f7d67" stroke-width="2.6"/>
+  <text x="382" y="310" text-anchor="middle" font-size="15" font-weight="700" fill="#173d32">Sugary drinks</text>
 
   <!-- outcome -->
-  <rect x="612" y="172" width="158" height="66" rx="33" fill="#edf6fa" stroke="#1d6f8f" stroke-width="3"/>
-  <text x="691" y="199" text-anchor="middle" font-size="15" font-weight="700" fill="#163c4c">Gum</text>
-  <text x="691" y="219" text-anchor="middle" font-size="15" font-weight="700" fill="#163c4c">disease</text>
+  <rect x="610" y="157" width="158" height="66" rx="33" fill="#edf6fa" stroke="#1d6f8f" stroke-width="3"/>
+  <text x="689" y="184" text-anchor="middle" font-size="15" font-weight="700" fill="#163c4c">Untreated</text>
+  <text x="689" y="204" text-anchor="middle" font-size="15" font-weight="700" fill="#163c4c">caries</text>
 </svg>
 ```
 
-<p class="visual-caption">Three routes we can measure, and one dashed route standing for everything we cannot. The dashed arrow matters more than it looks, as we will see.</p>
+<p class="visual-caption">Two pathways we can measure, and a dashed arrow standing for those we cannot. The dashed arrow accounts for more of the effect than its position suggests.</p>
 :::
 
-The question is sensible. The traditional way of answering it is not, and it is worth understanding why before meeting the alternative.
+## Mediators, direct effects, and indirect effects
 
-## Why the traditional approach breaks
+The variables in the middle of that diagram are mediators. A **mediator** is a variable that lies on the causal pathway between an exposure and an outcome. The exposure changes it, and it in turn changes the outcome.
 
-Classical mediation analysis splits an effect into a part that travels through the mediator and a part that does not. To do that, it has to ask a very strange question.
+::: {.figure-frame role="img" aria-label="An exposure X points to a mediator M, which points to an outcome Y. The exposure also points directly to the outcome." tabindex="0"}
+```{=html}
+<svg viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-labelledby="xmy-t xmy-d" style="width:100%;height:auto;font-family:inherit;">
+  <title id="xmy-t">Exposure, mediator, outcome</title>
+  <desc id="xmy-d">The exposure points to the mediator, the mediator points to the outcome, and the exposure also points straight at the outcome.</desc>
+  <defs>
+    <marker id="xm-a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#405256"/>
+    </marker>
+    <marker id="xm-b" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#b46f18"/>
+    </marker>
+  </defs>
 
-::: {.figure-frame role="img" aria-label="The classical question asks what would happen to a person who has a poor person's income and simultaneously the dental insurance they would have had if they were not poor, a combination that cannot exist." tabindex="0"}
+  <path d="M196,176 L268,88"  stroke="#405256" stroke-width="2.6" fill="none" marker-end="url(#xm-a)"/>
+  <path d="M452,88 L524,176"  stroke="#405256" stroke-width="2.6" fill="none" marker-end="url(#xm-a)"/>
+  <path d="M196,206 L520,206" stroke="#b46f18" stroke-width="2.6"
+        stroke-dasharray="7 5" fill="none" marker-end="url(#xm-b)"/>
+
+  <text x="360" y="150" text-anchor="middle" font-size="13" fill="#2f7d67" font-style="italic">
+    the mediated route
+  </text>
+  <text x="360" y="236" text-anchor="middle" font-size="13" fill="#8a5512" font-style="italic">
+    the route that does not go through M
+  </text>
+
+  <rect x="24" y="176" width="170" height="62" rx="31" fill="#f3ecfa" stroke="#704c9f" stroke-width="3"/>
+  <text x="109" y="202" text-anchor="middle" font-size="15" font-weight="700" fill="#2c2039">Exposure</text>
+  <text x="109" y="222" text-anchor="middle" font-size="14" fill="#5a4a72">X</text>
+
+  <rect x="270" y="30" width="182" height="58" rx="12" fill="#eef6f2" stroke="#2f7d67" stroke-width="2.6"/>
+  <text x="361" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#173d32">Mediator</text>
+  <text x="361" y="74" text-anchor="middle" font-size="14" fill="#2f7d67">M</text>
+
+  <rect x="524" y="176" width="170" height="62" rx="31" fill="#edf6fa" stroke="#1d6f8f" stroke-width="3"/>
+  <text x="609" y="202" text-anchor="middle" font-size="15" font-weight="700" fill="#163c4c">Outcome</text>
+  <text x="609" y="222" text-anchor="middle" font-size="14" fill="#33697f">Y</text>
+</svg>
+```
+
+<p class="visual-caption">Mediation analysis is the problem of putting numbers on these two routes.</p>
+:::
+
+A single-mediator example is easier to reason about than two pathways at once.
+
+```{=html}
+<div class="mediator-path">
+  <p>
+    <span class="dag-node">Household income</span>
+    <span class="dag-arrow">&rarr;</span>
+    <span class="dag-node">Sugar consumption</span>
+    <span class="dag-arrow">&rarr;</span>
+    <span class="dag-node">Dental caries</span>
+  </p>
+</div>
+```
+
+Naming a mediator lets the total effect of the exposure be split in two.
+
+::: {.figure-frame role="img" aria-label="The indirect effect is the part of the exposure effect that travels through the mediator. The direct effect is the part that travels by any other route." tabindex="0"}
+::: {.validity-grid}
+::: {.validity-card}
+### The indirect effect
+
+The part of the exposure's effect that operates **through the mediator**, or through several mediators taken together.
+
+In the example, the part of income's effect on caries that runs through how much sugar children consume.
+:::
+
+::: {.validity-card}
+### The direct effect
+
+The part that operates through **every other route**, the ones the named mediators do not capture.
+
+In the example, every other route by which income reaches the teeth: the cost of care, household stress, the quality of housing.
+:::
+:::
+
+<p class="visual-caption">"Direct" is a statement about the mediators that were named, and not about a route with no intermediate steps. Naming a different mediator changes the direct effect.</p>
+:::
+
+Once there is more than one mediator, the diagram acquires a further kind of arrow, because mediators can affect one another. Smoking and sugary drink consumption are not independent of each other.
+
+The question is reasonable, and so is the split. The traditional way of putting numbers on it is not, and the reasons are worth setting out before the alternative.
+
+## The traditional approach, and why it breaks
+
+For fifty years the standard answer was a sequence of regressions set out by Baron and Kenny [@baron1986moderator]. Written before the potential outcomes framework reached this problem, it specifies a procedure without ever defining the causal effect the procedure is meant to estimate.
+
+::: {.figure-frame role="img" aria-label="Three regression steps: exposure on outcome, exposure on mediator, then exposure and mediator together on outcome." tabindex="0"}
+::: {.concept-flow}
+::: {.concept-step}
+<span class="step-number">1</span>
+
+### Exposure on outcome
+
+Is the exposure associated with the outcome?
+
+*Do children from lower-income households have more caries?*
+:::
+
+::: {.concept-step}
+<span class="step-number">2</span>
+
+### Exposure on mediator
+
+Is the exposure associated with the mediator?
+
+*Do children from lower-income households consume more sugary drinks?*
+:::
+
+::: {.concept-step}
+<span class="step-number">3</span>
+
+### Both together
+
+Put exposure and mediator in the same model for the outcome.
+
+*How much of the income coefficient survives once sugar is in the model?*
+:::
+:::
+
+<p class="visual-caption">The shrinkage in the income coefficient between steps 1 and 3 is read as the indirect effect. What is left of it is read as the direct effect.</p>
+:::
+
+The procedure is orderly, and it remains the most common one in the oral health literature. Three things are wrong with it.
+
+### It does not estimate a causal effect
+
+A coefficient that shrinks when a second variable joins a model is an arithmetic fact about two regressions. The procedure does not state which causal quantity the shrinkage is meant to represent, so it also cannot say when the shrinkage is a good estimate of that quantity.
+
+With a binary outcome and a logistic model, the coefficient shrinks between steps 1 and 3 even when the mediator has no effect at all, because the two models are on different scales. A procedure that cannot distinguish that arithmetic from a real pathway is not measuring a pathway.
+
+### It cannot handle a confounder that the exposure created
+
+This failure has no remedy within the regression framework.
+
+::: {#food-insecurity-diagram .figure-frame role="img" aria-label="Income affects food insecurity, sugary drink consumption, and caries. Food insecurity is caused by income and also affects both sugary drink consumption and caries, so it confounds the mediator-outcome relationship while lying on a pathway from the exposure." tabindex="0"}
+```{=html}
+<svg viewBox="0 0 780 400" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-labelledby="eic-t eic-d" style="width:100%;height:auto;font-family:inherit;">
+  <title id="eic-t">An exposure-induced mediator-outcome confounder</title>
+  <desc id="eic-d">Income points to food insecurity, to sugary drink consumption, and to caries. Food insecurity points to sugary drink consumption and to caries. Sugary drink consumption points to caries.</desc>
+  <defs>
+    <marker id="ei-a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#405256"/>
+    </marker>
+    <marker id="ei-r" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#b4443a"/>
+    </marker>
+  </defs>
+
+  <!-- income out -->
+  <path d="M120,288 L246,74"   stroke="#b4443a" stroke-width="2.8" fill="none" marker-end="url(#ei-r)"/>
+  <path d="M166,292 L282,214"  stroke="#405256" stroke-width="2.6" fill="none" marker-end="url(#ei-a)"/>
+  <path d="M176,314 L596,314"  stroke="#405256" stroke-width="2.6" fill="none" marker-end="url(#ei-a)"/>
+
+  <!-- food insecurity out -->
+  <path d="M388,102 L388,178"  stroke="#b4443a" stroke-width="2.8" fill="none" marker-end="url(#ei-r)"/>
+  <path d="M498,92 L648,272"   stroke="#b4443a" stroke-width="2.8" fill="none" marker-end="url(#ei-r)"/>
+
+  <!-- mediator to outcome -->
+  <path d="M492,224 L610,290"  stroke="#405256" stroke-width="2.6" fill="none" marker-end="url(#ei-a)"/>
+
+  <rect x="18" y="284" width="158" height="62" rx="31" fill="#f3ecfa" stroke="#704c9f" stroke-width="3"/>
+  <text x="97" y="310" text-anchor="middle" font-size="15" font-weight="700" fill="#2c2039">Household</text>
+  <text x="97" y="330" text-anchor="middle" font-size="15" font-weight="700" fill="#2c2039">income</text>
+
+  <rect x="248" y="42" width="280" height="60" rx="12" fill="#fdf1ef" stroke="#b4443a" stroke-width="2.8"/>
+  <text x="388" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#7d2c24">Food insecurity</text>
+  <text x="388" y="26" text-anchor="middle" font-size="12.5" fill="#8e332b" font-style="italic">
+    exposure-induced mediator-outcome confounder
+  </text>
+
+  <rect x="284" y="180" width="208" height="58" rx="12" fill="#eef6f2" stroke="#2f7d67" stroke-width="2.6"/>
+  <text x="388" y="215" text-anchor="middle" font-size="15" font-weight="700" fill="#173d32">Sugary drinks</text>
+
+  <rect x="598" y="284" width="158" height="62" rx="31" fill="#edf6fa" stroke="#1d6f8f" stroke-width="3"/>
+  <text x="677" y="320" text-anchor="middle" font-size="15" font-weight="700" fill="#163c4c">Caries</text>
+</svg>
+```
+
+<p class="visual-caption">Food insecurity is caused by low income, and it also drives both sugary drink consumption and caries. The red arrows mark the paths that create the problem.</p>
+:::
+
+Food insecurity has two roles at once. It lies on a pathway **from** the exposure, and it confounds the relationship between the mediator and the outcome. A regression has two options, and both are wrong.
+
+```{=html}
+<div class="worlds-grid two">
+  <div class="world-card bad">
+    <span class="wc-tag">Option 1</span>
+    <h3>Adjust for food insecurity</h3>
+    <p>The mediator-outcome confounding is dealt with. But food insecurity is part of what low income does, so adjusting for it also blocks a real piece of the effect you are trying to measure.</p>
+  </div>
+  <div class="world-card bad">
+    <span class="wc-tag">Option 2</span>
+    <h3>Do not adjust for it</h3>
+    <p>The exposure's effect stays intact. But the sugar to caries comparison is now confounded, so the indirect effect is contaminated by something that has nothing to do with sugar.</p>
+  </div>
+  <div class="cw-verdict">
+    <b>There is no third option inside a regression.</b>
+    <span>This is not a modelling choice that a better analyst would get right. The quantity being estimated is not identified by any adjustment set.</span>
+  </div>
+</div>
+```
+
+### It needs a person to be in two worlds at once
+
+Classical mediation splits an effect into a part that travels through the mediator and a part that does not. To do that, it has to ask a very strange question.
+
+::: {.figure-frame role="img" aria-label="The classical question asks what would happen to a person who has a low income and simultaneously the smoking behaviour they would have had on a higher income, a combination that cannot exist." tabindex="0"}
 ```{=html}
 <div class="crossworld">
   <div class="cw-half a">
@@ -84,7 +288,7 @@ Classical mediation analysis splits an effect into a part that travels through t
   <div class="cw-plus" aria-hidden="true">+</div>
   <div class="cw-half b">
     <span class="cw-tag">From world B</span>
-    <p>Ana has the dental insurance she <b>would have had</b> if her income were above the line</p>
+    <p>Ana smokes as she <b>would have smoked</b> if her income were above the line</p>
   </div>
   <div class="cw-verdict">
     <b>Nobody can be in this state.</b>
@@ -93,16 +297,16 @@ Classical mediation analysis splits an effect into a part that travels through t
 </div>
 ```
 
-<p class="visual-caption">Quantities defined this way are called cross-world, because they take one piece from each of two futures that can never both occur.</p>
+<p class="visual-caption">Quantities defined this way are called cross-world, because they take one component from each of two futures that cannot both occur.</p>
 :::
 
-That is the deepest problem, and there are two more that bite just as hard in practice.
+That is the deepest of the three, and it is the one the rest of this page is built to avoid. Three further problems bite just as hard in practice.
 
 ::: {.role-grid}
 ::: {.role-card .problem-a}
 ### We do not know the order
 
-Does smoking lead to more sugary drinks, or the reverse? Does losing insurance change both? Classical mediation with several mediators needs you to put them in a causal order, and for these three, nobody knows it.
+Does smoking lead to more sugary drinks, or the reverse? Classical mediation with several mediators requires them to be placed in a causal order, and for these two the order is not known. If the order is wrong, each mediator becomes the other's exposure-induced confounder.
 :::
 
 ::: {.role-card .problem-b}
@@ -119,27 +323,77 @@ Even if all of this worked, the answer describes how much of the effect *flows t
 :::
 
 ::: {.callout-important appearance="simple"}
-Notice that the second box is the same complaint as Activity 3. "Set smoking to zero" fails for exactly the reason "set income to 4" failed. The fix is going to be the same fix.
+The second box is the same complaint as Activity 3. "Set smoking to zero" fails for exactly the reason "set income to 4" failed, and the remedy is the same.
 :::
 
-## The change of question
+## What causal mediation analysis asks instead
+
+Causal mediation analysis replaces the original question. Rather than asking whether a variable "mediates" an association, it asks something that can be specified:
 
 ::: {.key-idea}
-Stop asking what would have happened to *this person's* smoking. Ask what would happen if the **distribution** of smoking among poorer people were shifted to look like the distribution among better-off people.
+**What would happen if we could intervene on the mediator?**
 
-That is not a cross-world quantity. It is a description of a trial you could sketch on a whiteboard: take the disadvantaged group, change the pattern of smoking in that group to match the advantaged group's pattern, and see what happens to their gums.
+Posing the question this way makes the answer usable by someone deciding what to fund, because it describes the effect of an action rather than the anatomy of an association.
+:::
+
+Several frameworks answer that question, and they differ in what intervention on the mediator they imagine [@robins1992identifiability; @vanderweele2015explanation]. The choice between them changes the question, and therefore what the resulting estimate means.
+
+::: {.figure-frame role="img" aria-label="Three frameworks: controlled direct effects fix the mediator at one value for everyone, natural effects give each person their own hypothetical mediator value from another world, and interventional effects shift the distribution of the mediator." tabindex="0"}
+::: {.role-grid}
+::: {.role-card .type-controlled}
+### Controlled direct effects
+
+The effect of the exposure **if the mediator were fixed at the same value for everyone**.
+
+*What would be the effect of low household income on caries if nobody consumed any sugary drinks?*
+
+The limitation is realism. No policy can set a population's sugar intake to zero, so the estimate describes a state of affairs that will not be produced.
+:::
+
+::: {.role-card .type-natural}
+### Natural effects
+
+The effect under an intervention that **could never be run as an experiment**.
+
+*What would happen to caries among low-income children if they consumed sugary drinks at the level they would have consumed at a higher income?*
+
+These are person-specific. Each child is assigned their own hypothetical intake, taken from circumstances they are not in. That quantity can never be observed, which is why natural effects require strong assumptions and cannot be tied to any trial.
+:::
+
+::: {.role-card .type-interventional}
+### Interventional effects
+
+The effect of an intervention that **shifts the distribution** of the mediator rather than fixing it person by person.
+
+*What would happen to caries if an intervention brought sugary drink consumption among low-income children down to the level seen among higher-income children?*
+
+Easier to describe, expressible as a target trial, and able to handle several mediators at once. This is the one increasingly recommended when the aim is to find intervention targets.
+:::
+:::
+
+<p class="visual-caption">The middle card is the cross-world quantity from the previous section. The Baron and Kenny procedure is usually read as though it estimated it.</p>
+:::
+
+The third framework is the one this activity uses, and the rest of the page builds it from scratch.
+
+## Shifting the distribution of a mediator
+
+::: {.key-idea}
+The question changes from an individual's smoking to the **distribution** of smoking in a group. Rather than asking what this person's smoking would have been on a higher income, it asks what would happen if the distribution of smoking among poorer adults were shifted to match the distribution among better-off adults.
+
+That is not a cross-world quantity. It describes a trial that can be specified: take the disadvantaged group, change the pattern of smoking in that group to match the advantaged group's pattern, and observe the effect on their teeth.
 
 Effects defined this way are called **interventional effects** [@morenobetancur2021mediation; @vansteelandt2017interventional].
 :::
 
-The parallel with Activity 3 is exact, and it is the reason these two activities sit next to each other.
+The parallel with Activity 3 is exact, which is why the two activities are adjacent.
 
 ::: {.figure-frame role="img" aria-label="Activity 3 replaced setting an exposure to a fixed value with shifting the exposure distribution. Activity 4 replaces setting a mediator to a fixed value with shifting the mediator distribution. The same move solves both problems." tabindex="0"}
 ```{=html}
 <div class="table-scroll">
 <table class="parallel-table">
   <thead>
-    <tr><th scope="col"></th><th scope="col">The question that fails</th><th scope="col">The question that works</th></tr>
+    <tr><th scope="col"></th><th scope="col">The question that cannot be answered</th><th scope="col">The question that can</th></tr>
   </thead>
   <tbody>
     <tr>
@@ -157,127 +411,106 @@ The parallel with Activity 3 is exact, and it is the reason these two activities
 </div>
 ```
 
-<p class="visual-caption">One idea, applied twice. Replace an impossible assignment with a plausible shift, and the question becomes both answerable and useful.</p>
+<p class="visual-caption">One idea applied twice. Replacing an impossible assignment with a plausible shift makes the question answerable and the answer usable.</p>
 :::
 
-## The trial we are describing
+## The trial being described
 
-Six groups. Everyone starts in the same population, and each group gets a different combination.
+Five arms, all drawn from the same population. The income column gives the arm's income level. Each pathway cell has two parts: whether that pathway is left as it is or shifted, and which income group's distribution it takes.
 
-::: {.figure-frame role="img" aria-label="Six trial arms: everyone above the poverty line, everyone below it, and four arms where people are below the line but one or all of the three pathways are shifted to look as they do above the line." tabindex="0"}
+::: {.figure-frame role="img" aria-label="Five trial arms. Arm 1 has income above the poverty line with both pathways left as they are at the above-line distribution. Arm 2 has income below the line with both pathways left as they are at the below-line distribution. Arms 3, 4, and 5 keep income below the line and shift smoking, sugary drinks, or both to the distribution of adults with income above the line." tabindex="0"}
 ```{=html}
 <div class="table-scroll">
 <table class="arms-table">
-  <caption>Six arms of the trial we would run if we could</caption>
+  <caption>Five arms of the trial that would be run if it were possible</caption>
   <thead>
     <tr>
       <th scope="col">Arm</th>
       <th scope="col">Income</th>
-      <th scope="col">Dental insurance</th>
-      <th scope="col">Smoking</th>
-      <th scope="col">Sugary drinks</th>
+      <th scope="col">Smoking distribution</th>
+      <th scope="col">Sugary drink distribution</th>
     </tr>
   </thead>
   <tbody>
     <tr class="ref-hi">
       <th scope="row">1. The comparison</th>
       <td class="hi">above the line</td>
-      <td class="hi">as it is above the line</td>
-      <td class="hi">as it is above the line</td>
-      <td class="hi">as it is above the line</td>
+      <td class="hi">as it is <small>income above the line</small></td>
+      <td class="hi">as it is <small>income above the line</small></td>
     </tr>
     <tr class="ref-lo">
       <th scope="row">2. As things are</th>
       <td class="lo">below the line</td>
-      <td class="lo">as it is below the line</td>
-      <td class="lo">as it is below the line</td>
-      <td class="lo">as it is below the line</td>
+      <td class="lo">as it is <small>income below the line</small></td>
+      <td class="lo">as it is <small>income below the line</small></td>
     </tr>
     <tr>
-      <th scope="row">3. Fix insurance only</th>
+      <th scope="row">3. Shift smoking only</th>
       <td class="lo">below the line</td>
-      <td class="hi">shifted</td>
-      <td class="lo">as it is below the line</td>
-      <td class="lo">as it is below the line</td>
+      <td class="hi">shifted <small>income above the line</small></td>
+      <td class="lo">as it is <small>income below the line</small></td>
     </tr>
     <tr>
-      <th scope="row">4. Fix smoking only</th>
+      <th scope="row">4. Shift sugary drinks only</th>
       <td class="lo">below the line</td>
-      <td class="lo">as it is below the line</td>
-      <td class="hi">shifted</td>
-      <td class="lo">as it is below the line</td>
+      <td class="lo">as it is <small>income below the line</small></td>
+      <td class="hi">shifted <small>income above the line</small></td>
     </tr>
     <tr>
-      <th scope="row">5. Fix sugar only</th>
+      <th scope="row">5. Shift both</th>
       <td class="lo">below the line</td>
-      <td class="lo">as it is below the line</td>
-      <td class="lo">as it is below the line</td>
-      <td class="hi">shifted</td>
-    </tr>
-    <tr>
-      <th scope="row">6. Fix all three</th>
-      <td class="lo">below the line</td>
-      <td class="hi">shifted</td>
-      <td class="hi">shifted</td>
-      <td class="hi">shifted</td>
+      <td class="hi">shifted <small>income above the line</small></td>
+      <td class="hi">shifted <small>income above the line</small></td>
     </tr>
   </tbody>
 </table>
 </div>
 ```
 
-<p class="visual-caption">Arms 1 and 2 give the gap we are trying to close. Arms 3 to 6 ask how much of that gap each lever closes. This is the design proposed by Moreno-Betancur and colleagues, adapted to our example [@morenobetancur2021mediation].</p>
+<p class="visual-caption">Arms 1 and 2 define the gap to be closed. Arms 3 to 5 estimate how much of that gap each pathway closes. This is the design proposed by Moreno-Betancur and colleagues, adapted to the present example [@morenobetancur2021mediation].</p>
 :::
 
 ::: {.callout-note title="What 'shifted' means, precisely" collapse="true"}
-In arm 3, each person keeps their low income and everything else about them. Their insurance status is then drawn at random from the pattern of insurance among people with the *same age, health status, and marital status* who are above the poverty line.
+In arm 3, each person retains their low income and everything else about them. Their smoking status is then drawn at random from the pattern of smoking among people of the *same age, health status, and marital status* who are above the poverty line.
 
-Nobody is assigned "insured". The group's insurance rate is moved to what it would be if income were higher, and individuals land wherever chance puts them.
+Nobody is assigned to be a non-smoker. The group's smoking rate is moved to the level it would take if income were higher, and individuals fall where chance places them.
 
-This is the third source of chance from Activity 1 appearing for the third time. It is also why nobody needs to know the causal order of the three pathways: each is shifted on its own terms, without assuming which came first.
+This is the third source of chance from Activity 1, appearing again. It is also why the causal order of the two pathways need not be known: each is shifted on its own terms, without assuming which came first.
 :::
 
-## What the trial found
+## Estimates from the teaching data
 
-Running those six arms on the teaching data gives this.
-
-::: {.figure-frame role="img" aria-label="Gum disease is 25.4 percent in the high income arm and 45.0 percent in the low income arm, a gap of 19.6 points. Shifting insurance closes 14 percent of the gap, smoking 17 percent, sugary drinks 36 percent, and all three together 65 percent." tabindex="0"}
+::: {.figure-frame role="img" aria-label="Caries is 25.4 percent in the high income arm and 45.1 percent in the low income arm, a gap of 19.7 points. Shifting smoking closes 17 percent of the gap, sugary drinks 38 percent, and both together 54 percent." tabindex="0"}
 ```{=html}
 <div class="gapviz">
   <div class="gv-row gv-head">
     <span class="gv-lab"></span>
-    <span class="gv-bararea"><span class="gv-ref hi">25.4%</span><span class="gv-ref lo">45.0%</span></span>
+    <span class="gv-bararea"><span class="gv-ref hi">25.4%</span><span class="gv-ref lo">45.1%</span></span>
     <span class="gv-close">Gap closed</span>
   </div>
 
   <div class="gv-row baseline">
     <span class="gv-lab"><b>As things are</b><small>arm 2</small></span>
-    <span class="gv-bararea"><span class="gv-bar lo" style="width:100%">45.0%</span></span>
+    <span class="gv-bararea"><span class="gv-bar lo" style="width:100%">45.1%</span></span>
     <span class="gv-close">&mdash;</span>
   </div>
 
   <div class="gv-row">
-    <span class="gv-lab"><b>Fix insurance</b><small>arm 3</small></span>
-    <span class="gv-bararea"><span class="gv-bar" style="width:86%">42.3%</span></span>
-    <span class="gv-close"><b>14%</b></span>
-  </div>
-
-  <div class="gv-row">
-    <span class="gv-lab"><b>Fix smoking</b><small>arm 4</small></span>
+    <span class="gv-lab"><b>Shift smoking</b><small>arm 3</small></span>
     <span class="gv-bararea"><span class="gv-bar" style="width:83%">41.7%</span></span>
     <span class="gv-close"><b>17%</b></span>
   </div>
 
   <div class="gv-row">
-    <span class="gv-lab"><b>Fix sugary drinks</b><small>arm 5</small></span>
-    <span class="gv-bararea"><span class="gv-bar best" style="width:64%">38.0%</span></span>
-    <span class="gv-close"><b>36%</b></span>
+    <span class="gv-lab"><b>Shift sugary drinks</b><small>arm 4</small></span>
+    <span class="gv-bararea"><span class="gv-bar best" style="width:62%">37.6%</span></span>
+    <span class="gv-close"><b>38%</b></span>
   </div>
 
   <div class="gv-row">
-    <span class="gv-lab"><b>Fix all three</b><small>arm 6</small></span>
-    <span class="gv-bararea"><span class="gv-bar all" style="width:35%">32.3%</span></span>
-    <span class="gv-close"><b>65%</b></span>
+    <span class="gv-lab"><b>Shift both</b><small>arm 5</small></span>
+    <span class="gv-bararea"><span class="gv-bar all" style="width:46%">34.4%</span></span>
+    <span class="gv-close"><b>54%</b></span>
   </div>
 
   <div class="gv-row target">
@@ -288,109 +521,112 @@ Running those six arms on the teaching data gives this.
 </div>
 ```
 
-<p class="visual-caption">Teaching data. Bars are drawn against the gap between arm 2 and arm 1, so a shorter bar means more of the disparity has been removed.</p>
+<p class="visual-caption">Teaching data. Bars are drawn against the gap between arm 2 and arm 1, so a shorter bar indicates that more of the disparity has been removed.</p>
 :::
 
-Three things stand out, and all three are the kind of result that changes what you would recommend.
+Three features of these estimates matter for what one would recommend.
 
-::: {.figure-frame role="img" aria-label="Three findings: sugary drinks is the largest single lever, dental insurance is the smallest, and a third of the gap survives shifting all three pathways." tabindex="0"}
+::: {.figure-frame role="img" aria-label="Three findings: sugary drink consumption closes the larger share, smoking closes less than half as much, and nearly half the gap remains after shifting both pathways." tabindex="0"}
 ::: {.role-grid}
 ::: {.role-card .finding}
-### Sugar is the biggest single lever
+### Sugary drinks close the larger share
 
-<span class="outcome-number">36%</span>
+<span class="outcome-number">38%</span>
 
-More than insurance and smoking put together. If you could act on only one of these three, this is the one.
+More than twice the share closed by shifting smoking. If only one pathway could be acted on, these estimates favour this one.
 :::
 
 ::: {.role-card .finding}
-### Dental insurance is the smallest
+### Smoking closes less
 
-<span class="outcome-number">14%</span>
+<span class="outcome-number">17%</span>
 
-The route most often assumed to be the main one closes least of the gap here. Access to care is not the same thing as oral health.
+Smoking is the pathway most often assumed to dominate in this literature. In these data it closes under half as much of the gap as sugary drinks.
 :::
 
 ::: {.role-card .finding .warn}
-### A third of the gap survives all three
+### Nearly half the gap remains
 
-<span class="outcome-number">35%</span>
+<span class="outcome-number">46%</span>
 
-Shifting insurance, smoking, and sugar together still leaves 6.9 cases per 100 unaccounted for. That is the dashed arrow in the diagram.
+Shifting both pathways leaves arm 5 at 34.4% against 25.4% in arm 1, so about 9 cases per 100 are unaccounted for. They travel by the dashed arrow in the [pathway diagram](#pathway-diagram) at the top of this page.
 :::
 :::
 
-<p class="visual-caption">The third finding is the most important and the easiest to skip past.</p>
+<p class="visual-caption">The third estimate is the most consequential of the three.</p>
 :::
 
-::: {.callout-important title="Read the third box carefully"}
-If you shifted all three measured pathways to look exactly as they do among better-off adults, roughly a third of the disparity in gum disease would remain.
+::: {.callout-important title="The residual gap"}
+If both measured pathways were shifted to the distributions seen among better-off adults, close to half the disparity in caries would remain.
 
-Whatever is producing that third is not in our data. It might be chronic stress, housing quality, work conditions, the timing of childhood disadvantage, or something we have not thought of. It might also be confounding we failed to control.
+Whatever produces that half is not in these data. It might be chronic stress, housing quality, working conditions, the timing of childhood disadvantage, or a route nobody has proposed. It might also be confounding that was never controlled.
 
-The practical implication is uncomfortable and worth stating plainly. A strategy built entirely on behaviour and access, even a completely successful one, would leave a substantial part of the inequality in place. That is an argument for treating income itself as an intervention target, which is where Activity 3 came in.
+The practical implication should be stated plainly. A strategy built entirely on behaviour, even one that succeeded completely, would leave a substantial part of the inequality in place. That is an argument for treating income itself as an intervention target, which is the subject of Activity 3.
 :::
 
-## What these numbers are, and what they are not
+## What these estimates are, and what they are not
 
 ::: {.figure-frame role="img" aria-label="Four cautions: the percentages are not shares of a mechanism, they need not add to one hundred, they assume the pathways can be shifted independently, and the assumptions are stronger than for a total effect." tabindex="0"}
 ::: {.validity-grid}
 ::: {.validity-card}
 ### Not shares of a mechanism
 
-"Sugar closes 36% of the gap" does not mean 36% of poverty's effect travels through sugar. It means that shifting the sugar distribution would remove 36% of the gap, given everything else stays as it is.
+"Sugary drinks close 38% of the gap" does not mean that 38% of poverty's effect travels through sugary drinks. It means that shifting the distribution of sugary drink consumption would remove 38% of the gap, with everything else left as it is.
 :::
 
 ::: {.validity-card}
 ### They need not add up
 
-14 + 17 + 36 is 67, and all three together closed 65. Sometimes the parts sum to more than the whole, sometimes less, because the pathways overlap. Do not expect a tidy decomposition, and be suspicious of any paper that reports one.
+17 plus 38 is 55, and both together closed 54. The parts sometimes sum to more than the whole and sometimes to less, because the pathways overlap. A tidy decomposition should not be expected, and any paper reporting one should be treated with caution.
 :::
 
 ::: {.validity-card}
 ### Independence is an assumption
 
-Arm 3 shifts insurance while leaving smoking and sugar as they are. In reality a policy that changed insurance might well change the others too. That assumption is doing real work and should be stated [@morenobetancur2021mediation].
+Arm 3 shifts smoking while leaving sugary drink consumption as it is. A policy that changed smoking might well change diet too. That assumption carries real weight and should be stated [@morenobetancur2021mediation].
 :::
 
 ::: {.validity-card}
-### The bar is higher here
+### The assumptions are stronger
 
-A total effect needs no unmeasured confounding of exposure and outcome. A mediation analysis also needs no unmeasured confounding between each pathway and the outcome. That is a much stronger requirement, and it is rarely met.
+A total effect requires no unmeasured confounding of exposure and outcome. A mediation analysis additionally requires no unmeasured confounding between each pathway and the outcome. That is a considerably stronger requirement, and it is rarely met.
 :::
 :::
 
-<p class="visual-caption">These are intervention targets worth investigating, not a settled account of how poverty damages teeth.</p>
+<p class="visual-caption">These estimates identify intervention targets worth investigating. They are not a settled account of how poverty damages teeth.</p>
 :::
 
-::: {.callout-note title="The honest framing for a paper or a talk" collapse="true"}
-A defensible sentence: "Among adults below the poverty line, shifting sugary drink consumption to the pattern seen above the poverty line would close about a third of the disparity in gum disease, more than shifting dental insurance or smoking. A substantial part of the disparity would remain."
+::: {.callout-note title="How to state this in a paper or a talk" collapse="true"}
+A defensible sentence: "Among adults below the poverty line, shifting sugary drink consumption to the distribution seen above the poverty line would close an estimated 38% of the disparity in caries, more than twice the share closed by shifting smoking. Around half of the disparity would remain."
 
-An indefensible one: "A third of the effect of poverty on gum disease is mediated by sugary drinks."
+An indefensible one: "38% of the effect of poverty on caries is mediated by sugary drinks."
 
-The second sentence claims to have found a mechanism, promises a decomposition that does not hold, and quietly assumes the cross-world quantity we spent the first half of this activity avoiding.
+The second sentence claims a mechanism, implies a decomposition that does not hold, and assumes the cross-world quantity that the first half of this activity was concerned with avoiding.
 :::
 
-## Optional: run the six arms in R
+## Optional: run the five arms in R
 
 ::: {.callout-tip appearance="simple"}
-One new idea: `replicate()` repeats a random process many times so that the answer does not depend on one lucky draw. The rest is `glm()`, `predict()`, and the coin-flipping from Activity 1.
+One new function appears: `replicate()`, which repeats a random process many times so that the result does not depend on a single set of draws. The rest is `glm()`, `predict()`, and the random draws from Activity 1.
 :::
 
-<p class="code-purpose">First, learn how each pathway depends on income, and how gum disease depends on everything.</p>
+<p class="code-purpose">First, model how each pathway depends on income, and how caries depends on both pathways and the confounders.</p>
 
 ```{r}
 library(tidyverse)
 
 d <- read_csv("data/poverty_oral.csv", show_col_types = FALSE)
 
-m_insured <- glm(insured ~ poor + age + comorbid + married, data = d, family = binomial)
-m_smoker  <- glm(smoker  ~ poor + age + comorbid + married, data = d, family = binomial)
-m_sugar   <- lm(sugar    ~ poor + age + comorbid + married, data = d)
+m_smoker <- glm(smoker ~ poor + age + comorbid + married, data = d, family = binomial)
+m_sugar  <- lm(sugar   ~ poor + age + comorbid + married, data = d)
 
-m_gum <- glm(perio ~ poor + insured + smoker + sugar + age + comorbid + married,
+m_caries <- glm(caries ~ poor + smoker + sugar + age + comorbid + married,
              data = d, family = binomial)
 ```
+
+::: {.callout-note appearance="simple"}
+Dental insurance is recorded in the teaching dataset and is deliberately left out of every model here. It is itself a consequence of income, so adjusting for it in the outcome model would block part of the effect being estimated. In this analysis it belongs with the other unmeasured pathways represented by the dashed arrow.
+:::
 
 <p class="code-purpose">Then draw each person's pathways from the pattern that applies at a given income level.</p>
 
@@ -407,7 +643,7 @@ m_gum <- glm(perio ~ poor + insured + smoker + sugar + age + comorbid + married,
   <div class="code-walk-row">
     <span class="cw-num">2</span>
     <span class="cw-code">rbinom(n, 1, predict(...))</span>
-    <span class="cw-plain"><strong>Draw, do not set.</strong> Each person gets insurance or not, by chance, at the rate that applies to people like them.</span>
+    <span class="cw-plain">Each person is <strong>drawn, not assigned</strong>. They become a smoker or not by chance, at the rate applying to people like them.</span>
   </div>
   <div class="code-walk-row">
     <span class="cw-num">3</span>
@@ -427,45 +663,42 @@ m_gum <- glm(perio ~ poor + insured + smoker + sugar + age + comorbid + married,
 draw_pathways <- function(income_level) {
   dd <- mutate(d, poor = income_level)
   tibble(
-    insured = rbinom(nrow(d), 1, predict(m_insured, dd, type = "response")),
-    smoker  = rbinom(nrow(d), 1, predict(m_smoker,  dd, type = "response")),
-    sugar   = pmax(0, predict(m_sugar, dd) + rnorm(nrow(d), 0, sigma(m_sugar)))
+    smoker = rbinom(nrow(d), 1, predict(m_smoker, dd, type = "response")),
+    sugar  = pmax(0, predict(m_sugar, dd) + rnorm(nrow(d), 0, sigma(m_sugar)))
   )
 }
 
-arm <- function(income_for_gums, income_for_pathways, shifted = NULL, reps = 50) {
+arm <- function(income_for_caries, income_for_pathways, shifted = NULL, reps = 50) {
   mean(replicate(reps, {
     p <- draw_pathways(income_for_pathways)
     if (!is.null(shifted)) {
       p[[shifted]] <- draw_pathways(1 - income_for_pathways)[[shifted]]
     }
-    mean(predict(m_gum,
-                 mutate(d, poor = income_for_gums, insured = p$insured,
+    mean(predict(m_caries,
+                 mutate(d, poor = income_for_caries,
                         smoker = p$smoker, sugar = p$sugar),
                  type = "response"))
   }))
 }
 ```
 
-<p class="code-purpose">Now run all six arms.</p>
+<p class="code-purpose">Now run all five arms.</p>
 
 ```{r}
 set.seed(7)
 
-high <- arm(0, 0)                  # arm 1
-low  <- arm(1, 1)                  # arm 2
-ins  <- arm(1, 1, "insured")       # arm 3
-smk  <- arm(1, 1, "smoker")        # arm 4
-sug  <- arm(1, 1, "sugar")         # arm 5
-all3 <- arm(1, 0)                  # arm 6
+high <- arm(0, 0)              # arm 1
+low  <- arm(1, 1)              # arm 2
+smk  <- arm(1, 1, "smoker")    # arm 3
+sug  <- arm(1, 1, "sugar")     # arm 4
+both <- arm(1, 0)              # arm 5
 
 round(100 * c(
-  `1 income above line` = high,
-  `2 as things are`     = low,
-  `3 fix insurance`     = ins,
-  `4 fix smoking`       = smk,
-  `5 fix sugar`         = sug,
-  `6 fix all three`     = all3
+  `1 income above line`  = high,
+  `2 as things are`      = low,
+  `3 shift smoking`      = smk,
+  `4 shift sugary drinks`= sug,
+  `5 shift both`         = both
 ), 1)
 ```
 
@@ -475,13 +708,104 @@ round(100 * c(
 gap <- low - high
 
 round(100 * c(
-  insurance = (low - ins)  / gap,
   smoking   = (low - smk)  / gap,
   sugar     = (low - sug)  / gap,
-  all_three = (low - all3) / gap,
-  remaining = (all3 - high) / gap
+  both      = (low - both) / gap,
+  remaining = (both - high) / gap
 ))
 ```
+
+### Doing the same thing with `medRCT`
+
+The code above is written out longhand so that every step is visible, and it gives point estimates only. Applied work would use the `medRCT` implementation from Moreno-Betancur and colleagues, which estimates the same interventional effects and obtains confidence intervals by bootstrap [@morenobetancur2021mediation].
+
+::: {.callout-warning appearance="simple"}
+The block below does not run on this page. It needs the `medRCT.R` helper file from the authors and a dataset of your own. It is here as a template to adapt.
+:::
+
+```r
+library(zoo)
+library(boot)
+
+# Read the medRCT function
+source("medRCT.R")
+
+set.seed(8575)
+dat <- read.csv("dataset.csv")
+
+# Baseline confounders
+confounders <- c("age", "comorbid", "married")
+
+# Run the mediation function with bootstrap
+bstrap <- boot(
+  data      = dat,
+  statistic = medRCT,
+  exposure  = "poor",
+  outcome   = "caries",
+  mediator  = c("smoker", "sugar"),
+  first     = 2,
+  confounders = confounders,
+  Xconfsint = paste(
+    paste(rep("X", length(confounders)), confounders, sep = "*"),
+    collapse = " + "
+  ),
+  mcsim = 1000,
+  stype = "i",
+  R     = 100
+)
+
+# Recover bootstrap results
+res <- data.frame()
+for (i in 1:length(bstrap$t0)) {
+  est   <- bstrap$t0[i]
+  se    <- sd(bstrap$t[, i], na.rm = TRUE)
+  bt    <- boot.ci(bstrap, index = i, type = c("perc"))
+  cilow <- bt$percent[4]
+  ciupp <- bt$percent[5]
+  pval  <- 2 * (1 - pnorm(q = abs(est / se)))
+  res   <- rbind(res, c(est, se, cilow, ciupp, pval))
+}
+names(res) <- c("Estimate", "SE", "95CIlow", "95CIupp", "pvalue")
+row.names(res) <- names(bstrap$t0)
+
+res
+```
+
+::: {.code-explainer}
+#### What to change
+
+```{=html}
+<div class="code-walk">
+  <div class="code-walk-row">
+    <span class="cw-num">1</span>
+    <span class="cw-code">exposure, outcome, mediator</span>
+    <span class="cw-plain">Column names in your data. <code>mediator</code> takes a vector, which is the point of the method: several pathways at once, with no assumption about their order.</span>
+  </div>
+  <div class="code-walk-row">
+    <span class="cw-num">2</span>
+    <span class="cw-code">confounders</span>
+    <span class="cw-plain">Baseline confounders only, meaning things measured before the exposure. A variable the exposure caused does not belong here, for the reason set out in the <a href="#food-insecurity-diagram">food insecurity diagram</a>.</span>
+  </div>
+  <div class="code-walk-row">
+    <span class="cw-num">3</span>
+    <span class="cw-code">Xconfsint</span>
+    <span class="cw-plain">Builds the exposure-by-confounder interaction terms, so the models do not force the exposure to act identically at every age and health status.</span>
+  </div>
+  <div class="code-walk-row">
+    <span class="cw-num">4</span>
+    <span class="cw-code">mcsim = 1000</span>
+    <span class="cw-plain">Monte Carlo draws. This is <code>reps</code> from our own code, doing the same job of averaging over the chance in each draw.</span>
+  </div>
+  <div class="code-walk-row">
+    <span class="cw-num">5</span>
+    <span class="cw-code">R = 100</span>
+    <span class="cw-plain">Bootstrap replicates, which is where the confidence intervals come from. 100 is enough to check that a script runs. Publish with considerably more.</span>
+  </div>
+</div>
+```
+:::
+
+The `first` argument and any further options are documented in the helper file. Read that documentation before reporting anything the function returns.
 
 ## Your response
 
@@ -507,9 +831,9 @@ Take an inequality from your own work: a gap in an outcome between two groups. N
 <textarea id="a4-arms" rows="6" class="note-box" placeholder="The gap is between ... and ... in the outcome ... Pathway 1: ... Pathway 2: ... Arm 1: ... Arm 2: ... Arm 3: ..."></textarea>
 ```
 
-### Task 3 — Interpret the leftover third
+### Task 3 — Interpret the residual gap
 
-In the teaching example, shifting all three pathways closed 65% of the gap. Give two quite different explanations for the remaining 35%, and say what you would do to tell them apart.
+In the teaching example, shifting both pathways closed 54% of the gap. Give two quite different explanations for the remaining 46%, and state what you would do to distinguish them.
 
 <label for="a4-left"><strong>Your two explanations</strong></label>
 
@@ -519,7 +843,7 @@ In the teaching example, shifting all three pathways closed 65% of the gap. Give
 
 ### Task 4 — Rewrite an overclaim
 
-Here is a sentence from a hypothetical abstract: *"Dental insurance mediated 14% of the effect of poverty on periodontal disease, indicating that expanding coverage would eliminate one seventh of the observed inequality."* Identify what is wrong with it and rewrite it.
+Here is a sentence from a hypothetical abstract: *"Smoking mediated 17% of the effect of poverty on untreated caries, indicating that a cessation programme would eliminate one sixth of the observed inequality."* Identify what is wrong with it and rewrite it.
 
 <label for="a4-claim"><strong>Your correction</strong></label>
 
@@ -533,8 +857,6 @@ Here is a sentence from a hypothetical abstract: *"Dental insurance mediated 14%
 ## Worked solutions
 
 ::: {.callout-tip title="Show worked solution — Task 1" collapse="true"}
-The plain-language version runs something like this.
-
 "To work out how much travels through diet, we would have to compare a person living in poverty against that same person, still living in poverty, but eating the way they would have eaten if they had not been poor. There is no such person. We cannot create one in a trial and we will never find one in a dataset, because the two halves of that description contradict each other.
 
 What we can do is ask a question about groups. Take people living in poverty, and change the pattern of diet in that group so it matches the pattern among better-off people with the same age and health. Then see how much of the gap in tooth loss closes. That is something you could describe to a policymaker, and it is something a nutrition programme could aim at."
@@ -543,44 +865,41 @@ The second version has given up on the word "mediated" and gained the ability to
 :::
 
 ::: {.callout-tip title="Show worked solution — Task 2" collapse="true"}
-A workable set of arms has a clear reference group, a clear disadvantaged group, and one arm per lever plus a combined arm.
+A workable set of arms has a clear reference group, a clear disadvantaged group, one arm per pathway, and a combined arm.
 
-For example, with a gap in untreated decay between remote and urban residents, and pathways of fluoride exposure, dental service availability, and sugary drink access:
+For example, with a gap in untreated caries between remote and urban residents, and pathways of fluoride exposure and sugary drink access:
 
 - Arm 1: urban residents, everything as it is for them.
-- Arm 2: remote residents, everything as it is for them. Arms 1 and 2 give the gap.
-- Arm 3: remote residents with the fluoride exposure pattern of urban residents.
-- Arm 4: remote residents with the service availability pattern of urban residents.
-- Arm 5: remote residents with the sugary drink pattern of urban residents.
-- Arm 6: all three shifted together.
+- Arm 2: remote residents, everything as it is for them. Arms 1 and 2 define the gap.
+- Arm 3: remote residents with the fluoride exposure distribution of urban residents.
+- Arm 4: remote residents with the sugary drink distribution of urban residents.
+- Arm 5: both shifted together.
 
-The most common mistake is writing arms that set a pathway to a fixed value, such as "everyone fluoridated". That reintroduces the problem from Activity 3. The arm should shift the pattern to the one observed in the comparison group, which is achievable by definition, because some group already lives that way.
+The most common mistake is writing arms that set a pathway to a fixed value, such as "everyone fluoridated". That reintroduces the problem from Activity 3. The arm should shift the distribution to the one observed in the comparison group, which is attainable by definition, because some group already lives that way.
 :::
 
 ::: {.callout-tip title="Show worked solution — Task 3" collapse="true"}
 Two genuinely different explanations, with very different implications.
 
-**A real pathway we did not measure.** Chronic stress, housing conditions, work environment, or disadvantage in childhood that is not captured by current income. If this is the explanation, the leftover third is a target for further research and possibly for policy.
+**A real pathway that was not measured.** Chronic stress, housing conditions, the working environment, dental insurance and the cost of care, or childhood disadvantage that current income does not capture. If this is the explanation, the residual is a target for further research and possibly for policy.
 
-**Unmeasured confounding.** Something that drives both income and gum disease that we failed to adjust for, so part of the gap we attribute to poverty was never caused by poverty at all. If this is the explanation, the leftover third is bias rather than a pathway.
+**Unmeasured confounding.** Something that drives both income and caries and was not adjusted for, so part of the gap attributed to poverty was never caused by poverty. If this is the explanation, the residual is bias rather than a pathway.
 
-To tell them apart: look for datasets with richer measures of the candidate pathways, particularly stress and life-course circumstances. Use a sensitivity analysis such as an E-value to see how strong an unmeasured confounder would have to be to explain the residual. Look for a study design with a stronger claim to causality, such as an income shock or a natural experiment, and see whether the residual persists.
+To distinguish them: look for datasets with richer measures of the candidate pathways, particularly stress and life-course circumstances. Use a sensitivity analysis such as an E-value to establish how strong an unmeasured confounder would need to be to account for the residual. Look for a design with a stronger claim to causality, such as an income shock or a natural experiment, and see whether the residual persists.
 
-The honest position is that both are contributing and the analysis cannot separate them.
+The defensible position is that both contribute and this analysis cannot separate them.
 :::
 
 ::: {.callout-tip title="Show worked solution — Task 4" collapse="true"}
-There are three problems.
+**"Mediated 17% of the effect"** claims a share of a mechanism. The analysis estimated how much of the gap a shift in the distribution of smoking would close, with the other pathway left as it is. That is a different and more modest quantity.
 
-**"Mediated 14% of the effect"** claims a share of a mechanism. The analysis estimated how much of the gap a shift in the insurance distribution would close, holding the other pathways as they are. That is a different and more modest quantity.
+**"Would eliminate one sixth"** converts an estimate into a promise. The estimate describes a shift to the smoking distribution seen among better-off adults, which is not the same as any specific cessation programme, and it assumes the shift changes nothing else.
 
-**"Would eliminate one seventh"** turns an estimate into a promise. The estimate describes a shift to the insurance pattern seen among better-off adults, which is not the same as any specific coverage expansion, and it assumes the shift changes nothing else.
+**The comparison is omitted.** The more useful finding is that smoking closed *less* of the gap than sugary drink consumption, which points away from smoking as the principal target. The sentence as written invites the opposite conclusion.
 
-**The direction of importance is buried.** The most useful finding is that insurance closed the *least* of the gap of the three pathways, which points away from coverage as the main lever. The sentence as written invites the opposite conclusion.
-
-A defensible version: "Shifting dental insurance among adults below the poverty line to the pattern seen above it would close an estimated 14% of the disparity in periodontal disease, less than shifting either smoking or sugary drink consumption. This identifies insurance as a comparatively small lever rather than establishing the effect of any particular coverage policy."
+A defensible version: "Shifting smoking among adults below the poverty line to the distribution seen above it would close an estimated 17% of the disparity in untreated caries, less than half the share closed by shifting sugary drink consumption. This identifies smoking as the smaller of the two measured targets rather than establishing the effect of any particular cessation programme."
 :::
 
 ::: {.callout-note title="Coming next"}
-[Activity 5](activity-5.qmd) turns the tables. You now know four ways to produce a causal estimate. The last skill is deciding whether to believe one, including the ones in this session.
+[Activity 5](activity-5.qmd) turns to appraisal. Four ways of producing a causal estimate have now been covered. The remaining skill is judging whether any particular estimate deserves to be believed, including the ones in this session.
 :::

@@ -5,7 +5,9 @@ subtitle: "The published study, the causal question, and the teaching dataset"
 
 ## Scenario
 
-People living in poverty have far more gum disease, more untreated decay, and more dental pain than people who do not. That pattern is not in doubt and has been described for decades.
+People living in poverty have far more untreated caries, more periodontal disease, and more dental pain than people who do not. That pattern is not in doubt and has been described for decades.
+
+This session follows **untreated caries** as its outcome throughout. The published study estimated effects on all three, and the other two appear when the comparison is informative.
 
 The policy question is different. Suppose a government reduced poverty. How much oral disease would that prevent, and would it be worth doing?
 
@@ -34,7 +36,7 @@ Household income recorded against the official poverty line.
 
 ### Oral health
 
-Gum disease and decay examined by a dentist. Dental pain self-reported.
+Caries and periodontal disease examined by a dentist. Dental pain self-reported.
 :::
 
 ::: {.concept-step}
@@ -52,10 +54,10 @@ What would the disease burden be if poverty were reduced by 10%, 25%, or 50%?
 ## The causal question
 
 ::: {.learning-question}
-If poverty in the United States were reduced, how many fewer people would have gum disease, untreated decay, and dental pain?
+If poverty in the United States were reduced, how many fewer people would have untreated caries, periodontal disease, and dental pain?
 :::
 
-Read that question again and notice what it is not. It does not ask whether poor people have worse teeth, which we already know. It asks what would happen **after something changed**. That makes it the kind of question Session 3 was built for, and it immediately runs into three problems that Session 3 could not handle.
+The question concerns what would happen **after a change**, rather than whether people in poverty currently have worse oral health. The second is already established. The first is the kind of question Session 3 was built for, and it runs immediately into three problems that Session 3 could not handle.
 
 ::: {.figure-frame role="img" aria-label="Three problems: nobody can be randomly assigned to poverty, income is a continuous measure rather than a yes or no, and poverty cannot be prescribed like a treatment." tabindex="0"}
 ::: {.role-grid}
@@ -112,7 +114,7 @@ Two different poverty lines were used, and the difference between them turns out
         <span class="pl-fill abs" style="width:20%"></span>
         <span class="pl-mark" style="left:20%"><i></i>PIR 1.0</span>
       </div>
-      <p class="pl-note">A fixed line. Can you afford the basics? It does not move when the country gets richer.</p>
+      <p class="pl-note">A fixed line, set against the cost of basic necessities. It does not move as the country becomes richer.</p>
     </div>
   </div>
   <div class="pl-row">
@@ -125,7 +127,7 @@ Two different poverty lines were used, and the difference between them turns out
         <span class="pl-fill rel" style="width:45%"></span>
         <span class="pl-mark" style="left:45%"><i></i>60% of median</span>
       </div>
-      <p class="pl-note">A moving line. Are you far behind everyone else? It rises as the country gets richer.</p>
+      <p class="pl-note">A moving line, set by distance from the population median. It rises as the country becomes richer.</p>
     </div>
   </div>
 </div>
@@ -138,7 +140,7 @@ Two different poverty lines were used, and the difference between them turns out
 
 These are the study's real published results for a **50% reduction** in each kind of poverty [@cooray2025poverty]. The prevalence ratio compares the disease level under the policy against the disease level as things actually are, so a value below 1.0 means less disease.
 
-::: {.figure-frame role="img" aria-label="Under a 50 percent reduction in absolute poverty, prevalence ratios were 0.96 for gum disease, 0.97 for decay, and 0.94 for dental pain. Under a 50 percent reduction in relative poverty they were 0.88, 0.87, and 0.82, with far larger numbers of cases averted." tabindex="0"}
+::: {.figure-frame role="img" aria-label="Under a 50 percent reduction in absolute poverty, prevalence ratios were 0.97 for untreated caries, 0.96 for periodontal disease, and 0.94 for dental pain. Under a 50 percent reduction in relative poverty they were 0.87, 0.88, and 0.82, with far larger numbers of cases averted." tabindex="0"}
 ```{=html}
 <div class="table-scroll">
 <table class="result-table">
@@ -159,18 +161,18 @@ These are the study's real published results for a **50% reduction** in each kin
   </thead>
   <tbody>
     <tr>
-      <th scope="row">Gum disease</th>
-      <td>0.96 <small>(0.93 to 1.00)</small></td>
-      <td>1.1 million</td>
-      <td class="hi">0.88 <small>(0.85 to 0.92)</small></td>
-      <td class="hi">5.4 million</td>
-    </tr>
-    <tr>
-      <th scope="row">Untreated decay</th>
+      <th scope="row">Untreated caries <small>this session's outcome</small></th>
       <td>0.97 <small>(0.93 to 1.01)</small></td>
       <td>0.4 million</td>
       <td class="hi">0.87 <small>(0.81 to 0.92)</small></td>
       <td class="hi">3.8 million</td>
+    </tr>
+    <tr>
+      <th scope="row">Periodontal disease</th>
+      <td>0.96 <small>(0.93 to 1.00)</small></td>
+      <td>1.1 million</td>
+      <td class="hi">0.88 <small>(0.85 to 0.92)</small></td>
+      <td class="hi">5.4 million</td>
     </tr>
     <tr>
       <th scope="row">Frequent dental pain</th>
@@ -184,11 +186,11 @@ These are the study's real published results for a **50% reduction** in each kin
 </div>
 ```
 
-<p class="visual-caption">Reducing relative poverty did roughly five times more work than reducing absolute poverty by the same percentage. Activity 3 explains why, and it is not because relative poverty is more harmful per person.</p>
+<p class="visual-caption">For untreated caries, reducing relative poverty averted nearly ten times as many cases as reducing absolute poverty by the same percentage. Activity 3 explains why, and the explanation is not that relative poverty is more harmful per household.</p>
 :::
 
 ::: {.callout-note title="Reading a prevalence ratio" collapse="true"}
-A prevalence ratio of 0.88 means the disease level under the policy is 88% of what it is now, which is a 12% reduction. A ratio of 1.00 means no change. The numbers in brackets are the confidence interval, covered in Activity 1.
+A prevalence ratio of 0.87 means the disease level under the policy is 87% of what it is now, which is a 13% reduction. A ratio of 1.00 means no change. The numbers in brackets are the confidence interval, covered in Activity 1.
 
 Two of the absolute-poverty intervals touch 1.00. That matters, and Activity 1 explains what it does and does not mean.
 :::
@@ -209,13 +211,13 @@ The simulated numbers are **not** estimates of anything real. They exist so we c
 | `married` | `0` / `1` | Married or living with a partner. **Confounder.** |
 | `pir` | 0.05–5.00 | Poverty income ratio. **The exposure**, used in its continuous form in Activity 3. |
 | `poor` | `0` / `1` | Below the poverty line, meaning `pir` under 1.0. **The exposure** in its simplified yes/no form, used in Activities 2 and 4. |
-| `insured` | `0` / `1` | Has dental insurance. **Mediator** in Activity 4. |
+| `insured` | `0` / `1` | Has dental insurance. Available but not used in Activity 4, which analyses two mediators. |
 | `smoker` | `0` / `1` | Current smoker. **Mediator** in Activity 4. |
 | `sugar` | continuous | Sugary drinks per day. **Mediator** in Activity 4. |
-| `perio` | `0` / `1` | Has gum disease. **The outcome.** |
+| `caries` | `0` / `1` | Has untreated caries. **The outcome.** |
 
 ::: {.callout-note title="Why age, long-term conditions, and marital status are the confounders" collapse="true"}
-Each of the three affects both a household's income and its oral health through routes other than income. A long-term health condition reduces earning capacity and independently worsens gum disease. Living with a partner raises household income relative to need and is associated with better health. Age relates to both.
+Each of the three affects both a household's income and its oral health through routes other than income. A long-term health condition reduces earning capacity and independently raises the risk of caries. Living with a partner raises household income relative to need and is associated with better health. Age relates to both.
 
 The real study adjusted for age, sex, race and ethnicity, comorbidity, and marital status. The teaching dataset keeps three of these so the arithmetic stays visible.
 :::
@@ -245,7 +247,7 @@ Why an outcome under an option is a probability, and how to read the numbers tha
 ::: {.nav-card}
 ### Activity 2 — Controlling confounding
 
-Three different routes to a fair comparison, and why they arrive at the same place.
+Three ways of controlling confounding, and why they give the same answer.
 
 [Open Activity 2](activity-2.qmd){.btn .btn-primary}
 :::
@@ -261,7 +263,7 @@ Why "set everyone's income to X" fails, and how shifting a distribution fixes it
 ::: {.nav-card}
 ### Activity 4 — Acting on pathways
 
-If you cannot change income, can you change what income does? Introducing interventional mediation.
+Estimating the effect of intervening on the pathways through which income acts, using interventional mediation.
 
 [Open Activity 4](activity-4.qmd){.btn .btn-primary}
 :::
