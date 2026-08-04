@@ -253,14 +253,15 @@ div.csl-indent {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#where-we-left-off" id="toc-where-we-left-off" class="nav-link active" data-scroll-target="#where-we-left-off">Where we left off</a></li>
-  <li><a href="#one-person-two-sets-of-odds" id="toc-one-person-two-sets-of-odds" class="nav-link" data-scroll-target="#one-person-two-sets-of-odds">One person, two sets of odds</a></li>
-  <li><a href="#chance-enters-in-three-different-places" id="toc-chance-enters-in-three-different-places" class="nav-link" data-scroll-target="#chance-enters-in-three-different-places">Chance enters in three different places</a></li>
-  <li><a href="#why-this-forces-us-to-think-about-populations" id="toc-why-this-forces-us-to-think-about-populations" class="nav-link" data-scroll-target="#why-this-forces-us-to-think-about-populations">Why this forces us to think about populations</a></li>
-  <li><a href="#reading-the-numbers-that-come-out" id="toc-reading-the-numbers-that-come-out" class="nav-link" data-scroll-target="#reading-the-numbers-that-come-out">Reading the numbers that come out</a></li>
-  <li><a href="#what-a-confidence-interval-is-actually-telling-you" id="toc-what-a-confidence-interval-is-actually-telling-you" class="nav-link" data-scroll-target="#what-a-confidence-interval-is-actually-telling-you">What a confidence interval is actually telling you</a></li>
-  <li><a href="#the-trap-intervals-that-touch-1.00" id="toc-the-trap-intervals-that-touch-1.00" class="nav-link" data-scroll-target="#the-trap-intervals-that-touch-1.00">The trap: intervals that touch 1.00</a></li>
-  <li><a href="#optional-see-chance-at-work-in-r" id="toc-optional-see-chance-at-work-in-r" class="nav-link" data-scroll-target="#optional-see-chance-at-work-in-r">Optional: see chance at work in R</a></li>
+  <li><a href="#building-on-session-3" id="toc-building-on-session-3" class="nav-link active" data-scroll-target="#building-on-session-3">Building on Session 3</a></li>
+  <li><a href="#one-person-two-probabilities" id="toc-one-person-two-probabilities" class="nav-link" data-scroll-target="#one-person-two-probabilities">One person, two probabilities</a></li>
+  <li><a href="#three-sources-of-chance" id="toc-three-sources-of-chance" class="nav-link" data-scroll-target="#three-sources-of-chance">Three sources of chance</a></li>
+  <li><a href="#why-the-question-must-be-asked-of-populations" id="toc-why-the-question-must-be-asked-of-populations" class="nav-link" data-scroll-target="#why-the-question-must-be-asked-of-populations">Why the question must be asked of populations</a></li>
+  <li><a href="#three-ways-of-reporting-the-result" id="toc-three-ways-of-reporting-the-result" class="nav-link" data-scroll-target="#three-ways-of-reporting-the-result">Three ways of reporting the result</a></li>
+  <li><a href="#what-a-confidence-interval-means" id="toc-what-a-confidence-interval-means" class="nav-link" data-scroll-target="#what-a-confidence-interval-means">What a confidence interval means</a></li>
+  <li><a href="#reading-the-range" id="toc-reading-the-range" class="nav-link" data-scroll-target="#reading-the-range">Reading the range</a></li>
+  <li><a href="#intervals-that-cross-1.00" id="toc-intervals-that-cross-1.00" class="nav-link" data-scroll-target="#intervals-that-cross-1.00">Intervals that cross 1.00</a></li>
+  <li><a href="#optional-sampling-variation-in-r" id="toc-optional-sampling-variation-in-r" class="nav-link" data-scroll-target="#optional-sampling-variation-in-r">Optional: sampling variation in R</a></li>
   <li><a href="#your-response" id="toc-your-response" class="nav-link" data-scroll-target="#your-response">Your response</a></li>
   <li><a href="#worked-solutions" id="toc-worked-solutions" class="nav-link" data-scroll-target="#worked-solutions">Worked solutions</a></li>
   <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography">References</a></li>
@@ -293,33 +294,33 @@ div.csl-indent {
 <div class="learning-question">
 <p><strong>Learning question:</strong> Session 3 said each person has two futures and we only see one. If we could see both, would they even be fixed?</p>
 </div>
-<section id="where-we-left-off" class="level2">
-<h2 class="anchored" data-anchor-id="where-we-left-off">Where we left off</h2>
+<section id="building-on-session-3" class="level2">
+<h2 class="anchored" data-anchor-id="building-on-session-3">Building on Session 3</h2>
 <p>Session 3 introduced Maya, a child with two possible futures. Under high sugary-drink intake she would have five new decayed surfaces. Under low intake she would have four. The effect for Maya was the difference, one surface.</p>
-<p>Those two numbers were presented as facts about Maya, sitting there waiting to be revealed. That was a teaching simplification, and this activity removes it.</p>
+<p>Those two numbers were presented as fixed facts about Maya, waiting to be revealed. That was a teaching simplification, and this activity removes it.</p>
 <div class="key-idea">
-<p>Maya’s future under an option is not a fixed number. It is a <strong>chance</strong>. If she drinks a lot of sugary drinks, she might end up with six new decayed surfaces, or three, or none. The option loads the dice. It does not decide the throw.</p>
+<p>Maya’s outcome under an option is not a fixed number. It is a <strong>probability</strong>. If she drinks a lot of sugary drinks, she might end up with six new decayed surfaces, or three, or none. The option changes her risk. It does not determine her result.</p>
 </div>
-<p>Everything in this session follows from that one change, so it is worth being slow about it.</p>
+<p>Everything in this session follows from that change.</p>
 </section>
-<section id="one-person-two-sets-of-odds" class="level2">
-<h2 class="anchored" data-anchor-id="one-person-two-sets-of-odds">One person, two sets of odds</h2>
-<p>Meet Ana. She is 47, lives below the poverty line, and has no gum disease today.</p>
-<p>Ask the causal question about Ana. What happens to her gums over the next few years if her household stays where it is, and what happens if her income rises above the poverty line?</p>
-<p>Session 3 would have given two numbers, “yes” and “no”. Here is the honest version.</p>
-<div class="figure-frame" role="img" aria-label="Ana's two futures shown as dot arrays. If her income stays below the poverty line, about 45 in 100 versions of her develop gum disease. If her income rises above it, about 28 in 100 do. Neither future is certain." tabindex="0">
+<section id="one-person-two-probabilities" class="level2">
+<h2 class="anchored" data-anchor-id="one-person-two-probabilities">One person, two probabilities</h2>
+<p>Consider Ana. She is 47, lives below the poverty line, and has no caries today.</p>
+<p>The causal question for Ana is what happens to her teeth over the next few years if her household income stays where it is, and what happens if it rises above the poverty line.</p>
+<p>Session 3 would have answered with two fixed outcomes, yes and no. The accurate answer is a pair of probabilities.</p>
+<div class="figure-frame" role="img" aria-label="Ana's two futures shown as dot arrays. If her income stays below the poverty line, about 45 in 100 versions of her develop caries. If her income rises above it, about 28 in 100 do. Neither future is certain." tabindex="0">
 <div class="risk-pair" id="risk-pair">
   <div class="risk-card low">
     <span class="risk-label">Future 1</span>
     <h4 class="anchored">Ana's income stays below the line</h4>
     <div class="dotgrid" data-fill="45" aria-hidden="true"></div>
-    <p class="risk-read"><b>45</b> in 100 develop gum disease</p>
+    <p class="risk-read"><b>45</b> in 100 develop caries</p>
   </div>
   <div class="risk-card high">
     <span class="risk-label">Future 2</span>
     <h4 class="anchored">Ana's income rises above the line</h4>
     <div class="dotgrid" data-fill="28" aria-hidden="true"></div>
-    <p class="risk-read"><b>28</b> in 100 develop gum disease</p>
+    <p class="risk-read"><b>28</b> in 100 develop caries</p>
   </div>
 </div>
 <script>
@@ -337,7 +338,7 @@ div.csl-indent {
 Illustrative figures. Each square is one imagined re-run of Ana’s life under that option.
 </p>
 </div>
-<p>There is no way to run Ana’s life 100 times. The dots are a way of picturing what a probability means: out of many people identical to Ana in every respect we care about, this is the fraction who would end up with gum disease.</p>
+<p>Ana’s life cannot be run 100 times. The dots illustrate what the probability means: among many people identical to Ana in every respect we have measured, this is the fraction who would develop caries.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -349,28 +350,28 @@ Illustrative figures. Each square is one imagined re-run of Ana’s life under t
 </div>
 <div class="callout-body-container callout-body">
 <p><strong>What changed.</strong> Ana’s potential outcome under each option is a probability rather than a result. Her causal effect is a difference between two probabilities, 45% against 28%, which is 17 fewer cases per 100.</p>
-<p><strong>What did not change.</strong> We still only ever get to observe one of the two futures. Session 3’s central difficulty is untouched. It has simply become more honest about what the missing half looks like.</p>
+<p><strong>What did not change.</strong> We still observe only one of the two futures. Session 3’s central difficulty is untouched, and the description of the unobserved half is now more accurate.</p>
 </div>
 </div>
 </section>
-<section id="chance-enters-in-three-different-places" class="level2">
-<h2 class="anchored" data-anchor-id="chance-enters-in-three-different-places">Chance enters in three different places</h2>
-<p>People often use one word, “uncertainty”, for three genuinely different things. Separating them makes the rest of the session much easier.</p>
+<section id="three-sources-of-chance" class="level2">
+<h2 class="anchored" data-anchor-id="three-sources-of-chance">Three sources of chance</h2>
+<p>The single word “uncertainty” is commonly used for three distinct things. Separating them makes the rest of the session easier to follow.</p>
 <div class="figure-frame" role="img" aria-label="Three sources of chance: the outcome itself is uncertain for a given person, the study only measured a sample of the population, and the intervention itself may not reach everyone." tabindex="0">
 <div class="role-grid">
 <div class="role-card chance-a">
 <p><span class="chance-num">1</span></p>
-<section id="the-outcome-is-not-settled" class="level3">
-<h3 class="anchored" data-anchor-id="the-outcome-is-not-settled">The outcome is not settled</h3>
-<p>Two people with identical income, age, diet, and health can still end up differently. Biology and life are noisy.</p>
-<p><em>So:</em> even a perfectly measured, perfectly designed study reports a <strong>risk</strong>, not a verdict about any individual.</p>
+<section id="the-outcome-is-not-determined" class="level3">
+<h3 class="anchored" data-anchor-id="the-outcome-is-not-determined">The outcome is not determined</h3>
+<p>Two people with identical income, age, diet, and health can still end up differently. Outcomes vary between people who are alike on everything measured.</p>
+<p><em>So:</em> even a perfectly measured, perfectly designed study reports a <strong>risk</strong>, and not a prediction for any individual.</p>
 </section>
 </div>
 <div class="role-card chance-b">
 <p><span class="chance-num">2</span></p>
 <section id="we-only-measured-some-people" class="level3">
 <h3 class="anchored" data-anchor-id="we-only-measured-some-people">We only measured some people</h3>
-<p>The study measured 13,139 adults, not the whole country. A different 13,139 people would have given slightly different answers.</p>
+<p>The caries analysis used the 6,543 adults who had a dental examination, not the whole country. A different 6,543 people would have given slightly different answers.</p>
 <p><em>So:</em> every estimate comes with a <strong>confidence interval</strong> describing how much it might have moved.</p>
 </section>
 </div>
@@ -384,31 +385,31 @@ Illustrative figures. Each square is one imagined re-run of Ana’s life under t
 </div>
 </div>
 <p class="visual-caption">
-The third source is unfamiliar to most people and is the reason this session exists. Session 3 only ever considered interventions that applied to everyone with certainty.
+The third source is the least familiar and is the subject of Activity 3. Session 3 considered only interventions that applied to everyone with certainty.
 </p>
 </div>
 <div class="key-idea">
-<p>The third box is worth pausing on. Session 3 compared two worlds where <em>everyone</em> did the same thing: all children on high intake, all children on low intake. No real policy works like that. A poverty programme lifts some households and not others, and which ones depends on circumstances nobody controls.</p>
-<p>An intervention that applies to people with a probability rather than a certainty is called a <strong>stochastic</strong> intervention. Activity 3 shows that this is not a complication to be tolerated. It is what makes the question answerable at all.</p>
+<p>The third source deserves attention. Session 3 compared two worlds in which <em>everyone</em> did the same thing: all children on high intake, all children on low intake. No real policy operates that way. A poverty programme lifts some households and not others, and which households depends on circumstances nobody controls.</p>
+<p>An intervention that applies to people with a probability rather than with certainty is called a <strong>stochastic</strong> intervention. Activity 3 shows that treating the intervention as stochastic is what makes the question answerable.</p>
 </div>
 </section>
-<section id="why-this-forces-us-to-think-about-populations" class="level2">
-<h2 class="anchored" data-anchor-id="why-this-forces-us-to-think-about-populations">Why this forces us to think about populations</h2>
-<p>Ana’s own effect, 45% against 28%, is not knowable. We cannot re-run her life, and we cannot even observe one of her two probabilities, because a probability is not something a single person displays. Ana either gets gum disease or she does not.</p>
+<section id="why-the-question-must-be-asked-of-populations" class="level2">
+<h2 class="anchored" data-anchor-id="why-the-question-must-be-asked-of-populations">Why the question must be asked of populations</h2>
+<p>Ana’s own effect, 45% against 28%, is not knowable. We cannot re-run her life, and we cannot even observe one of her two probabilities, because a probability is not something a single person displays. Ana either gets caries or she does not.</p>
 <p>So we ask the question of a group instead.</p>
 <div class="figure-frame" role="img" aria-label="An individual gives a single yes or no outcome, from which no probability can be read. A group of similar people gives a proportion, which estimates the underlying chance." tabindex="0">
 <div class="scale-up">
   <div class="su-panel">
     <h4 class="anchored">One person</h4>
     <div class="su-person">?</div>
-    <p>Ana either develops gum disease or she does not. One yes or no. No probability is visible in it.</p>
+    <p>Ana either develops caries or she does not. One yes or no. No probability is visible in it.</p>
     <span class="su-verdict bad">Cannot estimate a chance</span>
   </div>
   <div class="su-arrow" aria-hidden="true">➞</div>
   <div class="su-panel">
     <h4 class="anchored">Many similar people</h4>
     <div class="su-crowd" aria-hidden="true"></div>
-    <p>Among people who share Ana's age, health, and circumstances, count how many develop gum disease.</p>
+    <p>Among people who share Ana's age, health, and circumstances, count how many develop caries.</p>
     <span class="su-verdict good">The proportion estimates the chance</span>
   </div>
 </div>
@@ -424,7 +425,7 @@ The third source is unfamiliar to most people and is the reason this session exi
 })();
 </script>
 <p class="visual-caption">
-This is the same move Session 3 made when it gave up on individual effects. Probability is the reason the move is necessary rather than merely convenient.
+Session 3 reached the same position when it moved from individual to average effects. Probability is what makes that move necessary rather than merely convenient.
 </p>
 </div>
 <div class="callout callout-style-simple callout-important">
@@ -433,37 +434,47 @@ This is the same move Session 3 made when it gave up on individual effects. Prob
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>This has a consequence that matters when you talk to clinicians and policymakers. A study reporting that reducing poverty would prevent 5.4 million cases of gum disease is <strong>not</strong> saying that any particular person would be spared. It is saying that the disease level across the population would sit lower. Those are different claims, and only the second one is supported.</p>
+<p>This has a consequence that matters when you talk to clinicians and policymakers. A study reporting that reducing poverty would prevent 3.8 million cases of untreated caries is <strong>not</strong> saying that any particular person would be spared. It is saying that the disease level across the population would sit lower. Those are different claims, and only the second one is supported.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="reading-the-numbers-that-come-out" class="level2">
-<h2 class="anchored" data-anchor-id="reading-the-numbers-that-come-out">Reading the numbers that come out</h2>
-<p>Once outcomes are chances, results get reported in three ways. All three appear in the poverty study, and each answers a different question.</p>
+<section id="three-ways-of-reporting-the-result" class="level2">
+<h2 class="anchored" data-anchor-id="three-ways-of-reporting-the-result">Three ways of reporting the result</h2>
+<p>Once outcomes are probabilities, results are reported in three ways. All three appear in the poverty study, and each answers a different question.</p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Session 2 introduced all three, as <a href="https://upulcooray.github.io/nihr-causal-inference-session-2/activity-1.html">measures of disease frequency</a> and <a href="https://upulcooray.github.io/nihr-causal-inference-session-2/activity-2.html">measures of association</a>. What changes here is what they describe. In Session 2 they compared two observed groups. Here each describes a potential outcome, so the difference and the ratio contrast two futures for the same people rather than two different groups.</p>
+</div>
+</div>
+</div>
 <div class="figure-frame" role="img" aria-label="Three ways of reporting: prevalence under each option, the difference between them, and the ratio of one to the other." tabindex="0">
 <div class="report-grid">
 <section id="prevalence" class="level3 report-card">
 <h3 class="anchored" data-anchor-id="prevalence">Prevalence</h3>
-<p><span class="report-eg">33.0% and 17.3%</span></p>
-<p>The chance of the outcome under each option, on its own.</p>
-<p><strong>Answers:</strong> how common is this?</p>
+<p><span class="report-eg">30.7% and 9.9%</span></p>
+<p>The probability of the outcome under each option, on its own.</p>
+<p><strong>Answers:</strong> how common the outcome is under each option.</p>
 </section>
 <section id="difference" class="level3 report-card">
 <h3 class="anchored" data-anchor-id="difference">Difference</h3>
-<p><span class="report-eg">15.7 per 100</span></p>
+<p><span class="report-eg">20.8 per 100</span></p>
 <p>One prevalence minus the other.</p>
-<p><strong>Answers:</strong> how many cases would change? This is the number that scales up to a population.</p>
+<p><strong>Answers:</strong> how many cases would change. This is the quantity that scales up to a population.</p>
 </section>
 <section id="ratio" class="level3 report-card">
 <h3 class="anchored" data-anchor-id="ratio">Ratio</h3>
-<p><span class="report-eg">0.88</span></p>
+<p><span class="report-eg">0.87</span></p>
 <p>One prevalence divided by the other.</p>
-<p><strong>Answers:</strong> how much less common, proportionally? Travels better between populations with different baseline levels.</p>
+<p><strong>Answers:</strong> how much less common the outcome is, proportionally. More stable across populations with different baseline levels.</p>
 </section>
 </div>
 <p class="visual-caption">
-The first two figures are the real observed prevalences of gum disease below and above the relative poverty line <span class="citation" data-cites="cooray2025poverty">(<a href="#ref-cooray2025poverty" role="doc-biblioref">Cooray et al. 2025</a>)</span>. The ratio shown is the study’s estimated effect of a 50% relative poverty reduction.
+The first two figures are the published observed prevalences of untreated caries below and above the relative poverty line <span class="citation" data-cites="cooray2025poverty">(<a href="#ref-cooray2025poverty" role="doc-biblioref">Cooray et al. 2025</a>)</span>. The ratio shown is the study’s estimated effect of a 50% relative poverty reduction.
 </p>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled" title="A ratio alone can mislead">
@@ -477,14 +488,14 @@ The first two figures are the real observed prevalences of gum disease below and
 </div>
 <div class="callout-body-container callout-body">
 <p>A prevalence ratio of 0.50 sounds impressive. If the outcome affects 2 people per 100, halving it prevents 1 case per 100. If it affects 40 per 100, halving it prevents 20.</p>
-<p>Always ask for the difference alongside the ratio. The poverty study reports both, which is why it can translate a ratio of 0.88 into 5.4 million cases.</p>
+<p>Always ask for the difference alongside the ratio. The poverty study reports both, which is why it can translate a ratio of 0.87 into 3.8 million cases.</p>
 </div>
 </div>
 </section>
-<section id="what-a-confidence-interval-is-actually-telling-you" class="level2">
-<h2 class="anchored" data-anchor-id="what-a-confidence-interval-is-actually-telling-you">What a confidence interval is actually telling you</h2>
-<p>The second source of chance, the fact that we measured a sample, is why every result in the study carries a range. Those ranges are widely misread, so here is what they mean.</p>
-<p>Imagine the study could be repeated many times, each time on a fresh sample of 13,139 adults from the same population. Each repeat gives a slightly different estimate and a slightly different interval.</p>
+<section id="what-a-confidence-interval-means" class="level2">
+<h2 class="anchored" data-anchor-id="what-a-confidence-interval-means">What a confidence interval means</h2>
+<p>The second source of chance, sampling, is why every result in the study carries a range. Those ranges are widely misread.</p>
+<p>Imagine the study could be repeated many times, each time on a fresh sample of 6,543 adults from the same population. Each repeat gives a slightly different estimate and a slightly different interval.</p>
 <div class="figure-frame" role="img" aria-label="Twenty simulated repeats of the same study. Each produces an estimate and an interval. Most intervals contain the true value, and a few miss it. Some intervals cross the no-effect line even though the true effect is real." tabindex="0">
 <div class="anim-box" id="ci-anim">
   <div class="std-head">
@@ -514,18 +525,18 @@ The first two figures are the real observed prevalences of gum disease below and
   if (!root || root.dataset.ready === "1") return;
   root.dataset.ready = "1";
 
-  var TRUTH = 0.88, N = 20;
+  var TRUTH = 0.87, N = 20;
   var plot = root.querySelector("#ci-plot");
   var desc = root.querySelector("#ci-desc");
   var shown = 0;
 
   // Fixed, pre-drawn results so the lesson is identical for every participant.
   var studies = [
-    [0.88,0.81,0.96],[0.85,0.78,0.93],[0.91,0.84,0.99],[0.87,0.80,0.95],
-    [0.93,0.86,1.01],[0.84,0.77,0.92],[0.89,0.82,0.97],[0.94,0.87,1.02],
-    [0.86,0.79,0.94],[0.90,0.83,0.98],[0.82,0.75,0.90],[0.94,0.87,1.02],
-    [0.88,0.81,0.96],[0.92,0.85,1.00],[0.87,0.80,0.95],[0.83,0.76,0.91],
-    [0.97,0.90,1.05],[0.90,0.83,0.98],[0.86,0.79,0.94],[0.93,0.86,1.01]
+    [0.87,0.80,0.95],[0.84,0.77,0.92],[0.90,0.83,0.98],[0.86,0.79,0.94],
+    [0.92,0.85,1.00],[0.83,0.76,0.91],[0.88,0.81,0.96],[0.93,0.86,1.01],
+    [0.85,0.78,0.93],[0.89,0.82,0.97],[0.81,0.74,0.89],[0.93,0.86,1.01],
+    [0.87,0.80,0.95],[0.91,0.84,0.99],[0.86,0.79,0.94],[0.82,0.75,0.90],
+    [0.96,0.89,1.04],[0.89,0.82,0.97],[0.85,0.78,0.93],[0.92,0.85,1.00]
   ];
 
   var LO = 0.70, HI = 1.15;
@@ -550,7 +561,7 @@ The first two figures are the real observed prevalences of gum disease below and
     for (var i = 0; i < shown; i++) rows += rowHTML(studies[i], i);
     plot.innerHTML =
       '<div class="ci-axis">' +
-        '<span class="ci-ref truth" style="left:' + pct(TRUTH) + '%"><i></i>true effect 0.88</span>' +
+        '<span class="ci-ref truth" style="left:' + pct(TRUTH) + '%"><i></i>true effect 0.87</span>' +
         '<span class="ci-ref null" style="left:' + pct(1) + '%"><i></i>no effect 1.00</span>' +
       '</div>' + rows;
 
@@ -563,7 +574,7 @@ The first two figures are the real observed prevalences of gum disease below and
       desc.innerHTML = "Press the button to run the first study.";
     } else if (shown < N) {
       desc.innerHTML = "<b>" + shown + "</b> studies run. <b>" + (shown - miss) +
-        "</b> intervals contain the true value of 0.88. <b>" + cross +
+        "</b> intervals contain the true value of 0.87. <b>" + cross +
         "</b> cross the no-effect line.";
     } else {
       desc.innerHTML = "All 20 studies run. <b>" + (N - miss) + " of 20</b> intervals contain " +
@@ -589,31 +600,83 @@ The first two figures are the real observed prevalences of gum disease below and
 })();
 </script>
 <p class="visual-caption">
-A simulation in which the true prevalence ratio is 0.88 in every repeat. The variation comes entirely from which people happened to be sampled.
+A simulation in which the true prevalence ratio is 0.87 in every repeat. The variation comes entirely from which people happened to be sampled.
 </p>
 </div>
 <div class="key-idea">
 <p>A 95% confidence interval is a statement about <strong>the method</strong>, not about the particular study in front of you. If you used this method repeatedly, about 95 intervals in every 100 would contain the true value. You never know whether yours is one of them.</p>
+<p>So “there is a 95% probability that the true value lies between these limits” is not what the interval says. The 95% belongs to the procedure across many repeats, not to the single interval you are holding.</p>
 </div>
 </section>
-<section id="the-trap-intervals-that-touch-1.00" class="level2">
-<h2 class="anchored" data-anchor-id="the-trap-intervals-that-touch-1.00">The trap: intervals that touch 1.00</h2>
-<p>Look back at the case study table. Under a 50% reduction in <em>absolute</em> poverty, the interval for untreated decay was 0.93 to 1.01. It crosses 1.00.</p>
-<p>People routinely describe such a result as “no effect” or “not significant, so nothing there”. Both readings are wrong, and the animation above shows why. Several of those 20 studies crossed 1.00 despite the effect being real in every one of them.</p>
+<section id="reading-the-range" class="level2">
+<h2 class="anchored" data-anchor-id="reading-the-range">Reading the range</h2>
+<p>The interval gives the range of values compatible with the data. It does not say that every value in that range is equally well supported.</p>
+<div class="figure-frame" role="img" aria-label="A compatibility band for a prevalence ratio of 0.87 with limits at 0.81 and 0.92. The band is darkest at the estimate and fades towards the limits, and continues faintly beyond them, showing that support declines gradually rather than stopping at the limits." tabindex="0">
+<svg viewbox="0 0 760 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="compat-t compat-d" style="width:100%;height:auto;font-family:inherit;">
+  <title id="compat-t">How support varies across a confidence interval</title>
+  <desc id="compat-d">Support is highest at the estimate of 0.87, declines towards the limits of 0.81 and 0.92, and continues at a slightly lower level just beyond them.</desc>
+  <defs>
+    <lineargradient id="compat-grad" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#2f7d67" stop-opacity="0.20"></stop>
+      <stop offset="54%" stop-color="#2f7d67" stop-opacity="0.85"></stop>
+      <stop offset="100%" stop-color="#2f7d67" stop-opacity="0.20"></stop>
+    </lineargradient>
+  </defs>
+
+  <!-- faint continuation beyond the limits -->
+  <rect x="113" y="115" width="80" height="30" fill="#2f7d67" opacity="0.10"></rect>
+  <rect x="487" y="115" width="80" height="30" fill="#2f7d67" opacity="0.10"></rect>
+
+  <!-- the interval itself -->
+  <rect x="193" y="115" width="294" height="30" fill="url(#compat-grad)"></rect>
+
+  <!-- limits -->
+  <line x1="193" y1="107" x2="193" y2="153" stroke="#2f7d67" stroke-width="2" stroke-dasharray="4 3"></line>
+  <line x1="487" y1="107" x2="487" y2="153" stroke="#2f7d67" stroke-width="2" stroke-dasharray="4 3"></line>
+
+  <!-- axis -->
+  <line x1="60" y1="160" x2="700" y2="160" stroke="#cdded9" stroke-width="1.5"></line>
+
+  <!-- estimate -->
+  <circle cx="353" cy="130" r="7" fill="#145a48"></circle>
+
+  <text x="353" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#145a48">best supported</text>
+  <text x="212" y="100" text-anchor="middle" font-size="12" fill="#4a6a63">least supported</text>
+  <text x="468" y="100" text-anchor="middle" font-size="12" fill="#4a6a63">least supported</text>
+
+  <text x="353" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="#173d32">0.87</text>
+  <text x="193" y="180" text-anchor="middle" font-size="12.5" fill="#4a6a63">0.81</text>
+  <text x="487" y="180" text-anchor="middle" font-size="12.5" fill="#4a6a63">0.92</text>
+
+  <text x="150" y="203" text-anchor="middle" font-size="11.5" fill="#8a5512" font-style="italic">just outside</text>
+  <text x="530" y="203" text-anchor="middle" font-size="11.5" fill="#8a5512" font-style="italic">just outside</text>
+</svg>
+<p class="visual-caption">
+The published estimate for a 50% relative poverty reduction, 0.87 with limits of 0.81 and 0.92 <span class="citation" data-cites="cooray2025poverty">(<a href="#ref-cooray2025poverty" role="doc-biblioref">Cooray et al. 2025</a>)</span>. Shading indicates how well each value is supported.
+</p>
+</div>
+<p>The estimate at the centre is the value most compatible with the data, and compatibility falls away towards the limits. The two limits are therefore the least compatible values still inside the interval, and they do not carry the same weight as the estimate.</p>
+<p>The limits are also not a boundary between possible and impossible. A value just outside is barely less compatible than one just inside, so treating a limit as a cut-off reintroduces the yes-or-no thinking that reporting an interval is meant to replace.</p>
+<p>Width carries information as well. A wide interval means the study could not distinguish between quite different possibilities, and a narrow one means it could. Width reflects sampling variation alone, and says nothing about whether the study was biased, which is Activity 5’s subject.</p>
+</section>
+<section id="intervals-that-cross-1.00" class="level2">
+<h2 class="anchored" data-anchor-id="intervals-that-cross-1.00">Intervals that cross 1.00</h2>
+<p>In the case study table, the interval for untreated caries under a 50% reduction in <em>absolute</em> poverty was 0.93 to 1.01. It crosses 1.00.</p>
+<p>Such a result is routinely described as “no effect” or as “not significant, so nothing there”. Both readings are wrong, and the simulation above shows why. Several of those 20 studies produced intervals crossing 1.00 even though the effect was real in every one of them.</p>
 <div class="figure-frame" role="img" aria-label="Three statements about an interval crossing one: two are wrong and one is correct." tabindex="0">
 <div class="verdict-list">
 <div class="verdict-row wrong">
-<p><span class="verdict-tag">Wrong</span> “Poverty reduction has no effect on untreated decay.” <small>The study did not find an absence of effect. It failed to rule one out.</small></p>
+<p><span class="verdict-tag">Wrong</span> “Poverty reduction has no effect on untreated caries.” <small>The study did not find an absence of effect. It failed to rule one out.</small></p>
 </div>
 <div class="verdict-row wrong">
 <p><span class="verdict-tag">Wrong</span> “The result was not significant, so we should ignore it.” <small>The estimate is still 0.97, and the interval leans towards benefit. Discarding it throws away real information.</small></p>
 </div>
 <div class="verdict-row right">
-<p><span class="verdict-tag">Correct</span> “The best estimate is a 3% reduction, and the data are compatible with anything from a 7% reduction to a 1% increase.” <small>States the estimate, states the range, claims nothing more.</small></p>
+<p><span class="verdict-tag">Correct</span> “The best estimate is a 3% reduction, and the data are compatible with values from a 7% reduction to a 1% increase, with most of that range on the side of benefit.” <small>States the estimate, states the range, says where the range sits, and claims nothing more.</small></p>
 </div>
 </div>
 <p class="visual-caption">
-Report the estimate and its range. The question “is it significant” replaces a useful answer with a worse one.
+Report the estimate and its range. Asking whether a result is significant discards the information the interval carries.
 </p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled" title="Why the absolute-poverty intervals were wide and the relative-poverty ones were not">
@@ -634,20 +697,20 @@ Report the estimate and its range. The question “is it significant” replaces
 </div>
 </div>
 </section>
-<section id="optional-see-chance-at-work-in-r" class="level2">
-<h2 class="anchored" data-anchor-id="optional-see-chance-at-work-in-r">Optional: see chance at work in R</h2>
+<section id="optional-sampling-variation-in-r" class="level2">
+<h2 class="anchored" data-anchor-id="optional-sampling-variation-in-r">Optional: sampling variation in R</h2>
 <div class="callout callout-style-simple callout-tip">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>Two new things appear here. <code>rbinom()</code> flips weighted coins, and <code>quantile()</code> finds the values that cut off the middle 95% of a set of numbers. Everything else you have used before.</p>
+<p>Two new functions appear. <code>rbinom()</code> simulates how many people in a group of a given size experience the outcome, for a specified risk. <code>quantile()</code> finds the values that cut off the middle 95% of a set of numbers. Everything else has been used before.</p>
 </div>
 </div>
 </div>
 <p class="code-purpose">
-First: the same underlying risk produces different results every time.
+First, the same underlying risk produces a different result each time.
 </p>
 <section id="line-by-line" class="level4 code-explainer">
 <h4 class="anchored" data-anchor-id="line-by-line">Line by line</h4>
@@ -655,7 +718,7 @@ First: the same underlying risk produces different results every time.
   <div class="code-walk-row">
     <span class="cw-num">1</span>
     <span class="cw-code">rbinom(1, 200, 0.45)</span>
-    <span class="cw-plain"><strong>One study.</strong> Take 200 people whose true chance of gum disease is 45%, and count how many get it.</span>
+    <span class="cw-plain"><strong>One study.</strong> Take 200 people whose true chance of caries is 45%, and count how many get it.</span>
   </div>
   <div class="code-walk-row">
     <span class="cw-num">2</span>
@@ -683,9 +746,9 @@ First: the same underlying risk produces different results every time.
 <pre><code>[1] 40.5 46.5 48.5 56.5 46.5 40.0 47.0 52.5</code></pre>
 </div>
 </div>
-<p>Eight studies of the same population, and eight different answers. Nothing was measured wrongly and nothing was biased. This is source of chance number two.</p>
+<p>Eight studies of the same population produce eight different answers. Nothing was measured wrongly and nothing was biased. This is the second source of chance.</p>
 <p class="code-purpose">
-Second: how often does a 95% interval actually contain the truth?
+Second, how often a 95% interval contains the true value.
 </p>
 <div class="cell">
 <details class="code-fold">
@@ -708,7 +771,7 @@ Second: how often does a 95% interval actually contain the truth?
 <pre><code>[1] 94.2</code></pre>
 </div>
 </div>
-<p>Close to 95, which is exactly what the label promises. The interval is a property of the procedure repeated many times, not a probability attached to your one result.</p>
+<p>Close to 95, as the label states. The interval is a property of the procedure across many repeats, and not a probability attached to a single result.</p>
 </section>
 <section id="your-response" class="level2">
 <h2 class="anchored" data-anchor-id="your-response">Your response</h2>
@@ -756,10 +819,9 @@ Send Activity 1 response
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A good pair looks like this.</p>
 <p><em>Session 3 version:</em> “If this adult kept smoking, they would lose four teeth by age 70. If they quit, they would lose two.”</p>
 <p><em>Session 4 version:</em> “If this adult kept smoking, their chance of losing four or more teeth by 70 would be about 40%. If they quit, it would be about 22%.”</p>
-<p>The second version is weaker as a promise and stronger as a claim, because it is the one the evidence can actually support. Notice that the effect for this person is now a difference between two chances, and that no observation of this person can ever reveal either of them.</p>
+<p>The second version claims less, and it is the version the evidence supports. The effect for this person is now a difference between two probabilities, and no observation of this person can reveal either of them.</p>
 </div>
 </div>
 </div>
@@ -777,7 +839,7 @@ Send Activity 1 response
 <div class="callout-body-container callout-body">
 <p>The first two are usually straightforward. The third is the one worth thinking hard about.</p>
 <p>Almost no public health intervention reaches everyone it is aimed at. Screening programmes have uptake rates. Water fluoridation misses households on tank water. Tax changes are absorbed differently across households. If your analysis assumed the intervention applied to everyone, your estimate answers a question about a policy that could not be delivered.</p>
-<p>Naming who would be missed is the first step towards Activity 3, which shows how to build that fact into the question rather than apologise for it in the discussion section.</p>
+<p>Naming who would be missed is the first step towards Activity 3, which builds incomplete reach into the question rather than noting it as a limitation afterwards.</p>
 </div>
 </div>
 </div>
@@ -793,7 +855,7 @@ Send Activity 1 response
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Correct.</strong> The best estimate is a 7% reduction in prevalence, and the data are compatible with anything between a 16% reduction and a 3% increase.</p>
+<p><strong>Correct.</strong> The best estimate is a 7% reduction in prevalence, and the data are compatible with values between a 16% reduction and a 3% increase. The 7% reduction is the best supported of those values, and support falls away towards each limit.</p>
 <p><strong>Likely misreading.</strong> “The association was not statistically significant, so there is no effect.” This treats a failure to rule out no-effect as a demonstration of no-effect. An interval from 0.84 to 1.03 is far more compatible with benefit than with harm, and describing it as a null result discards that.</p>
 <p>A second common misreading is “there is a 95% probability the true value lies between 0.84 and 1.03”. The 95% belongs to the method across many repeats, not to this interval.</p>
 </div>
@@ -814,7 +876,7 @@ Send Activity 1 response
 <p>Either choice can be defended, provided the blind spot is named.</p>
 <p><strong>The difference</strong> is usually the right lead for a funding decision, because it converts directly into the number of cases prevented and can be set against the cost. Its blind spot is that it depends on the baseline level of disease in your population, so it does not transfer to a setting where the outcome is much rarer or much more common. That is the transportability problem from Session 3.</p>
 <p><strong>The ratio</strong> is the right lead when comparing across populations or against other interventions, because it is more stable when baseline levels differ. Its blind spot is that it says nothing about how many people are affected. A 40% reduction in a condition affecting 1 person in 1,000 is a smaller achievement than a 5% reduction in one affecting half the population.</p>
-<p>The strongest answer notes that the poverty study reports both, and that the 5.4 million figure is what makes the 0.88 meaningful to a minister.</p>
+<p>The strongest answer notes that the poverty study reports both, and that the 3.8 million figure is what makes the 0.87 meaningful to a minister.</p>
 </div>
 </div>
 </div>
@@ -828,7 +890,7 @@ Send Activity 1 response
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><a href="./activity-2.html">Activity 2</a> returns to the practical problem. Poor and non-poor adults differ in ways that affect their teeth, so the observed gap is not the effect of poverty. There are three standard ways to fix that, and it is worth knowing why they are the same idea in different clothing.</p>
+<p><a href="./activity-2.html">Activity 2</a> returns to the practical problem. Adults above and below the poverty line differ in ways that affect their teeth, so the observed gap is not the effect of poverty. Three standard methods address this, and each rests on a different assumption.</p>
 </div>
 </div>
 
