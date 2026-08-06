@@ -2,6 +2,9 @@ project:
   type: website
   output-dir: _site
   resources:
+    # Rendered separately with `quarto render presentation.qmd`, then copied
+    # into the site so the summary page can embed it.
+    - presentation.html
     - forms-config.js
     - forms.js
     - data/

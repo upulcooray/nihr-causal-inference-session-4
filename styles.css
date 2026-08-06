@@ -559,6 +559,54 @@ input[type="range"] {
   white-space: normal;
 }
 
+/* Embedded RevealJS deck. The slides are 1600 by 900, so the frame is held
+   at that ratio and Reveal scales itself to whatever width it is given. */
+.deck-embed {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border: 1px solid #d8e5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f7f5ef;
+}
+
+.deck-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.deck-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 0.9rem 0 0;
+}
+
+.deck-actions .btn {
+  white-space: normal;
+}
+
+.visual-caption kbd {
+  padding: 0.1em 0.4em;
+  border: 1px solid #c9d8d4;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: #fff;
+  color: #2f4f56;
+  font-size: 0.85em;
+}
+
+@media (max-width: 575.98px) {
+  .deck-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
 .worlds-grid,
 .allocation-grid,
 .validity-grid {

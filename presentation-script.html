@@ -1,0 +1,453 @@
+<script>
+/* =========================================================================
+   Session 4 presentation · explainer animations
+   -------------------------------------------------------------------------
+   Every staged animation is driven by the space bar, through invisible
+   RevealJS fragments of the form:
+
+     <span class="cue fragment" data-scene="ipw" data-step="3"></span>
+
+   Showing that fragment calls scene.go(3); hiding it calls scene.go(2).
+   On entering a slide the scene is set from whichever cues are already
+   visible, so backward navigation lands in the right state.
+   ========================================================================= */
+(function () {
+  "use strict";
+
+  var Scenes = {};
+
+  /* ---------------------------------------------------------------- utils */
+
+  function el(root, sel) { return root ? root.querySelector(sel) : null; }
+  function all(sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  }
+
+  /* ------------------------------------------------- static illustrations */
+
+  function fillDotGrids() {
+    all(".dot-grid").forEach(function (grid) {
+      if (grid.children.length) return;
+      var fill = Number(grid.dataset.fill || 0);
+      for (var i = 0; i < 100; i += 1) {
+        var dot = document.createElement("span");
+        if (i < fill) dot.classList.add("on");
+        dot.style.transitionDelay = (i * 7) + "ms";
+        grid.appendChild(dot);
+      }
+    });
+  }
+
+  function fillCrowd() {
+    all(".su-crowd").forEach(function (crowd) {
+      if (crowd.children.length) return;
+      var on = [2, 5, 6, 9, 13, 15, 18, 21, 22, 26, 29, 31, 34, 37, 40, 43];
+      for (var i = 0; i < 45; i += 1) {
+        var dot = document.createElement("span");
+        dot.className = "su-dot" + (on.indexOf(i) > -1 ? " on" : "");
+        crowd.appendChild(dot);
+      }
+    });
+  }
+
+  function fillPeopleStrips() {
+    all(".people-strip").forEach(function (strip) {
+      if (strip.children.length) return;
+      var isTarget = strip.classList.contains("target-strip");
+      for (var i = 0; i < 20; i += 1) {
+        var person = document.createElement("span");
+        if (isTarget ? i < 4 : i < 9) person.classList.add("on");
+        strip.appendChild(person);
+      }
+    });
+  }
+
+  /* --------------------------------------------------- scene · intervals  */
+
+  function buildCiScene() {
+    var root = document.getElementById("ci-scene");
+    if (!root) return;
+
+    var TRUTH = 0.87, LO = 0.70, HI = 1.13;
+    var studies = [
+      [0.87, 0.80, 0.95], [0.84, 0.77, 0.92], [0.90, 0.83, 0.98], [0.86, 0.79, 0.94],
+      [0.92, 0.85, 1.00], [0.83, 0.76, 0.91], [0.88, 0.81, 0.96], [0.93, 0.86, 1.01],
+      [0.85, 0.78, 0.93], [0.89, 0.82, 0.97], [0.81, 0.74, 0.89], [0.93, 0.86, 1.01],
+      [0.87, 0.80, 0.95], [0.91, 0.84, 0.99], [0.86, 0.79, 0.94], [0.82, 0.75, 0.90],
+      [0.96, 0.89, 1.04], [0.89, 0.82, 0.97], [0.85, 0.78, 0.93], [0.92, 0.85, 1.00]
+    ];
+
+    function pct(v) { return ((v - LO) / (HI - LO)) * 100; }
+
+    var plot = el(root, ".ci-plot");
+    var read = el(root, "#ci-read");
+
+    var markup = '<div class="ci-axis">' +
+      '<span class="ci-ref truth" style="left:' + pct(TRUTH) + '%"><b>true effect 0.87</b></span>' +
+      '<span class="ci-ref null" style="left:' + pct(1) + '%"><b>no effect 1.00</b></span>' +
+      "</div>";
+
+    studies.forEach(function (s, i) {
+      var misses = TRUTH < s[1] || TRUTH > s[2];
+      var crosses = s[1] <= 1 && s[2] >= 1;
+      markup += '<div class="ci-row' + (misses ? " miss" : "") + (crosses ? " cross" : "") +
+        '" data-i="' + i + '">' +
+        '<span class="ci-n">' + (i + 1) + "</span>" +
+        '<span class="ci-track">' +
+          '<span class="ci-bar" style="left:' + pct(s[1]) + "%;width:" + (pct(s[2]) - pct(s[1])) + '%"></span>' +
+          '<span class="ci-pt" style="left:' + pct(s[0]) + '%"></span>' +
+        "</span>" +
+        '<span class="ci-val">' + s[0].toFixed(2) + "</span></div>";
+    });
+    plot.innerHTML = markup;
+
+    var rows = all(".ci-row", plot);
+    var copy = [
+      "Twenty repeats of the same study, on fresh samples from the same population. " +
+        "The true prevalence ratio is 0.87 in every one of them.",
+      "Five studies run. Each returns a different estimate. Nothing was measured wrongly and nothing was biased.",
+      "All twenty run. <b>19 of the 20</b> intervals contain the true value of 0.87. " +
+        "That is what 95% confidence means in practice: a property of the method across repeats.",
+      "One interval misses the truth completely. Nothing on the page marks it out. " +
+        "In a real study you never learn which interval you are holding.",
+      "<b>Five</b> intervals cross 1.00, the value that represents no effect, " +
+        "even though the effect is real in every one of these twenty studies."
+    ];
+
+    Scenes.ci = {
+      go: function (step) {
+        var shown = step === 0 ? 0 : (step === 1 ? 5 : 20);
+        rows.forEach(function (row, i) {
+          row.classList.toggle("drawn", i < shown);
+          row.style.transitionDelay = (i < shown ? (i % 20) * 45 : 0) + "ms";
+          row.classList.toggle("lit", step >= 4 && row.classList.contains("cross"));
+          row.classList.toggle("dimmed",
+            (step === 3 && !row.classList.contains("miss")) ||
+            (step === 4 && !row.classList.contains("cross")));
+        });
+        read.innerHTML = copy[Math.min(step, copy.length - 1)];
+      }
+    };
+  }
+
+  /* ---------------------------------------- scene · inverse probability   */
+
+  function buildIpwScene() {
+    var root = document.getElementById("ipw-scene");
+    if (!root) return;
+
+    /* Ten people. Among those below the line, 3 of 4 have a long-term
+       condition. Among those above it, 1 of 6 does. */
+    var people = [
+      { poor: 1, cond: 1, ps: 0.75, w: 1.33 },
+      { poor: 1, cond: 1, ps: 0.75, w: 1.33 },
+      { poor: 1, cond: 1, ps: 0.75, w: 1.33 },
+      { poor: 1, cond: 0, ps: 0.25, w: 4.00 },
+      { poor: 0, cond: 1, ps: 0.75, w: 4.00 },
+      { poor: 0, cond: 0, ps: 0.25, w: 1.33 },
+      { poor: 0, cond: 0, ps: 0.25, w: 1.33 },
+      { poor: 0, cond: 0, ps: 0.25, w: 1.33 },
+      { poor: 0, cond: 0, ps: 0.25, w: 1.33 },
+      { poor: 0, cond: 0, ps: 0.25, w: 1.33 }
+    ];
+
+    var stage = el(root, "#ipw-stage");
+    var readout = el(root, "#ipw-readout");
+    var desc = el(root, "#ipw-desc");
+    var title = el(root, "#ipw-title");
+    var dots = el(root, "#ipw-dots");
+
+    var TOTAL = 5;
+    for (var d = 0; d < TOTAL; d += 1) dots.appendChild(document.createElement("span"));
+    var dotEls = all("span", dots);
+
+    function person(p, mode) {
+      var cls = "ipwp " + (p.cond ? "cond" : "well");
+      var tag = "";
+      if (mode === "ps") tag = '<span class="ipw-tag">' + p.ps.toFixed(2) + "</span>";
+      if (mode === "w" || mode === "big") tag = '<span class="ipw-tag wt">&times;' + p.w.toFixed(2) + "</span>";
+      var style = mode === "big" ? ' style="transform:scale(' + (0.7 + 0.2 * p.w) + ')"' : "";
+      return '<div class="' + cls + '"' + style + ">" + tag + "</div>";
+    }
+
+    function groups(mode) {
+      function col(isPoor, head) {
+        var inner = people.filter(function (p) { return p.poor === isPoor; })
+          .map(function (p) { return person(p, mode); }).join("");
+        return '<div class="ipw-col"><h4>' + head + "</h4>" +
+          '<div class="ipw-people">' + inner + "</div></div>";
+      }
+      return '<div class="ipw-groups">' + col(1, "Below the line") + col(0, "Above the line") + "</div>";
+    }
+
+    function tile(label, value, hl) {
+      return '<div class="std-mean' + (hl ? " diff" : "") + '"><span>' + label +
+        "</span><b>" + value + "</b></div>";
+    }
+
+    var steps = [
+      {
+        title: "Step 1 of 5 · The problem",
+        stage: function () { return groups("plain"); },
+        readout: function () {
+          return tile("Condition, below line", "3 of 4") +
+            tile("Condition, above line", "1 of 6") +
+            tile("Comparable?", "No", true);
+        },
+        desc: "Ten people. Three of the four below the poverty line have a long-term condition, " +
+          "against one of the six above it. Any direct comparison mixes income with illness."
+      },
+      {
+        title: "Step 2 of 5 · How likely was each person to be where they are?",
+        stage: function () { return groups("ps"); },
+        readout: function () {
+          return tile("If you have a condition", "75% chance poor") +
+            tile("If you do not", "25% chance poor");
+        },
+        desc: "Using only the confounders, work out each person's chance of being below the line. " +
+          "People with a long-term condition are far more likely to be poor. " +
+          "That number is the propensity score."
+      },
+      {
+        title: "Step 3 of 5 · Turn the chance into a weight",
+        stage: function () { return groups("w"); },
+        readout: function () {
+          return tile("Weight", "1 &divide; your chance of being where you are") +
+            tile("Common situation", "small weight") +
+            tile("Unusual situation", "large weight", true);
+        },
+        desc: "Each person is weighted by one divided by the chance of ending up in the group " +
+          "they are actually in. The healthy person below the line and the unwell person above it " +
+          "are both unusual, so both carry a weight of 4."
+      },
+      {
+        title: "Step 4 of 5 · Rebuild the population",
+        stage: function () { return groups("big"); },
+        readout: function () {
+          return tile("Condition, below line", "33%") +
+            tile("Condition, above line", "33%") +
+            tile("Comparable?", "Yes", true);
+        },
+        desc: "Picture each person standing in for as many people as their weight says. " +
+          "In this rebuilt population a long-term condition is equally common on both sides " +
+          "of the poverty line. Income no longer travels with illness."
+      },
+      {
+        title: "Step 5 of 5 · Now compare",
+        stage: function () {
+          return '<div class="ipw-final">' +
+            '<div class="ipw-fin poor"><span>If everyone were below the line</span><b>45.7%</b></div>' +
+            '<div class="ipw-fin rich"><span>If nobody were</span><b>25.4%</b></div>' +
+            '<div class="ipw-fin gap"><span>Difference</span><b>20.3</b><small>per 100</small></div>' +
+            "</div>";
+        },
+        readout: function () {
+          return tile("Crude difference", "27.2") +
+            tile("After weighting", "20.3", true) +
+            tile("Removed by weighting", "6.9");
+        },
+        desc: "In the balanced population the two groups can be compared directly. " +
+          "Applied to all 3,000 people this gives 20.3 per 100, well below the crude 27.2. " +
+          "The 6.9 that disappeared was never income."
+      }
+    ];
+
+    Scenes.ipw = {
+      go: function (step) {
+        var s = steps[Math.max(0, Math.min(TOTAL - 1, step))];
+        title.innerHTML = s.title;
+        stage.innerHTML = s.stage();
+        readout.innerHTML = s.readout();
+        desc.innerHTML = s.desc;
+        dotEls.forEach(function (dot, i) { dot.classList.toggle("on", i <= step); });
+      }
+    };
+  }
+
+  /* --------------------------------- scene · modified treatment policy    */
+
+  function buildMtpScene() {
+    var root = document.getElementById("mtp-scene");
+    if (!root) return;
+
+    /* Counts in 11 bins of width 0.25, covering PIR 0 to 2.75, precomputed
+       from the 3,000-person teaching dataset. */
+    var BASE = [46, 128, 151, 163, 175, 166, 139, 143, 107, 114, 105];
+    var ABS50 = [21, 68, 75, 82, 307, 276, 139, 143, 107, 114, 105];
+    var REL50 = [28, 58, 82, 74, 87, 83, 80, 306, 264, 263, 112];
+    var MAX = 320;
+
+    var states = [
+      {
+        title: "The distribution as it actually is",
+        h: BASE, thr: 1.00, thrPct: 4 / 11, moved: 0, prev: 28.70, pr: 1.000,
+        desc: "Three thousand households, ranked by income relative to the poverty line. " +
+          "The pale bars behind every chart from here on keep showing this starting point, " +
+          "so you can see exactly what a policy moved."
+      },
+      {
+        title: "Halve absolute poverty · target the PIR 1.00 line",
+        h: ABS50, thr: 1.00, thrPct: 4 / 11, moved: 242, prev: 27.87, pr: 0.972,
+        desc: "<b>242</b> households are lifted just above the absolute line. Bars below the line " +
+          "shrink, bars immediately above it grow, and nothing else in the distribution moves. " +
+          "Caries falls by <b>2.8%</b>."
+      },
+      {
+        title: "Move the target to the relative poverty line",
+        h: BASE, thr: 1.73, thrPct: 6.92 / 11, moved: 0, prev: 28.70, pr: 1.000,
+        desc: "Back to the observed distribution, with the target moved to the relative line at " +
+          "PIR 1.73. Nothing about the method changes. The only difference is which households " +
+          "count as poor."
+      },
+      {
+        title: "Halve relative poverty · target the PIR 1.73 line",
+        h: REL50, thr: 1.73, thrPct: 6.92 / 11, moved: 476, prev: 26.37, pr: 0.920,
+        desc: "<b>476</b> households are lifted, roughly twice as many, and caries falls by " +
+          "<b>8.0%</b>, roughly three times as much. In the code the only thing that changed " +
+          "was the number 1.00 becoming 1.73."
+      }
+    ];
+
+    var chart = el(root, "#mtp-chart");
+    var readout = el(root, "#mtp-readout");
+    var desc = el(root, "#mtp-desc");
+    var title = el(root, "#mtp-title");
+
+    var bars = "";
+    for (var i = 0; i < 11; i += 1) {
+      bars += '<div class="mtp-bar-slot"><span class="mtp-ghost"></span><span class="mtp-bar"></span></div>';
+    }
+    chart.innerHTML =
+      '<div class="mtp-plot">' + bars +
+        '<span class="mtp-thrline"><b></b></span>' +
+      "</div>" +
+      '<div class="mtp-axis">' +
+        '<span style="left:0%">0</span><span style="left:36.4%">1.0</span>' +
+        '<span style="left:72.7%">2.0</span><span style="left:100%">2.75</span></div>' +
+      '<p class="mtp-axis-lab">Household income as a multiple of the poverty line. ' +
+      "Incomes above 2.75 are not shown and no policy here touches them.</p>";
+
+    var ghosts = all(".mtp-ghost", chart);
+    var barEls = all(".mtp-bar", chart);
+    var thrLine = el(chart, ".mtp-thrline");
+
+    ghosts.forEach(function (g, i) { g.style.height = (100 * BASE[i] / MAX) + "%"; });
+
+    Scenes.mtp = {
+      go: function (step) {
+        var s = states[Math.max(0, Math.min(states.length - 1, step))];
+        title.textContent = s.title;
+        barEls.forEach(function (bar, i) {
+          bar.style.height = (100 * s.h[i] / MAX) + "%";
+          bar.classList.toggle("up", s.h[i] > BASE[i]);
+          bar.classList.toggle("down", s.h[i] < BASE[i]);
+        });
+        thrLine.style.left = (100 * s.thrPct) + "%";
+        el(thrLine, "b").textContent = "PIR " + s.thr.toFixed(2);
+        readout.innerHTML =
+          '<div class="std-mean"><span>Households lifted</span><b>' + s.moved + "</b></div>" +
+          '<div class="std-mean"><span>Caries prevalence</span><b>' + s.prev.toFixed(1) + "%</b></div>" +
+          '<div class="std-mean diff"><span>Prevalence ratio</span><b>' + s.pr.toFixed(3) + "</b></div>";
+        desc.innerHTML = s.desc;
+      }
+    };
+  }
+
+  /* -------------------------------------------------- per-slide entrance  */
+
+  function countUp(slide) {
+    var value = el(slide, ".count-value");
+    if (!value) return;
+    var target = Number(el(slide, ".claim-number").dataset.countTo || 0);
+    var start = performance.now();
+    function frame(now) {
+      var progress = Math.min(1, (now - start) / 950);
+      value.textContent = (target * (1 - Math.pow(1 - progress, 3))).toFixed(1);
+      if (progress < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function revealDots(slide) {
+    var dots = all(".dot-grid span", slide);
+    if (!dots.length) return;
+    dots.forEach(function (dot) { dot.classList.remove("ready"); });
+    window.setTimeout(function () {
+      dots.forEach(function (dot) { dot.classList.add("ready"); });
+    }, 160);
+  }
+
+  function growBars(slide) {
+    var viz = el(slide, "#gapviz");
+    if (!viz) return;
+    viz.classList.remove("animated");
+    window.setTimeout(function () { viz.classList.add("animated"); }, 220);
+  }
+
+  /* Set every scene on this slide from the cues currently visible. */
+  function syncScenes(slide) {
+    var seen = {};
+    all(".cue[data-scene]", slide).forEach(function (cue) {
+      var name = cue.dataset.scene;
+      if (!(name in seen)) seen[name] = 0;
+      if (cue.classList.contains("visible")) {
+        seen[name] = Math.max(seen[name], Number(cue.dataset.step || 0));
+      }
+    });
+    Object.keys(seen).forEach(function (name) {
+      if (Scenes[name]) Scenes[name].go(seen[name]);
+    });
+  }
+
+  function enterSlide(slide) {
+    if (!slide) return;
+    countUp(slide);
+    revealDots(slide);
+    growBars(slide);
+    syncScenes(slide);
+  }
+
+  /* ------------------------------------------------------------- wiring   */
+
+  /* Narrow the title on any slide carrying a provenance chip, so a second
+     line of the heading cannot run underneath it. */
+  function flagChipSlides() {
+    all(".reveal .slides section").forEach(function (slide) {
+      if (slide.querySelector(".chip")) slide.classList.add("has-chip");
+    });
+  }
+
+  function initialise() {
+    flagChipSlides();
+    fillDotGrids();
+    fillCrowd();
+    fillPeopleStrips();
+    buildCiScene();
+    buildIpwScene();
+    buildMtpScene();
+
+    function handleCue(cue, shown) {
+      if (!cue || !cue.dataset || !cue.dataset.scene) return;
+      var scene = Scenes[cue.dataset.scene];
+      if (!scene) return;
+      var step = Number(cue.dataset.step || 0);
+      scene.go(shown ? step : step - 1);
+    }
+
+    if (window.Reveal && typeof window.Reveal.on === "function") {
+      window.Reveal.on("slidechanged", function (event) { enterSlide(event.currentSlide); });
+      window.Reveal.on("fragmentshown", function (event) { handleCue(event.fragment, true); });
+      window.Reveal.on("fragmenthidden", function (event) { handleCue(event.fragment, false); });
+      enterSlide(window.Reveal.getCurrentSlide());
+    } else {
+      enterSlide(document.querySelector(".reveal .slides section.present"));
+    }
+  }
+
+  if (document.readyState === "complete") {
+    initialise();
+  } else {
+    window.addEventListener("load", initialise, { once: true });
+  }
+})();
+</script>

@@ -3,6 +3,26 @@ title: "Session 4 summary"
 subtitle: "From a fair comparison to a policy that can be specified"
 ---
 
+## The session slides
+
+The taught version of this session runs for about half an hour and follows the same five stages as the activities. The staged explanations for confidence intervals, inverse probability weighting, and the income distribution advance one step at a time.
+
+::: {.figure-frame}
+```{=html}
+<div class="deck-embed">
+  <iframe src="presentation.html"
+          title="Session 4 slides: from a fair comparison to a realistic policy"
+          loading="lazy" allowfullscreen></iframe>
+</div>
+<div class="deck-actions">
+  <a class="btn btn-primary" href="presentation.html" target="_blank" rel="noopener">Open the slides in a new tab</a>
+  <a class="btn btn-outline-primary" href="presentation.html" download="session-4-slides.html">Download the slides</a>
+</div>
+```
+
+<p class="visual-caption">Click inside the frame first, then move with the space bar or the arrow keys. Press <kbd>F</kbd> for full screen, <kbd>S</kbd> for the speaker notes, and <kbd>Esc</kbd> for the slide overview.</p>
+:::
+
 ## What the five activities have in common
 
 Every activity made the same substitution. Each time a question turned out to be unanswerable, it was replaced with a nearby question corresponding to an intervention that could be carried out.

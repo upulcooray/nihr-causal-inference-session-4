@@ -1,0 +1,1236 @@
+---
+title: "From a fair comparison to a realistic policy"
+subtitle: "What would happen to oral health if poverty were reduced?"
+author: "NIHR causal inference course · Session 4"
+format:
+  revealjs:
+    theme: simple
+    css: presentation.css
+    width: 1600
+    height: 900
+    margin: 0.04
+    center: false
+    transition: fade
+    background-transition: fade
+    controls: true
+    progress: true
+    slide-number: "c/t"
+    hash: true
+    history: false
+    navigation-mode: linear
+    touch: true
+    embedded: false
+    scrollable: false
+    embed-resources: true
+    include-after-body: presentation-script.html
+lang: en
+execute:
+  enabled: false
+---
+
+## A published estimate of poverty reduction and oral health {.claim-slide}
+
+<div class="claim-number" data-count-to="3.8">
+<span class="count-value">3.8</span><span class="count-unit"> million</span>
+</div>
+
+<p class="claim-copy">cases of untreated caries could be averted by halving relative poverty in the United States.</p>
+
+<div class="question-run">
+<span class="fragment">Compared with what?</span>
+<span class="fragment">What exactly changes?</span>
+<span class="fragment">Should we believe it?</span>
+</div>
+
+<p class="source-line">Published estimate · Cooray et al., <em>Journal of Dental Research</em>, 2025</p>
+
+::: {.notes}
+**0:00 to 0:45.**
+
+Open with the result rather than the method. The three questions are the structure of the next half hour, and we return to this slide at the end.
+
+Say plainly: nothing in this talk is about whether poor people have worse teeth. That is settled. The question is what would happen after a change.
+
+[Sources]
+
+- Cooray U, Singh A, Aida J, Tsakos G, Peres MA. Impact of Poverty Reduction on Oral Health Outcomes among US Adults. Journal of Dental Research. 2025. https://doi.org/10.1177/00220345251323183
+:::
+
+## From Session 3 to Session 4
+
+<div class="two-col bridge">
+<div class="col past">
+<p class="eyebrow">Session 3 established</p>
+<ul>
+<li>A causal question compares two futures for the same people</li>
+<li>Randomisation makes two groups fair substitutes</li>
+<li>A diagram tells you what to adjust for</li>
+<li>Standardisation rebuilds both futures from one population</li>
+</ul>
+</div>
+<div class="col now">
+<p class="eyebrow">Session 4 has to add</p>
+<ul>
+<li class="fragment">Outcomes under an option are chances, not results</li>
+<li class="fragment">Three ways of controlling confounding, and why they agree</li>
+<li class="fragment">Interventions a government could plausibly deliver</li>
+<li class="fragment">What to do when the exposure itself cannot be assigned</li>
+<li class="fragment">A structured way of deciding whether to believe any of it</li>
+</ul>
+</div>
+</div>
+
+<p class="takeaway fragment">Everything today rests on standardisation from Session 3. Nothing replaces it.</p>
+
+::: {.notes}
+**0:45 to 1:30.**
+
+Keep this brisk. The purpose is orientation, not revision. If the room did Session 3, one sentence per bullet on the right is enough.
+
+[Sources]
+
+- Session 4 overview, `index.qmd`.
+:::
+
+## The study, the exposure measure, and two poverty lines
+
+<div class="study-line" role="img" aria-label="13,139 United States adults aged 30 to 70, with household income recorded as a poverty income ratio, and three oral health outcomes.">
+<div><strong>13,139</strong><small>US adults aged 30 to 70<br>four national survey cycles</small></div>
+<span class="flow-arrow">→</span>
+<div><strong>PIR</strong><small>household income divided by the poverty line.<br>PIR 1.0 earns exactly the line, 0.5 earns half of it</small></div>
+<span class="flow-arrow">→</span>
+<div><strong>Oral health</strong><small>untreated caries · periodontal<br>disease · dental pain</small></div>
+</div>
+
+<div class="poverty-lines compact" role="img" aria-label="The absolute poverty line is fixed at PIR 1.0. The relative poverty line sits at 60 percent of the median PIR, around 1.73, and therefore includes far more households.">
+<div class="pl-row">
+<div class="pl-label"><strong>Absolute poverty</strong><small>PIR below 1.0 · a fixed line set against the cost of basic necessities</small></div>
+<div class="pl-scale">
+<div class="pl-track"><span class="pl-fill abs"></span><span class="pl-mark" style="left:22%"><i></i>PIR 1.00</span></div>
+</div>
+</div>
+<div class="pl-row fragment">
+<div class="pl-label"><strong>Relative poverty</strong><small>below 60% of the median PIR · a moving line that rises as the country does</small></div>
+<div class="pl-scale">
+<div class="pl-track"><span class="pl-fill rel"></span><span class="pl-mark" style="left:42%"><i></i>PIR 1.73</span></div>
+</div>
+</div>
+</div>
+
+<p class="takeaway fragment">The relative line sits higher, so it covers many more households. Everyone here was measured once, at a single visit.</p>
+
+::: {.notes}
+**1:30 to 2:30.**
+
+PIR is the only piece of jargon worth learning today. Do not rush it, because every later slide uses it. Dividing by the line makes a household of two and a household of six comparable on one scale.
+
+Untreated caries is the outcome followed throughout. The study estimated all three; the other two appear where the comparison is informative.
+
+The audience will want to know which poverty line is "correct". Neither. They are different definitions and they support different policies. The number 1.73 is the teaching dataset's relative line; in the published study its position varies by survey cycle.
+
+Flag the cross-sectional design now, and again in the appraisal section, so the ending is not a surprise.
+
+[Sources]
+
+- Session 4 case study, `case-study.qmd`.
+- Cooray et al. 2025. https://doi.org/10.1177/00220345251323183
+:::
+
+## Three obstacles to a causal analysis of poverty
+
+<div class="grid three obstacles">
+<div class="tile fragment">
+<b class="tile-num">01</b>
+<h3>Poverty cannot be randomised</h3>
+<p>Nobody can allocate families to be poor for ten years. The comparison has to be rebuilt from data where people became poor for reasons that also damage their teeth.</p>
+<span class="tile-note">Fair comparison</span>
+</div>
+<div class="tile fragment">
+<b class="tile-num">02</b>
+<h3>Income is not a yes or no</h3>
+<p>Session 3 compared high intake against low intake. Income has no natural two options. A household at 40% of the line and one at 95% are both poor and are not in the same situation.</p>
+<span class="tile-note">Realistic policy</span>
+</div>
+<div class="tile fragment">
+<b class="tile-num">03</b>
+<h3>"Reduce poverty" is not a prescription</h3>
+<p>A drug can be prescribed. Poverty cannot. If you cannot say what would be done to whom, it is unclear what your number estimates.</p>
+<span class="tile-note">Realistic policy · pathways</span>
+</div>
+</div>
+
+::: {.notes}
+**2:30 to 3:10.**
+
+Each obstacle has a specific remedy later in the talk, and the tags at the bottom of each card name it. Say that explicitly so the audience knows the structure is not arbitrary.
+
+[Sources]
+
+- Session 4 case study, `case-study.qmd`.
+:::
+
+## Potential outcomes as probabilities
+
+<p class="lead">Session 3 gave Maya two fixed futures, five decayed surfaces against four. That was a teaching simplification. Here is the accurate version.</p>
+
+<div class="risk-worlds" id="risk-worlds" role="img" aria-label="Two futures for the same person. If income stays below the poverty line, 45 of 100 imagined repetitions end in caries. If income rises above the line, 28 of 100 do.">
+<div class="risk-world">
+<p class="eyebrow">Ana's income stays below the line</p>
+<div class="dot-grid" data-fill="45"></div>
+<p class="risk-read"><strong>45 in 100</strong> develop caries</p>
+</div>
+<div class="world-divider"><span>the same person</span></div>
+<div class="risk-world fragment">
+<p class="eyebrow">Ana's income rises above the line</p>
+<div class="dot-grid" data-fill="28"></div>
+<p class="risk-read"><strong>28 in 100</strong> develop caries</p>
+</div>
+</div>
+
+<p class="takeaway fragment">Ana's causal effect is the difference between two probabilities, <strong>17 fewer cases per 100</strong>. It is not a promise about her mouth.</p>
+
+<span class="chip teaching">Illustrative</span>
+
+::: {.notes}
+**3:10 to 4:20.**
+
+Each square is one imagined re-run of Ana's life under that option. Her life cannot be re-run, so the dots illustrate what the probability means: among many people identical to Ana on everything we measured, this is the fraction who develop caries.
+
+State what changed and what did not. What changed: the potential outcome is a probability rather than a result. What did not change: we still see only one of the two futures. Session 3's central difficulty is untouched.
+
+[Sources]
+
+- Session 4 Activity 1, `activity-1.qmd`, the Ana example.
+:::
+
+## Why causal questions are asked of populations
+
+<div class="scale-up" role="img" aria-label="One person yields a single yes or no, from which no probability can be read. A group of similar people yields a proportion, which estimates the underlying chance.">
+<div class="su-panel">
+<h3>One person</h3>
+<div class="su-person">?</div>
+<p>Ana develops caries or she does not. One yes or no. No probability is visible in it.</p>
+<span class="su-verdict bad">No chance can be estimated</span>
+</div>
+<div class="su-arrow" aria-hidden="true">➜</div>
+<div class="su-panel fragment">
+<h3>Many people like her</h3>
+<div class="su-crowd" aria-hidden="true"></div>
+<p>Among people sharing Ana's age, health, and circumstances, count how many develop caries.</p>
+<span class="su-verdict good">The proportion estimates the chance</span>
+</div>
+</div>
+
+<div class="keynote warn fragment">
+A study reporting 3.8 million cases averted is not saying any particular person would be spared. It says the disease level across the population would sit lower. Only the second claim is supported.
+</div>
+
+::: {.notes}
+**4:20 to 5:00.**
+
+This is the slide that matters when talking to clinicians and policymakers, who reliably hear a population statement as a personal promise.
+
+Session 3 reached the same position when it moved from individual to average effects. Probability is what makes that move necessary rather than merely convenient.
+
+[Sources]
+
+- Session 4 Activity 1, `activity-1.qmd`, section "Why the question must be asked of populations".
+:::
+
+## Three sources of chance
+
+<div class="chance-stack">
+<div class="chance-row fragment">
+<span class="chance-index">1</span>
+<div>
+<strong>The outcome is not determined</strong>
+<p>Two people with the same income, age, diet, and health can still end up differently.</p>
+</div>
+<em>So we report a risk</em>
+</div>
+<div class="chance-row fragment">
+<span class="chance-index">2</span>
+<div>
+<strong>We measured only some people</strong>
+<p>The caries analysis used the 6,543 adults who had a dental examination. A different 6,543 would have given a different answer.</p>
+</div>
+<em>So we report a confidence interval</em>
+</div>
+<div class="chance-row fragment accent">
+<span class="chance-index">3</span>
+<div>
+<strong>The policy itself is not certain</strong>
+<p>"Reduce poverty by 25%" does not say which households are lifted. Every real programme reaches some people and misses others.</p>
+</div>
+<em>So we specify a stochastic intervention</em>
+</div>
+</div>
+
+<p class="takeaway fragment">The third source is the unfamiliar one, and it turns out to be the most useful thing in this session.</p>
+
+::: {.notes}
+**5:00 to 5:55.**
+
+Session 3 compared two worlds in which everyone did the same thing with certainty. No real policy operates that way.
+
+An intervention that applies to people with a probability rather than with certainty is called stochastic. Flag it here and pay it off in the modified treatment policy section.
+
+[Sources]
+
+- Session 4 Activity 1, `activity-1.qmd`, section "Three sources of chance".
+:::
+
+## What a 95% confidence interval means
+
+<div class="scene ci-scene" id="ci-scene" role="img" aria-label="Twenty repeated studies of a true prevalence ratio of 0.87. Nineteen intervals contain the true value, one misses it, and several cross the value of 1.00 that represents no effect.">
+<div class="ci-legend">
+<span><i class="sw ok"></i>contains the truth</span>
+<span><i class="sw miss"></i>misses the truth</span>
+<span><i class="sw cross"></i>crosses "no effect"</span>
+</div>
+<div class="ci-plot"></div>
+<p class="scene-read" id="ci-read">Twenty repeats of the same study, on fresh samples from the same population.</p>
+</div>
+
+<span class="cue fragment" data-scene="ci" data-step="1"></span>
+<span class="cue fragment" data-scene="ci" data-step="2"></span>
+<span class="cue fragment" data-scene="ci" data-step="3"></span>
+<span class="cue fragment" data-scene="ci" data-step="4"></span>
+
+<p class="not-this fragment">Not: "there is a 95% probability that the true value lies inside this particular interval."</p>
+
+::: {.notes}
+**5:55 to 7:35.**
+
+Advance the animation with the space bar. Five studies, then all twenty, then the interval that misses, then the intervals that cross 1.00.
+
+Point at the fixed truth line: the truth does not move. Samples and intervals move. We never learn whether the interval in front of us is one of the intervals that missed.
+
+The last step is the important one. The effect is real in all twenty studies, and several intervals still cross 1.00.
+
+[Sources]
+
+- Session 4 Activity 1, `activity-1.qmd`, section "What a confidence interval means".
+- Hernán MA, Robins JM. Causal Inference: What If. 2020.
+:::
+
+## Interpreting an interval that crosses 1.00
+
+<div class="numline" role="img" aria-label="Prevalence ratio 0.97 with a 95 percent confidence interval from 0.93 to 1.01, crossing the no-effect value of 1.00.">
+<div class="nl-axis">
+<span class="nl-tick" style="left:6%">0.90</span>
+<span class="nl-tick" style="left:30%">0.93</span>
+<span class="nl-tick" style="left:62%">0.97</span>
+<span class="nl-tick null" style="left:86%">1.00</span>
+<span class="nl-tick" style="left:94%">1.01</span>
+<span class="nl-bar" style="left:30%;width:64%"></span>
+<span class="nl-point" style="left:62%"></span>
+<span class="nl-null" style="left:86%"></span>
+</div>
+<p class="nl-read"><strong>PR 0.97</strong> <span>(95% CI 0.93 to 1.01)</span> · untreated caries, 50% reduction in absolute poverty</p>
+</div>
+
+<div class="verdicts">
+<p class="verdict wrong fragment"><b>Wrong</b> Poverty reduction has no effect on untreated caries.</p>
+<p class="verdict wrong fragment"><b>Wrong</b> The result was not significant, so we can ignore it.</p>
+<p class="verdict right fragment"><b>Defensible</b> The best estimate is a 3% reduction, and the data are compatible with values from a 7% reduction to a 1% increase, with most of that range on the side of benefit.</p>
+</div>
+
+<span class="chip published">Published</span>
+
+::: {.notes}
+**7:35 to 8:40.**
+
+"Compatible with" is the phrase to teach. The study did not find an absence of effect. It failed to rule one out.
+
+If asked why the absolute-poverty intervals were wide: only about a fifth of the sample sat below the absolute line, and a 50% reduction moves half of those, so the intervention touched roughly one person in ten. Less movement means less information.
+
+[Sources]
+
+- Session 4 Activity 1, `activity-1.qmd`, section "Intervals that cross 1.00".
+- Cooray et al. 2025. https://doi.org/10.1177/00220345251323183
+:::
+
+## The crude comparison and why it is confounded
+
+<div class="stat-row">
+<div class="stat naive"><b>51.4%</b><span>below the poverty line<br>n = 484</span></div>
+<div class="stat-op">−</div>
+<div class="stat"><b>24.3%</b><span>above the poverty line<br>n = 2,516</span></div>
+<div class="stat-op">=</div>
+<div class="stat result"><b>27.2</b><span>cases per 100<br>prevalence ratio 2.12</span></div>
+</div>
+
+<div class="table-wrap fragment">
+<table class="dtable">
+<caption>Are the two groups fair substitutes for each other?</caption>
+<thead><tr><th scope="col">Characteristic</th><th scope="col">Below the line</th><th scope="col">Above the line</th><th scope="col">Verdict</th></tr></thead>
+<tbody>
+<tr><th scope="row">Average age</th><td>49.8</td><td>49.9</td><td class="ok">Balanced</td></tr>
+<tr><th scope="row">Long-term health condition</th><td>27.9%</td><td>13.6%</td><td class="bad">Twice as common</td></tr>
+<tr><th scope="row">Married or with a partner</th><td>40.3%</td><td>63.3%</td><td class="bad">Much less common</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="takeaway fragment">Comparing these groups compares poorer against richer people, sicker against healthier people, and people living alone against people with partners, all at once.</p>
+
+<span class="chip teaching">Teaching data</span>
+
+::: {.notes}
+**8:40 to 9:50.**
+
+This is Session 3's swap test failing. Swap the two groups over and you would not get the same answer, because one group is sicker and more often living alone regardless of income.
+
+A long-term condition raises the risk of caries on its own, so part of the 27.2 belongs to illness rather than to income.
+
+[Sources]
+
+- Session 4 Activity 2, `activity-2.qmd`, section "The gap we have to explain".
+:::
+
+## Three ways of confounder adjustment
+
+<div class="grid three routes">
+<div class="tile r1 fragment">
+<span class="tile-num">Approach 1</span>
+<h3>Regression</h3>
+<p><b>Adjust in the outcome model.</b> Fit one model of caries containing income and the confounders, then read the coefficient for income.</p>
+<span class="tile-note">Depends on the outcome model</span>
+</div>
+<div class="tile r2 fragment">
+<span class="tile-num">Approach 2</span>
+<h3>Weighting</h3>
+<p><b>Adjust the composition of the population.</b> Weight people so the two income groups become comparable, then compare the groups directly.</p>
+<span class="tile-note">Depends on the exposure model</span>
+</div>
+<div class="tile r3 fragment">
+<span class="tile-num">Approach 3</span>
+<h3>Standardisation</h3>
+<p><b>Adjust by prediction.</b> Estimate every person's risk under each option, then average across the whole population.</p>
+<span class="tile-note">Depends on the outcome model</span>
+</div>
+</div>
+
+<p class="takeaway fragment">Different machinery, one causal aim: <strong>exchangeability</strong>. The third approach is Session 3's standardisation, so one of the three is already familiar.</p>
+
+::: {.notes}
+**9:50 to 10:30.**
+
+Do not teach three recipes. Teach one purpose with three implementations. The note at the foot of each card is the thing each method has to get right, and it explains why the three answers differ slightly later on.
+
+[Sources]
+
+- Session 4 Activity 2, `activity-2.qmd`, section "Three ways of controlling confounding".
+:::
+
+## Adjustment by regression
+
+<div class="strata" role="img" aria-label="Regression compares poor and not-poor people within strata defined by the confounders, then combines those within-stratum comparisons into one number.">
+<div class="strata-row"><span class="strata-lab">Healthy,<br>with partner</span><span class="cell poor">poor</span><span class="vs">vs</span><span class="cell rich">not poor</span></div>
+<div class="strata-row"><span class="strata-lab">Healthy,<br>alone</span><span class="cell poor">poor</span><span class="vs">vs</span><span class="cell rich">not poor</span></div>
+<div class="strata-row"><span class="strata-lab">Condition,<br>with partner</span><span class="cell poor">poor</span><span class="vs">vs</span><span class="cell rich">not poor</span></div>
+<div class="strata-row"><span class="strata-lab">Condition,<br>alone</span><span class="cell poor">poor</span><span class="vs">vs</span><span class="cell rich">not poor</span></div>
+<div class="strata-sum">Combine the four comparisons into one number</div>
+</div>
+
+<p class="strata-read">Inside each box the two groups are alike on the confounders, so the comparison inside a box is fair. Two things that comparison will not give you:</p>
+
+<div class="grid two limits">
+<div class="tile warn fragment">
+<h3>It is not the quantity you want</h3>
+<p>A logistic model of the teaching data gives an <b>odds ratio of 2.75</b>. That is not a risk ratio and cannot be multiplied by a population to give cases averted.</p>
+</div>
+<div class="tile warn fragment">
+<h3>It answers a different question</h3>
+<p>The coefficient describes the effect <b>within</b> groups sharing an age, health status, and marital status. The policy question is about <b>the whole population</b>.</p>
+</div>
+</div>
+
+<span class="chip teaching">Teaching data</span>
+
+::: {.notes}
+**10:30 to 11:40.**
+
+Regression is the most familiar of the three, and the strata picture is what it is doing. Say it in one sentence: among people of the same age, health status, and marital status, how much of the income gap remains.
+
+The odds ratio is the limitation the audience will meet in their own reading. An odds ratio of 2.75 with an outcome affecting 30% of people corresponds to a risk ratio nearer 1.8, so "nearly triples the risk" overstates it considerably.
+
+The second limitation is the deeper one and connects to the modified treatment policy section. Within-group and population effects coincide only when income acts identically in every subgroup, and a health minister needs the population answer.
+
+Weighting and standardisation return a prevalence directly, which is why the published study used them.
+
+[Sources]
+
+- Session 4 Activity 2, `activity-2.qmd`, section "Regression" and the two limitation callouts.
+:::
+
+## Adjustment by inverse probability weighting
+
+<div class="scene ipw-scene" id="ipw-scene">
+<div class="scene-head"><p class="scene-title" id="ipw-title">Step 1 of 5 · The problem</p><div class="stepdots" id="ipw-dots"></div></div>
+<div class="scene-legend"><span><i class="sw cond"></i>long-term condition</span><span><i class="sw well"></i>no condition</span></div>
+<div class="scene-stage" id="ipw-stage"></div>
+<div class="scene-readout" id="ipw-readout"></div>
+<p class="scene-read" id="ipw-desc"></p>
+</div>
+
+<span class="cue fragment" data-scene="ipw" data-step="1"></span>
+<span class="cue fragment" data-scene="ipw" data-step="2"></span>
+<span class="cue fragment" data-scene="ipw" data-step="3"></span>
+<span class="cue fragment" data-scene="ipw" data-step="4"></span>
+
+<span class="chip teaching">Teaching data</span>
+
+::: {.notes}
+**11:40 to 13:15. The longest single slide in the deck.**
+
+Space bar advances the steps. Talk through them:
+
+1. Three of the four people below the line have a long-term condition, against one of six above it.
+2. Using only the confounders, work out each person's chance of being below the line. That number is the propensity score.
+3. Weight each person by one divided by the chance of being in the group they are actually in. The healthy person below the line and the unwell person above it are both unusual, so both get a weight of 4.
+4. Picture each person standing in for as many people as their weight says. A long-term condition is now equally common on both sides.
+5. Compare in the rebuilt population. Applied to all 3,000 people this gives 20.3 per 100 against a crude 27.2.
+
+The 6.9 that disappeared was never income.
+
+[Sources]
+
+- Session 4 Activity 2, `activity-2.qmd`, section "Weighting".
+:::
+
+## Covariate balance before and after weighting
+
+<div class="table-wrap">
+<table class="dtable wide">
+<caption>The teaching dataset, before and after weighting</caption>
+<thead>
+<tr><th scope="col" rowspan="2">Characteristic</th><th scope="col" colspan="2">Before weighting</th><th scope="col" colspan="2">After weighting</th></tr>
+<tr><th scope="col">Below</th><th scope="col">Above</th><th scope="col">Below</th><th scope="col">Above</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Average age</th><td class="ok">49.8</td><td class="ok">49.9</td><td class="ok">49.8</td><td class="ok">49.9</td></tr>
+<tr><th scope="row">Long-term condition</th><td class="bad">27.9%</td><td class="bad">13.6%</td><td class="ok">16.7%</td><td class="ok">16.0%</td></tr>
+<tr><th scope="row">Married or with partner</th><td class="bad">40.3%</td><td class="bad">63.3%</td><td class="ok">58.4%</td><td class="ok">59.5%</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="keynote warn fragment">
+<b>Always inspect the largest weight.</b> If somebody had almost no chance of being in the group they ended up in, their weight becomes very large and a handful of people drive the result. The largest weight here is 13, which is tolerable. Weights in the hundreds mean the data cannot support the question being asked.
+</div>
+
+<p class="takeaway fragment">A regression coefficient cannot demonstrate to a reader that the comparison became fair. This table can.</p>
+
+::: {.notes}
+**13:15 to 14:00.**
+
+An extreme weight is Session 3's positivity assumption appearing as a practical symptom. A weight of 340 means one person is standing in for 340 people, and their single yes or no is driving the estimate.
+
+Truncating weights is the common response and it is a patch. It quietly changes the question being answered.
+
+[Sources]
+
+- Session 4 Activity 2, `activity-2.qmd`, the balance table and the callout on extreme weights.
+:::
+
+## Adjustment by standardisation
+
+<div class="flow four">
+<div class="flow-step fragment"><b>1</b><h3>Fit</h3><p>Model caries from income <em>and</em> the confounders.</p></div>
+<div class="flow-step fragment"><b>2</b><h3>Copy</h3><p>Two copies of everybody: one below the line, one above.</p></div>
+<div class="flow-step fragment"><b>3</b><h3>Fill in</h3><p>Predict each person's risk in both copies.</p></div>
+<div class="flow-step fragment"><b>4</b><h3>Compare</h3><p>Average each copy and subtract.</p></div>
+</div>
+
+<div class="term-reveal fragment">
+<span>Standardisation · g-computation · the g-formula</span>
+<p>Three names for this procedure. The published study calls it g-computation and is doing what Session 3 called standardisation.</p>
+</div>
+
+<p class="takeaway fragment">The model is identical to the regression model. Only what happens afterwards differs: regression reads a coefficient out of it, standardisation uses it to predict every person twice.</p>
+
+::: {.notes}
+**14:00 to 14:45.**
+
+Everybody appears in both worlds carrying their own age, health status, and marital status, so the two worlds cannot differ on those.
+
+That second step converts a within-group comparison into a population one, which is what allows the answer to be expressed as a prevalence.
+
+[Sources]
+
+- Session 4 Activity 2, `activity-2.qmd`, section "Standardisation".
+:::
+
+## The three adjusted estimates compared
+
+<div class="flow four compare">
+<div class="flow-step crude"><h3>Crude</h3><span class="big">27.2</span><p>No adjustment. Contains illness and living arrangements as well as income.</p></div>
+<div class="flow-step fragment"><h3>Regression</h3><span class="big">20.7</span><p>Confounders in the model, coefficient read off.</p></div>
+<div class="flow-step fragment"><h3>Weighting</h3><span class="big">20.3</span><p>Population rebuilt so the groups match.</p></div>
+<div class="flow-step fragment"><h3>Standardisation</h3><span class="big">19.9</span><p>Everybody predicted under both options.</p></div>
+</div>
+
+<div class="keynote fragment">
+<b>Why they are not identical.</b> Weighting depends on modelling who ends up poor. Standardisation depends on modelling who gets caries. Regression depends on the outcome model and additionally assumes the effect is the same in every subgroup. None of these models is exactly right, so the answers scatter. A large scatter would signal that one model is badly wrong.
+</div>
+
+<p class="takeaway fragment"><strong>Doubly robust</strong> methods combine both models and are correct if either one is adequate. The published study used one, TMLE, with machine learning for both models.</p>
+
+<span class="chip teaching">Teaching data</span>
+
+::: {.notes}
+**14:45 to 15:45.**
+
+The point is not that one method is correct. Roughly seven of the 27 cases per 100 were never attributable to income, and all three methods show it.
+
+The regression figure comes from a linear model so that it sits on the same scale as the other two.
+
+[Sources]
+
+- Session 4 Activity 2, `activity-2.qmd`, section "The three estimates compared".
+- Cooray et al. 2025. https://doi.org/10.1177/00220345251323183
+:::
+
+## Assumptions none of the three methods can remove
+
+<div class="grid three assumptions">
+<div class="tile fragment">
+<h3>Everything that pushed people into their group is in the model</h3>
+<p>We adjusted for age, long-term conditions, and marital status. If education, childhood circumstances, or local labour markets also drive both income and oral health, all three methods are wrong by the same amount.</p>
+<span class="tile-note">Exchangeability. The one that cannot be checked.</span>
+</div>
+<div class="tile fragment">
+<h3>Both options were genuinely possible for everyone</h3>
+<p>If nobody with a long-term condition and no partner ever had an income above the line, asking what would happen if they did is unanswerable. Weighting reveals this as an extreme weight. The other two conceal it.</p>
+<span class="tile-note">Positivity. The next section is about this.</span>
+</div>
+<div class="tile fragment">
+<h3>The exposure means one specific thing</h3>
+<p>"Being poor" covers a household at 20% of the line and one at 95%. The single estimate averages over a mixture that was never specified.</p>
+<span class="tile-note">Consistency. The next section is about this too.</span>
+</div>
+</div>
+
+<p class="takeaway fragment">Confounding is now controlled three ways, giving a defensible estimate for a question that was never properly specified.</p>
+
+::: {.notes}
+**15:45 to 16:30.**
+
+This is the hinge of the talk. The last two cards are the reason the session continues rather than ending here.
+
+Deliver the closing line deliberately. It sets up everything that follows.
+
+[Sources]
+
+- Session 4 Activity 2, `activity-2.qmd`, section "What none of the three methods can do".
+:::
+
+## The intervention implied by a binary exposure
+
+<div class="two-col worlds">
+<div class="col bad fragment">
+<span class="wc-tag">World A</span>
+<h3>Every adult in the country is below the poverty line</h3>
+<p>Not a policy. Not a scenario anyone is proposing. Not a state the country has ever been in.</p>
+</div>
+<div class="col bad fragment">
+<span class="wc-tag">World B</span>
+<h3>No adult in the country is below the poverty line</h3>
+<p>A worthy aspiration, and not something any government has achieved or knows how to achieve.</p>
+</div>
+</div>
+
+<div class="keynote warn fragment">
+<b>And "poor" threw away most of what we knew about income.</b> A household at 20% of the poverty line and one at 95% were treated as receiving the same exposure. A household at 0.95 and one at 1.05 were put in different categories.
+</div>
+
+<p class="takeaway fragment">Our carefully adjusted 20 cases per 100 is the difference between two fictions. An estimate is useful only if you can state what would have to happen for it to apply.</p>
+
+::: {.notes}
+**16:30 to 17:20.**
+
+The objection is not technical. Nobody in the room will defend either world once it is stated aloud, and most published analyses of a social exposure imply exactly this contrast.
+
+The callout is the consistency problem from the previous slide, made concrete. Households at 0.95 and 1.05 are in nearly identical circumstances and land in different categories; households at 1.05 and 4.8 land in the same one and are not.
+
+[Sources]
+
+- Session 4 Activity 3, `activity-3.qmd`, sections "The intervention Activity 2 implied" and "It throws away most of what we know about income".
+:::
+
+## Positivity failure under a static intervention
+
+<p class="lead">Suppose we ask what would happen if everybody had a comfortable income, a PIR of 4. The model returns a prevalence of <b>20.9%</b>, in the same form as any other estimate.</p>
+
+<div class="support-viz" role="img" aria-label="Among 193 adults in the teaching data with a long-term condition and no partner, only 41 have an income above three times the poverty line.">
+<p class="sv-q">Who in the data tells us what a PIR of 4 looks like for a disadvantaged person?</p>
+<div class="sv-bar"><span class="sv-have">41</span><span class="sv-none">152</span></div>
+<div class="sv-key">
+<span><i class="sw ok"></i>adults with a long-term condition, no partner, and income above 3× the line</span>
+<span><i class="sw none"></i>the rest of that group, for whom the model is guessing</span>
+</div>
+</div>
+
+<div class="keynote warn fragment">
+An intervention assigning everyone the same fixed value regardless of where they started is a <b>static</b> intervention. On income, weight, or blood pressure it almost always fails positivity. The model produces a number anyway, and most of that number is the model's shape rather than evidence.
+</div>
+
+<span class="chip teaching">Teaching data</span>
+
+::: {.notes}
+**17:20 to 18:15.**
+
+Forty-one people out of 193. The 20.9% is reported with the same apparent precision as any other estimate, and a reader has no way of telling the difference.
+
+This is the practical face of positivity. Ask the room whether they have ever seen "if everyone had a BMI of 22" in a paper.
+
+[Sources]
+
+- Session 4 Activity 3, `activity-3.qmd`, section "It asks about people the data know nothing about".
+:::
+
+## Static interventions and modified treatment policies
+
+<div class="two-col policy">
+<div class="col bad">
+<span class="wc-tag">Static intervention</span>
+<h3>Everyone's income becomes 4</h3>
+<div class="shift-mini static">
+<span class="sm-dot" style="left:5%"></span><span class="sm-dot" style="left:18%"></span><span class="sm-dot" style="left:40%"></span>
+<span class="sm-arr" style="left:5%;width:75%"></span><span class="sm-arr" style="left:18%;width:62%"></span><span class="sm-arr" style="left:40%;width:40%"></span>
+<span class="sm-target" style="left:80%"><i></i>4.0</span>
+</div>
+<p>Everyone lands on the same value. The household starting at 0.2 makes a leap nobody like them has made.</p>
+<span class="verdict-chip bad">Positivity fails</span>
+</div>
+<div class="col good fragment">
+<span class="wc-tag">Modified treatment policy</span>
+<h3>Lift some households over the line</h3>
+<div class="shift-mini mtp">
+<span class="sm-dot" style="left:5%"></span><span class="sm-dot" style="left:18%"></span><span class="sm-dot" style="left:40%"></span>
+<span class="sm-arr" style="left:5%;width:20%"></span><span class="sm-arr" style="left:18%;width:14%"></span>
+<span class="sm-thr" style="left:32%"><i></i>line</span>
+</div>
+<p>Each household moves a short, plausible distance. The household already above the line is left alone.</p>
+<span class="verdict-chip good">Positivity holds</span>
+</div>
+</div>
+
+<div class="term-reveal fragment">
+<span>Modified treatment policy</span>
+<p>A rule that changes each person's exposure relative to their own current value, rather than replacing it with a fixed one.</p>
+</div>
+
+::: {.notes}
+**18:15 to 19:15.**
+
+Reveal the technical term only after the picture has landed.
+
+Spell out the recipe if there is time: identify every household below the chosen line; select the stated share of them, and note that which half is unspecified, which is the third source of chance from earlier; raise each selected household to somewhere just above the line; leave everybody else exactly as they are; then run the standardisation machinery on the new income distribution.
+
+A shift rule can be written down, argued about, and costed. "Reduce poverty" supports none of that.
+
+[Sources]
+
+- Session 4 Activity 3, `activity-3.qmd`, section "Shifting the exposure rather than setting it".
+- Díaz I et al. Nonparametric Causal Effects Based on Longitudinal Modified Treatment Policies. JASA. 2023. https://doi.org/10.1080/01621459.2021.1955691
+:::
+
+## Effect of a shift rule on the income distribution
+
+<div class="scene mtp-scene" id="mtp-scene">
+<div class="scene-head"><p class="scene-title" id="mtp-title">The distribution as it actually is</p></div>
+<div class="mtp-chart" id="mtp-chart"></div>
+<div class="scene-readout" id="mtp-readout"></div>
+<p class="scene-read" id="mtp-desc"></p>
+</div>
+
+<span class="cue fragment" data-scene="mtp" data-step="1"></span>
+<span class="cue fragment" data-scene="mtp" data-step="2"></span>
+<span class="cue fragment" data-scene="mtp" data-step="3"></span>
+
+<span class="chip teaching">Teaching data</span>
+
+::: {.notes}
+**19:15 to 20:30.**
+
+Space bar advances: the observed distribution with the absolute line, then a 50% reduction aimed at the absolute line, then the relative line, then a 50% reduction aimed at the relative line.
+
+The pale bars behind every chart keep showing the starting point, so the audience can see exactly what moved. Nothing above PIR 2.75 ever changes and no household moves far. That is what keeps the question answerable.
+
+The only thing that changes between the two policies in the code is the number 1.00 becoming 1.73.
+
+[Sources]
+
+- Session 4 Activity 3, `activity-3.qmd`, the interactive distribution display.
+:::
+
+## Absolute and relative poverty reduction compared
+
+<div class="stat-row published-pair">
+<div class="stat"><span class="stat-lab">Halve <b>absolute</b> poverty</span><b>0.97</b><span>PR 0.97 (0.93 to 1.01)<br>0.4 million cases averted</span></div>
+<div class="stat-op">vs</div>
+<div class="stat result"><span class="stat-lab">Halve <b>relative</b> poverty</span><b>0.87</b><span>PR 0.87 (0.81 to 0.92)<br>3.8 million cases averted</span></div>
+</div>
+
+<div class="keynote fragment">
+<b>The tempting explanation is wrong.</b> Relative poverty is not ten times more damaging per household. The relative line sits higher, so more households fall below it, and the same headline percentage lifts far more of them. In the teaching data: 242 households against 476.
+</div>
+
+<p class="takeaway fragment">This is Geoffrey Rose's population strategy, worked through. A modest improvement spread across many people prevents more disease than a large improvement concentrated in a few.</p>
+
+<span class="chip published">Published</span>
+
+::: {.notes}
+**20:30 to 21:15.**
+
+The comparison is between two policies of different sizes, not between two kinds of poverty of different severity. Comparing harmfulness per household would need the number of households moved held constant, which neither analysis reports.
+
+The correct practical reading: for the same headline percentage target, aiming at relative poverty reaches more people and prevents more disease.
+
+Note that this slide pairs a ratio with a count. A ratio on its own can mislead, because halving an outcome affecting 2 people per 100 prevents one case while halving one affecting 40 per 100 prevents twenty. The study reports both scales, which is what makes 0.87 meaningful to a minister.
+
+Three things a modified treatment policy still does not give you, worth saying aloud here rather than as a separate slide. It does not say how the income shift would be brought about, and tax credits, wages, and housing costs may have different side effects. It identifies a target rather than evaluating a programme, because no scheme was studied. And it does nothing for unmeasured confounding or for a cross-sectional design, which is where the last section goes.
+
+[Sources]
+
+- Session 4 Activity 3, `activity-3.qmd`, sections "What this makes it possible to estimate" and "What this approach does not give you".
+- Session 4 Activity 1, `activity-1.qmd`, "A ratio alone can mislead".
+- Rose G. Rose's Strategy of Preventive Medicine. 2008.
+:::
+
+## Intervening on pathways rather than on income
+
+<div class="pathway-svg" role="img" aria-label="Household income affects smoking and sugary drink consumption, each of which affects caries. Income also affects caries through every other route.">
+<svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<marker id="pa" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L9,3 L0,6 Z" fill="#405256"/></marker>
+<marker id="pb" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L9,3 L0,6 Z" fill="#b66b18"/></marker>
+</defs>
+<path d="M178,142 L312,72" stroke="#405256" stroke-width="3" fill="none" marker-end="url(#pa)"/>
+<path d="M178,188 L312,254" stroke="#405256" stroke-width="3" fill="none" marker-end="url(#pa)"/>
+<path d="M578,72 L706,142" stroke="#405256" stroke-width="3" fill="none" marker-end="url(#pa)"/>
+<path d="M578,254 L706,188" stroke="#405256" stroke-width="3" fill="none" marker-end="url(#pa)"/>
+<path d="M186,165 L700,165" stroke="#b66b18" stroke-width="3" stroke-dasharray="8 6" fill="none" marker-end="url(#pb)"/>
+<text x="443" y="155" text-anchor="middle" font-size="19" fill="#8a5512" font-style="italic">every other route from income to caries</text>
+<rect x="14" y="133" width="172" height="64" rx="32" fill="#f2ecf8" stroke="#6d4a9c" stroke-width="3"/>
+<text x="100" y="160" text-anchor="middle" font-size="20" font-weight="700" fill="#2c2039">Household</text>
+<text x="100" y="184" text-anchor="middle" font-size="20" font-weight="700" fill="#2c2039">income</text>
+<rect x="314" y="40" width="264" height="62" rx="12" fill="#e6f2ee" stroke="#1f7568" stroke-width="3"/>
+<text x="446" y="79" text-anchor="middle" font-size="21" font-weight="700" fill="#134239">Smoking</text>
+<rect x="314" y="228" width="264" height="62" rx="12" fill="#e6f2ee" stroke="#1f7568" stroke-width="3"/>
+<text x="446" y="267" text-anchor="middle" font-size="21" font-weight="700" fill="#134239">Sugary drinks</text>
+<rect x="708" y="133" width="178" height="64" rx="32" fill="#e3eff5" stroke="#246b86" stroke-width="3"/>
+<text x="797" y="160" text-anchor="middle" font-size="20" font-weight="700" fill="#163c4c">Untreated</text>
+<text x="797" y="184" text-anchor="middle" font-size="20" font-weight="700" fill="#163c4c">caries</text>
+</svg>
+</div>
+
+<div class="verdicts">
+<p class="verdict wrong fragment"><b>The question people ask</b> What percentage of poverty's effect is mediated by behaviour?</p>
+<p class="verdict right fragment"><b>The question that can be answered</b> What would happen if we shifted the distribution of a pathway?</p>
+</div>
+
+::: {.notes}
+**21:15 to 22:00.**
+
+A health department cannot raise wages and a dental service certainly cannot, so the pathway question is the one that gets asked in practice.
+
+The dashed arrow accounts for more of the effect than its position suggests, and the results slide will show that.
+
+[Sources]
+
+- Session 4 Activity 4, `activity-4.qmd`, opening sections.
+:::
+
+## Limitations of the Baron and Kenny approach
+
+<div class="flow three bk">
+<div class="flow-step"><b>1</b><h3>Exposure on outcome</h3><p>Do people on lower incomes have more caries?</p></div>
+<div class="flow-step"><b>2</b><h3>Exposure on mediator</h3><p>Do they consume more sugary drinks?</p></div>
+<div class="flow-step"><b>3</b><h3>Both together</h3><p>How much of the income coefficient survives once sugar joins the model?</p></div>
+</div>
+
+<p class="dim-line">Baron and Kenny, 1986. The shrinkage between steps 1 and 3 is read as the indirect effect.</p>
+
+<div class="verdicts stacked">
+<p class="verdict wrong fragment"><b>It does not estimate a causal effect</b> A coefficient that shrinks is an arithmetic fact about two regressions. With a binary outcome and a logistic model it shrinks even when the mediator does nothing, because the two models sit on different scales.</p>
+<p class="verdict wrong fragment"><b>It cannot handle a confounder the exposure created</b> No adjustment set fixes this one.</p>
+<p class="verdict wrong fragment"><b>It needs a person to be in two worlds at once</b> The quantity is not merely unmeasured. It cannot exist.</p>
+</div>
+
+::: {.notes}
+**22:00 to 22:45.**
+
+This procedure remains the most common one in the oral health literature. It was written before the potential outcomes framework reached the problem, so it specifies a procedure without defining the causal effect the procedure estimates.
+
+The next two slides take the second and third failures in turn.
+
+[Sources]
+
+- Session 4 Activity 4, `activity-4.qmd`, section "The traditional approach, and why it breaks".
+:::
+
+## Exposure-induced mediator-outcome confounding
+
+<div class="two-col eic">
+<div class="col diagram">
+<svg viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Income points to food insecurity, sugary drinks, and caries. Food insecurity points to sugary drinks and to caries.">
+<defs>
+<marker id="ea" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L9,3 L0,6 Z" fill="#405256"/></marker>
+<marker id="er" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L9,3 L0,6 Z" fill="#a94239"/></marker>
+</defs>
+<path d="M64,232 L150,62" stroke="#a94239" stroke-width="3" fill="none" marker-end="url(#er)"/>
+<path d="M96,236 L176,172" stroke="#405256" stroke-width="2.6" fill="none" marker-end="url(#ea)"/>
+<path d="M104,258 L344,258" stroke="#405256" stroke-width="2.6" fill="none" marker-end="url(#ea)"/>
+<path d="M232,84 L232,140" stroke="#a94239" stroke-width="3" fill="none" marker-end="url(#er)"/>
+<path d="M300,76 L378,222" stroke="#a94239" stroke-width="3" fill="none" marker-end="url(#er)"/>
+<path d="M290,182 L360,232" stroke="#405256" stroke-width="2.6" fill="none" marker-end="url(#ea)"/>
+<rect x="8" y="230" width="96" height="56" rx="28" fill="#f2ecf8" stroke="#6d4a9c" stroke-width="2.6"/>
+<text x="56" y="253" text-anchor="middle" font-size="13" font-weight="700" fill="#2c2039">Household</text>
+<text x="56" y="271" text-anchor="middle" font-size="13" font-weight="700" fill="#2c2039">income</text>
+<rect x="150" y="30" width="166" height="52" rx="12" fill="#f7e6e3" stroke="#a94239" stroke-width="3"/>
+<text x="233" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#7d2c24">Food insecurity</text>
+<rect x="172" y="142" width="122" height="50" rx="12" fill="#e6f2ee" stroke="#1f7568" stroke-width="2.6"/>
+<text x="233" y="173" text-anchor="middle" font-size="13.5" font-weight="700" fill="#134239">Sugary drinks</text>
+<rect x="346" y="230" width="104" height="56" rx="28" fill="#e3eff5" stroke="#246b86" stroke-width="2.6"/>
+<text x="398" y="264" text-anchor="middle" font-size="14" font-weight="700" fill="#163c4c">Caries</text>
+</svg>
+<p class="dim">Food insecurity is caused by low income, and it drives both sugary drink consumption and caries.</p>
+</div>
+<div class="col choices">
+<div class="choice bad fragment"><span class="wc-tag">Option 1</span><h3>Adjust for food insecurity</h3><p>The mediator-outcome confounding is dealt with. Food insecurity is part of what low income does, so adjusting for it blocks a real piece of the effect being measured.</p></div>
+<div class="choice bad fragment"><span class="wc-tag">Option 2</span><h3>Leave it out</h3><p>The exposure's effect stays intact. The sugar to caries comparison is now confounded by something unrelated to sugar.</p></div>
+<div class="choice verdict fragment"><b>There is no third option inside a regression.</b><span>A better analyst does not solve this. The quantity is not identified by any adjustment set.</span></div>
+</div>
+</div>
+
+::: {.notes}
+**22:45 to 23:30.**
+
+Say clearly that this is not a modelling choice. It is a definitional failure. That distinction is the one people miss.
+
+[Sources]
+
+- Session 4 Activity 4, `activity-4.qmd`, section "It cannot handle a confounder that the exposure created".
+:::
+
+## Why natural effects require a cross-world quantity
+
+<div class="crossworld">
+<div class="cw-half a"><span class="cw-tag">From world A</span><p>Ana's income stays <b>below</b> the poverty line</p></div>
+<div class="cw-plus" aria-hidden="true">+</div>
+<div class="cw-half b"><span class="cw-tag">From world B</span><p>Ana smokes as she <b>would have smoked</b> if her income were above the line</p></div>
+<div class="cw-verdict fragment"><b>Nobody can be in this state.</b><span>No trial can create it. No dataset can contain it. This is not a measurement problem.</span></div>
+</div>
+
+<p class="takeaway fragment">Quantities defined this way are called <strong>cross-world</strong>, because they take one component from each of two futures that cannot both occur.</p>
+
+::: {.notes}
+**23:30 to 24:00.**
+
+This is the deepest of the three failures and the one the rest of the section is built to avoid.
+
+Two further problems bite just as hard in practice. With several mediators the classical approach needs them placed in a causal order, and we do not know whether smoking leads to sugary drinks or the reverse. And "remove smoking" is not an intervention: taxes, cessation services, and bans do different things to people and to the other pathways.
+
+[Sources]
+
+- Session 4 Activity 4, `activity-4.qmd`, section "It needs a person to be in two worlds at once".
+:::
+
+## Three frameworks for causal mediation
+
+<div class="grid three frameworks">
+<div class="tile fragment">
+<h3>Controlled direct effects</h3>
+<p>The effect of the exposure <b>if the mediator were fixed at one value for everyone</b>.</p>
+<p class="eg">What would income do to caries if nobody consumed sugary drinks?</p>
+<span class="tile-note">Well defined, and describing a state no policy will produce.</span>
+</div>
+<div class="tile fragment">
+<h3>Natural effects</h3>
+<p>The effect under an intervention that <b>could never be run as an experiment</b>.</p>
+<p class="eg">What would happen to caries among poorer adults if they drank as they would have on a higher income?</p>
+<span class="tile-note">The cross-world quantity. Person-specific and never observable.</span>
+</div>
+<div class="tile good fragment">
+<h3>Interventional effects</h3>
+<p>The effect of an intervention that <b>shifts the distribution</b> of the mediator rather than fixing it person by person.</p>
+<p class="eg">What would happen if sugary drink consumption among poorer adults were brought to the level seen among better-off adults?</p>
+<span class="tile-note">Expressible as a target trial. Handles several mediators at once.</span>
+</div>
+</div>
+
+<p class="takeaway fragment">The Baron and Kenny procedure is usually read as though it estimated the middle one.</p>
+
+::: {.notes}
+**24:00 to 24:45.**
+
+The choice between frameworks changes the question, and therefore what the estimate means. The third is the one increasingly recommended when the aim is to find intervention targets.
+
+[Sources]
+
+- Session 4 Activity 4, `activity-4.qmd`, section "What causal mediation analysis asks instead".
+- Moreno-Betancur M et al. Mediation Effects That Emulate a Target Randomised Trial. Statistical Methods in Medical Research. 2021. https://doi.org/10.1177/0962280221998409
+:::
+
+## Shifting a mediator distribution
+
+<div class="table-wrap">
+<table class="dtable parallel">
+<thead><tr><th scope="col"></th><th scope="col">The question that cannot be answered</th><th scope="col">The question that can</th></tr></thead>
+<tbody>
+<tr><th scope="row">The exposure<br><small>earlier in this talk</small></th><td class="bad">Set everyone's income to 4.</td><td class="good">Shift the income distribution by lifting households over the line.</td></tr>
+<tr class="fragment"><th scope="row">The pathway<br><small>now</small></th><td class="bad">Set everyone's smoking to zero.</td><td class="good">Shift the smoking distribution among poorer adults to match better-off adults.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="mediator-shift" id="mediator-shift" role="img" aria-label="The smoking distribution among poorer adults is shifted to match the distribution among adults with higher incomes, without assigning any individual a smoking value.">
+<div class="mediator-group"><span class="eyebrow">Poorer adults</span><div class="people-strip source-strip"></div><small>observed pattern</small></div>
+<div class="shift-arrow">shift the<br>distribution <b>→</b></div>
+<div class="mediator-group fragment"><span class="eyebrow">Adults with higher incomes</span><div class="people-strip target-strip"></div><small>the target pattern</small></div>
+</div>
+
+<p class="takeaway fragment">Nobody is assigned to be a non-smoker. The group's rate moves, and individuals fall where chance places them.</p>
+
+::: {.notes}
+**24:45 to 25:25.**
+
+Replacing an impossible assignment with a plausible shift makes the question answerable and the answer usable. It is the central idea of the session, and it appears in two places.
+
+This is also why the causal order of the two pathways need not be known. Each is shifted on its own terms.
+
+[Sources]
+
+- Session 4 Activity 4, `activity-4.qmd`, section "Shifting the distribution of a mediator".
+:::
+
+## The five arms of the target trial
+
+<div class="table-wrap">
+<table class="dtable arms">
+<caption>Five arms, all drawn from the same population</caption>
+<thead><tr><th scope="col">Arm</th><th scope="col">Income</th><th scope="col">Smoking</th><th scope="col">Sugary drinks</th></tr></thead>
+<tbody>
+<tr class="ref-hi"><th scope="row">1 · The comparison</th><td class="hi">above the line</td><td class="hi">as it is <small>above the line</small></td><td class="hi">as it is <small>above the line</small></td></tr>
+<tr class="ref-lo"><th scope="row">2 · As things are</th><td class="lo">below the line</td><td class="lo">as it is <small>below the line</small></td><td class="lo">as it is <small>below the line</small></td></tr>
+<tr class="fragment"><th scope="row">3 · Shift smoking</th><td class="lo">below the line</td><td class="hi">shifted <small>above the line</small></td><td class="lo">as it is <small>below the line</small></td></tr>
+<tr class="fragment"><th scope="row">4 · Shift sugary drinks</th><td class="lo">below the line</td><td class="lo">as it is <small>below the line</small></td><td class="hi">shifted <small>above the line</small></td></tr>
+<tr class="fragment"><th scope="row">5 · Shift both</th><td class="lo">below the line</td><td class="hi">shifted <small>above the line</small></td><td class="hi">shifted <small>above the line</small></td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="takeaway fragment">Arms 1 and 2 define the gap. Arms 3 to 5 estimate how much of it each pathway closes.</p>
+
+::: {.notes}
+**25:25 to 26:05.**
+
+What "shifted" means precisely: in arm 3, each person keeps their low income and everything else about them. Their smoking status is drawn at random from the pattern among people of the same age, health status, and marital status who are above the poverty line.
+
+Design from Moreno-Betancur and colleagues, adapted to this example.
+
+[Sources]
+
+- Session 4 Activity 4, `activity-4.qmd`, section "The trial being described".
+:::
+
+## Share of the disparity closed by each pathway
+
+<div class="gapviz" id="gapviz">
+<div class="gv-row gv-head"><span class="gv-lab"></span><span class="gv-bararea"><span class="gv-ref hi">25.4%</span><span class="gv-ref lo">45.1%</span></span><span class="gv-close">Gap closed</span></div>
+<div class="gv-row baseline"><span class="gv-lab"><b>As things are</b><small>arm 2</small></span><span class="gv-bararea"><span class="gv-bar lo" style="--w:100%">45.1%</span></span><span class="gv-close">—</span></div>
+<div class="gv-row"><span class="gv-lab"><b>Shift smoking</b><small>arm 3</small></span><span class="gv-bararea"><span class="gv-bar" style="--w:83%">41.7%</span></span><span class="gv-close"><b>17%</b></span></div>
+<div class="gv-row"><span class="gv-lab"><b>Shift sugary drinks</b><small>arm 4</small></span><span class="gv-bararea"><span class="gv-bar best" style="--w:62%">37.6%</span></span><span class="gv-close"><b>38%</b></span></div>
+<div class="gv-row"><span class="gv-lab"><b>Shift both</b><small>arm 5</small></span><span class="gv-bararea"><span class="gv-bar all" style="--w:46%">34.4%</span></span><span class="gv-close"><b>54%</b></span></div>
+<div class="gv-row target"><span class="gv-lab"><b>If income were higher</b><small>arm 1</small></span><span class="gv-bararea"><span class="gv-goal">25.4%</span></span><span class="gv-close"><b>100%</b></span></div>
+</div>
+
+<p class="takeaway fragment">A strategy built entirely on behaviour, even one that succeeded completely, would leave <strong>46%</strong> of the disparity in place. That is an argument for treating income itself as a target.</p>
+
+<span class="chip teaching">Simulated teaching data</span>
+
+::: {.notes}
+**26:05 to 26:50.**
+
+Say twice that these are simulated teaching results, not estimates from the published poverty paper.
+
+Smoking is the pathway most often assumed to dominate in this literature. Here it closes under half as much of the gap as sugary drinks.
+
+Whatever produces the remaining 46% is not in these data. It might be chronic stress, housing quality, working conditions, or the timing of childhood disadvantage. It might also be confounding that was never controlled, and this analysis cannot separate the two.
+
+[Sources]
+
+- Session 4 Activity 4, `activity-4.qmd`, section "Estimates from the teaching data".
+:::
+
+## Reporting interventional effects without overclaiming
+
+<div class="verdicts stacked big">
+<p class="verdict wrong fragment"><b>Indefensible</b> 38% of the effect of poverty on caries is mediated by sugary drinks.</p>
+<p class="verdict right fragment"><b>Defensible</b> Among adults below the poverty line, shifting sugary drink consumption to the distribution seen above the line would close an estimated 38% of the disparity in caries, more than twice the share closed by shifting smoking. Around half of the disparity would remain.</p>
+</div>
+
+<div class="grid three tight fragment">
+<div class="tile plain"><h3>They need not add up</h3><p>17 plus 38 is 55, and both together closed 54. The pathways overlap, so a tidy decomposition should not be expected.</p></div>
+<div class="tile plain"><h3>Independence is an assumption</h3><p>Arm 3 shifts smoking while leaving diet as it is. A policy that changed smoking might change diet too.</p></div>
+<div class="tile plain"><h3>The assumptions are stronger</h3><p>A total effect needs no unmeasured confounding of exposure and outcome. Mediation additionally needs none between each pathway and the outcome.</p></div>
+</div>
+
+::: {.notes}
+**26:50 to 27:30.**
+
+The indefensible sentence claims a mechanism, implies a decomposition that does not hold, and assumes the cross-world quantity the whole section was built to avoid.
+
+Any paper reporting mediated proportions that sum neatly to 100% deserves suspicion.
+
+[Sources]
+
+- Session 4 Activity 4, `activity-4.qmd`, sections "What these estimates are, and what they are not" and "How to state this in a paper or a talk".
+:::
+
+## Choosing a risk-of-bias tool
+
+<div class="table-wrap">
+<table class="dtable tools">
+<caption>Which appraisal tool applies</caption>
+<thead><tr><th scope="col">Tool</th><th scope="col">Use it when</th><th scope="col">Judgements</th></tr></thead>
+<tbody>
+<tr><th scope="row">RoB 2</th><td>The study is a <b>randomised trial</b>.</td><td>Low · Some concerns · High</td></tr>
+<tr><th scope="row">ROBINS-I</th><td>Not randomised, and the exposure is an <b>intervention somebody delivered</b>.</td><td>Low · Moderate · Serious · Critical</td></tr>
+<tr class="ours"><th scope="row">ROBINS-E</th><td>Not randomised, and the exposure is a <b>characteristic or circumstance</b>. Income, smoking, air pollution, diet.</td><td>Low · Some concerns · High · Very high</td></tr>
+<tr><th scope="row">GRADE</th><td>You are rating <b>a body of evidence</b> rather than one study.</td><td>High · Moderate · Low · Very low certainty</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="keynote fragment">
+<b>A quality score is a different exercise.</b> Quality tools ask whether a study was well conducted and usually return a sum. A risk of bias tool asks whether the estimated effect is likely to be a valid estimate of the causal effect, and returns a judgement per domain. Adding items up lets good practice in five domains cancel a fatal flaw in the sixth.
+</div>
+
+::: {.notes}
+**27:30 to 28:10.**
+
+The poverty study is an observational study of a circumstance, so ROBINS-E is the relevant tool.
+
+The Newcastle-Ottawa Scale is the quality tool most often met in oral health systematic reviews, and it scores studies rather than asking what could have gone wrong.
+
+Note on versions: ROBINS-I V2, released in November 2024, has six domains rather than seven. Always cite the version used.
+
+[Sources]
+
+- Session 4 Activity 5, `activity-5.qmd`, sections "Which tool for which study" and "Quality assessment is not risk of bias".
+:::
+
+## Specifying the target trial before appraisal
+
+<div class="flow five protocol">
+<div class="flow-step"><span class="p-lab">Who</span><p>US adults aged 30 to 70.</p></div>
+<div class="flow-step"><span class="p-lab">What we compare</span><p>Household income lifted above the poverty line, or left as it is.</p></div>
+<div class="flow-step"><span class="p-lab">How they got there</span><p>In a trial, at random. In these data, by circumstance.</p></div>
+<div class="flow-step alert"><span class="p-lab">What we measure</span><p>Untreated caries, periodontal disease, and dental pain, <b>some years later</b>.</p></div>
+<div class="flow-step"><span class="p-lab">The answer</span><p>The difference in prevalence between the two options.</p></div>
+</div>
+
+<div class="keynote warn fragment">
+The study measured income and oral health <b>at the same visit</b>. Untreated caries accumulates over years, and poor oral health can reduce earning capacity. That single discrepancy decides the confounding domain.
+</div>
+
+<p class="takeaway fragment">Bias is the distance between what a study obtained and what it was aiming at, so the target has to be written down first.</p>
+
+::: {.notes}
+**28:10 to 28:55.**
+
+Target trial emulation, from Session 3, appearing as the first step of a risk of bias tool. A study cannot be called biased until what it was trying to estimate has been stated.
+
+[Sources]
+
+- Session 4 Activity 5, `activity-5.qmd`, section "Specifying the target trial first".
+- Hernán MA, Robins JM. Using Big Data to Emulate a Target Trial. American Journal of Epidemiology. 2016.
+:::
+
+## ROBINS-E: seven domains and the overall rating
+
+<div class="rob-grid" id="rob-grid">
+<div class="rob-item fragment some"><span class="rob-n">1</span><h3>Confounding</h3><p>A wide adjustment set, modelled flexibly. Education, occupation, and childhood circumstances were unavailable, and income and disease were measured together.</p><b class="rob-j">SOME</b></div>
+<div class="rob-item fragment some"><span class="rob-n">2</span><h3>Exposure measurement</h3><p>One snapshot of household income standing in for decades of circumstance.</p><b class="rob-j">SOME</b></div>
+<div class="rob-item fragment some"><span class="rob-n">3</span><h3>Selection</h3><p>A national probability sample, and examinations in only half the cycles. People with no teeth excluded.</p><b class="rob-j">SOME</b></div>
+<div class="rob-item fragment low"><span class="rob-n">4</span><h3>Post-exposure</h3><p>Nothing happened to participants between exposure and outcome.</p><b class="rob-j">LOW</b></div>
+<div class="rob-item fragment low"><span class="rob-n">5</span><h3>Missing data</h3><p>Multiple imputation with random forests, pooled by standard rules, pattern documented.</p><b class="rob-j">LOW</b></div>
+<div class="rob-item fragment some"><span class="rob-n">6</span><h3>Outcome measurement</h3><p>Examined by trained dentists. Dental pain self-reported over 12 months.</p><b class="rob-j">SOME</b></div>
+<div class="rob-item fragment low"><span class="rob-n">7</span><h3>Reported result</h3><p>All six scenarios reported for all three outcomes, code public, no registered protocol.</p><b class="rob-j">LOW</b></div>
+</div>
+
+<div class="rob-overall some fragment"><span>Overall</span><b>SOME CONCERNS</b><small>driven by domains 1, 2, 3, and 6</small></div>
+
+<span class="chip published">Worked assessment</span>
+
+::: {.notes}
+**28:55 to 29:50.**
+
+Three domains at low risk and four at some concerns gives an overall judgement of some concerns, not "mostly fine". The rule is the worst domain, never the average, because averaging would let careful work in five domains disguise a flaw in the sixth.
+
+Domain 1 is the one to argue about, and it is worth saying why it lands at some concerns rather than high. The adjustment set covers age, sex, race and ethnicity, comorbidity, and marital status, and it is modelled flexibly with machine learning inside a doubly robust estimator. What pulls the other way is that education, occupation, and childhood circumstances were unavailable, and that the cross-sectional design cannot establish that income came first. A reviewer who rates this domain high should say explicitly why they find reverse causation likely rather than merely possible.
+
+If asked how much unmeasured confounding it would take: the paper reports E-values of 1.58 for caries, 1.52 for periodontal disease, and 1.74 for dental pain. Those are not large, so a confounder of ordinary strength could account for the finding. That framing supports describing the result as consistent with a causal effect rather than as evidence of one.
+
+Rating a study changes none of its numbers. It guides how much weight the estimate carries and what the next study would need to measure.
+
+[Sources]
+
+- Session 4 Activity 5, `activity-5.qmd`, the seven domains and the worked assessment.
+- Morgan RL et al. A Risk of Bias Instrument for Non-Randomized Studies of Exposures. Environment International. 2019.
+:::
+
+## What does not reduce risk of bias
+
+<div class="grid four myths">
+<div class="tile myth fragment"><h3>A large sample</h3><p>6,543 examined adults is substantial. Bias does not shrink as the sample grows. A perfectly confounded study with a million participants reports a very precise wrong answer.</p></div>
+<div class="tile myth fragment"><h3>A narrow interval</h3><p>Confidence intervals describe sampling variation. They say nothing about the other six domains.</p></div>
+<div class="tile myth fragment"><h3>A sophisticated method</h3><p>The study used machine learning and a doubly robust estimator. Those improve how measured confounders are modelled. Neither speaks to a confounder that was never measured.</p></div>
+<div class="tile myth fragment"><h3>A good journal</h3><p>Peer review checks some domains inconsistently and none of them reliably.</p></div>
+</div>
+
+<p class="takeaway fragment">Regression, weighting, standardisation, modified treatment policies, and interventional mediation are all better ways of using the data you have. None of them repairs a confounder you did not measure.</p>
+
+::: {.notes}
+**29:50 to 30:30.**
+
+This is where the session comes together. Everything taught today improves the analysis. None of it touches domain 1.
+
+The professional version of this point, for a reviewer who asks for "a more advanced causal method": a flexible estimator improves how measured confounders are modelled and reduces dependence on an arbitrary functional form. No estimator adjusts for a variable that was not collected.
+
+[Sources]
+
+- Session 4 Activity 5, `activity-5.qmd`, section "What does not reduce risk of bias".
+:::
+
+## Five questions for appraising a causal estimate {.closing-slide}
+
+<div class="closing-flow">
+<div class="fragment"><b>1</b><span>What changes?</span><small>Specify two futures, and say whether either could occur.</small></div>
+<div class="fragment"><b>2</b><span>How uncertain?</span><small>Report the estimate with its range, not a verdict.</small></div>
+<div class="fragment"><b>3</b><span>Is the comparison fair?</span><small>Control measured confounding, and show that you did.</small></div>
+<div class="fragment"><b>4</b><span>Could the policy be delivered?</span><small>Shift exposures and pathways instead of setting them.</small></div>
+<div class="fragment"><b>5</b><span>Should we believe it?</span><small>Appraise the weakest domain, candidly.</small></div>
+</div>
+
+<blockquote class="final-message fragment">Sophisticated methods improve how we use the data we have. They cannot rescue a vague intervention or missing information.</blockquote>
+
+<p class="reflection fragment">Which of these five is weakest in one of your own analyses?</p>
+
+::: {.notes}
+**30:30 to 31:30.**
+
+Return to the opening claim. A defensible reading is that halving relative poverty was estimated to avert around 3.8 million cases of untreated caries, that the interval quantifies sampling uncertainty, and that the causal interpretation is limited by unmeasured confounding and by income and disease having been measured at the same visit.
+
+The fifth answer usually determines how much the first four are worth.
+
+[Sources]
+
+- Session 4 summary, `summary.qmd`.
+- Cooray et al. 2025. https://doi.org/10.1177/00220345251323183
+:::
