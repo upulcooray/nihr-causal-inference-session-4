@@ -336,12 +336,6 @@ b.tile-num {
 }
 .flow-step h3 { font-size: 25px; margin: 0 0 8px; }
 .flow-step p { margin: 0; font-size: 21px; color: var(--muted); line-height: 1.28; }
-.flow-step .big {
-  display: block; margin: 6px 0 8px;
-  color: var(--teal-dark); font-size: 50px; font-weight: 700; letter-spacing: -0.03em;
-}
-.flow.compare .flow-step.crude { border-left-color: var(--red); background: #fefaf9; }
-.flow.compare .flow-step.crude .big { color: var(--red); }
 .flow.bk .flow-step { border-left-color: var(--dim); }
 
 /* term reveal box */
