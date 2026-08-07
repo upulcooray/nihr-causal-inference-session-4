@@ -579,7 +579,6 @@ font-size: 15px;
 .reveal .sv-q { margin: 0 0 18px; }
 .reveal .mtp-axis-lab { margin: 2px 0 0; }
 .reveal .cv-arrow { margin: 0 0 16px; }
-.reveal .reflection { margin: 18px 0 0; }
 .reveal .eyebrow { margin: 0 0 8px; }
 .reveal .source-line { margin: 0; }
 
@@ -752,7 +751,6 @@ color: var(--teal-dark); font-size: 38px; font-weight: 700; letter-spacing: -0.0
 .flow { display: grid; gap: 20px; align-items: stretch; }
 .flow.three { grid-template-columns: repeat(3, 1fr); }
 .flow.four { grid-template-columns: repeat(4, 1fr); }
-.flow.five { grid-template-columns: repeat(5, 1fr); }
 .flow-step {
 position: relative;
 padding: 22px 24px; border-radius: 14px;
@@ -774,14 +772,6 @@ color: var(--teal-dark); font-size: 50px; font-weight: 700; letter-spacing: -0.0
 .flow.compare .flow-step.crude { border-left-color: var(--red); background: #fefaf9; }
 .flow.compare .flow-step.crude .big { color: var(--red); }
 .flow.bk .flow-step { border-left-color: var(--dim); }
-.flow.protocol .flow-step { border-left-color: var(--blue); }
-.flow.protocol .flow-step.alert { border-left-color: var(--gold); background: #fefcf8; }
-.p-lab {
-display: block; margin-bottom: 8px;
-color: var(--dim); font-size: 16px; font-weight: 700;
-letter-spacing: 0.08em; text-transform: uppercase;
-}
-.flow.protocol .flow-step p { font-size: 21px; color: var(--ink); }
 
 .term-reveal {
 margin: 20px 0 0; padding: 17px 28px; border-radius: 12px;
@@ -1038,10 +1028,10 @@ font-size: 20px; font-weight: 700; border-bottom: 2px solid var(--line);
 .dtable td.lo { background: rgba(169, 66, 57, 0.07); color: #7d2c24; font-weight: 650; }
 .dtable tr.ours { background: var(--teal-soft); }
 .dtable tr.ours th { color: var(--teal-dark); }
-.dtable.parallel td.bad { background: var(--red-soft); }
-.dtable.parallel td.good { background: var(--teal-soft); }
 .dtable.tools { font-size: 21px; }
 .dtable.arms { font-size: 21px; }
+.dtable.arms td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dtable.arms td.num.close { color: var(--teal-dark); font-weight: 700; font-size: 23px; }
 .dtable.wide { font-size: 22px; }
 
 .strata { display: flex; flex-direction: column; gap: 11px; max-width: 1120px; }
@@ -1222,81 +1212,6 @@ background: var(--ink); color: #dfe8e7; text-align: center;
 .cw-verdict b { display: block; color: var(--white); font-size: 30px; margin-bottom: 6px; }
 .cw-verdict span { font-size: 22px; color: #b7c6c5; }
 
-.mediator-shift { display: flex; align-items: center; gap: 28px; margin-top: 22px; }
-.mediator-group {
-flex: 1 1 0; min-width: 0; padding: 18px 24px; border-radius: 14px;
-background: var(--white); border: 1px solid var(--line-soft); border-top: 5px solid var(--teal);
-}
-.people-strip { display: grid; grid-template-columns: repeat(20, 1fr); gap: 6px; margin: 10px 0; }
-.people-strip span { aspect-ratio: 1/1; border-radius: 50%; background: #dde5e3; }
-.people-strip span.on { background: var(--gold); }
-.shift-arrow { color: var(--teal-dark); font-size: 20px; font-weight: 650; text-align: center; width: 140px; }
-.shift-arrow b { display: block; font-size: 36px; }
-
-.gapviz { display: flex; flex-direction: column; gap: 10px; }
-.gv-row { display: grid; grid-template-columns: 270px 1fr 140px; gap: 20px; align-items: center; }
-.gv-lab b { display: block; font-size: 23px; }
-.gv-lab small { font-size: 17px; }
-.gv-bararea { position: relative; height: 46px; background: #f0f4f3; border-radius: 8px; }
-.gv-bar {
-position: absolute; top: 0; bottom: 0; left: 0; width: 0;
-border-radius: 8px; background: var(--teal); opacity: 0.75;
-color: var(--white); font-size: 20px; font-weight: 700; line-height: 46px; text-align: right;
-padding-right: 15px; box-sizing: border-box; overflow: hidden; white-space: nowrap;
-transition: width 0.7s cubic-bezier(.4,0,.2,1);
-}
-.gapviz.animated .gv-bar { width: var(--w); }
-.gv-bar.lo { background: var(--red); opacity: 0.8; }
-.gv-bar.best { background: var(--teal); }
-.gv-bar.all { background: var(--teal-dark); }
-.gv-goal {
-position: absolute; left: 0; top: 0; bottom: 0;
-color: var(--teal-dark); font-size: 20px; font-weight: 700; line-height: 46px; padding-left: 15px;
-}
-.gv-close { color: var(--ink); font-size: 23px; text-align: right; }
-.gv-close b { font-size: 28px; color: var(--teal-dark); }
-.gv-head { color: var(--muted); font-size: 17px; }
-.gv-head .gv-close { font-size: 17px; }
-.gv-ref { position: absolute; top: -2px; font-size: 16px; font-weight: 700; }
-.gv-ref.hi { left: 0; color: var(--teal-dark); }
-.gv-ref.lo { right: 0; color: var(--red); }
-.gv-row.gv-head .gv-bararea { background: transparent; height: 22px; }
-.gv-row.target .gv-bararea {
-background: repeating-linear-gradient(45deg, #eef3f2, #eef3f2 5px, #f6f9f8 5px, #f6f9f8 10px);
-}
-
-.rob-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.rob-item {
-position: relative; padding: 17px 20px 44px; border-radius: 12px;
-background: var(--white); border: 1px solid var(--line-soft); border-top: 5px solid var(--line);
-}
-.rob-item h3 { font-size: 21px; margin: 4px 0 6px; }
-.rob-item p { margin: 0; font-size: 18.5px; color: var(--muted); line-height: 1.24; }
-.rob-n {
-display: inline-block; width: 27px; height: 27px; line-height: 27px; text-align: center;
-border-radius: 50%; background: #eef3f2; color: var(--muted); font-size: 16px; font-weight: 700;
-}
-.rob-j {
-position: absolute; left: 20px; bottom: 13px;
-padding: 3px 13px; border-radius: 5px;
-font-size: 16px; font-weight: 700; letter-spacing: 0.06em;
-}
-.rob-item.high { border-top-color: var(--red); background: #fefaf9; }
-.rob-item.high .rob-j { background: var(--red); color: var(--white); }
-.rob-item.some { border-top-color: var(--gold); }
-.rob-item.some .rob-j { background: var(--gold-soft); color: #7d4a10; }
-.rob-item.low { border-top-color: var(--teal); }
-.rob-item.low .rob-j { background: var(--teal-soft); color: var(--teal-dark); }
-.rob-overall {
-display: flex; align-items: center; justify-content: center; gap: 22px;
-margin-top: 18px; padding: 17px 32px; border-radius: 12px;
-background: var(--red); color: var(--white);
-}
-.rob-overall.some { background: var(--gold); }
-.rob-overall span { font-size: 20px; opacity: 0.85; letter-spacing: 0.08em; text-transform: uppercase; }
-.rob-overall b { font-size: 36px; font-weight: 700; }
-.rob-overall small { color: rgba(255,255,255,0.82); font-size: 20px; }
-
 .eval-viz { padding: 22px 32px; border-radius: 14px; background: var(--white); border: 1px solid var(--line-soft); }
 .ev-q { margin: 0 0 24px; font-size: 25px; font-weight: 650; }
 .ev-scale { position: relative; height: 6px; border-radius: 3px; background: var(--line); margin: 0 120px 68px; }
@@ -1320,26 +1235,6 @@ background: #f4f8f7; border: 1px solid var(--line-soft);
 }
 .ev-list span { display: block; color: var(--muted); font-size: 19px; }
 .ev-list b { font-size: 36px; color: var(--teal-dark); }
-
-.closing-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
-.closing-flow > div {
-padding: 22px 22px 20px; border-radius: 14px;
-background: var(--white); border: 1px solid var(--line-soft); border-top: 5px solid var(--teal);
-}
-.closing-flow b {
-display: inline-block; margin-bottom: 10px;
-width: 36px; height: 36px; line-height: 36px; text-align: center; border-radius: 50%;
-background: var(--teal); color: var(--white); font-size: 20px;
-}
-.closing-flow span { display: block; font-size: 24px; font-weight: 650; margin-bottom: 6px; }
-.closing-flow small { font-size: 19px; }
-.reveal .final-message {
-max-width: 1220px; margin: 26px auto 0; padding: 19px 34px;
-border: none; border-left: 5px solid var(--teal-dark);
-background: var(--teal-soft);
-color: var(--ink); font-size: 28px; font-style: normal; line-height: 1.28;
-}
-.reflection { margin: 18px 0 0; color: var(--teal-dark); font-size: 26px; font-weight: 650; text-align: center; }
 
 .reveal section.optional h2::after {
 content: "optional";
@@ -3567,99 +3462,13 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="shifting-a-mediator-distribution" class="slide level2">
-<h2>Shifting a mediator distribution</h2>
-<div class="table-wrap">
-
-<table class="dtable parallel">
-<thead>
-<tr>
-<th scope="col">
-</th>
-<th scope="col">
-The question that cannot be answered
-</th>
-<th scope="col">
-The question that can
-</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th scope="row">
-The exposure<br><small>earlier in this talk</small>
-</th>
-<td class="bad">
-Set everyone’s income to 4.
-</td>
-<td class="good">
-Shift the income distribution by lifting households over the line.
-</td>
-</tr>
-<tr class="fragment">
-<th scope="row">
-The pathway<br><small>now</small>
-</th>
-<td class="bad">
-Set everyone’s smoking to zero.
-</td>
-<td class="good">
-Shift the smoking distribution among poorer adults to match better-off adults.
-</td>
-</tr>
-</tbody>
-
-</table>
-</div>
-<div id="mediator-shift" class="mediator-shift" role="img" aria-label="The smoking distribution among poorer adults is shifted to match the distribution among adults with higher incomes, without assigning any individual a smoking value.">
-<div class="mediator-group">
-<span class="eyebrow">Poorer adults</span>
-<div class="people-strip source-strip">
-
-</div>
-<small>observed pattern</small>
-</div>
-<div class="shift-arrow">
-shift the<br>distribution <b>→</b>
-</div>
-<div class="mediator-group fragment">
-<span class="eyebrow">Adults with higher incomes</span>
-<div class="people-strip target-strip">
-
-</div>
-<small>the target pattern</small>
-</div>
-</div>
-<p class="takeaway fragment">
-Nobody is assigned to be a non-smoker. The group’s rate moves, and individuals fall where chance places them.
-</p>
-<aside class="notes">
-<p><strong>24:45 to 25:25.</strong></p>
-<p>Replacing an impossible assignment with a plausible shift makes the question answerable and the answer usable. It is the central idea of the session, and it appears in two places.</p>
-<p>This is also why the causal order of the two pathways need not be known. Each is shifted on its own terms.</p>
-<p>[Sources]</p>
-<ul>
-<li>Session 4 Activity 4, <code>activity-4.qmd</code>, section “Shifting the distribution of a mediator”.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-</section>
 <section id="the-five-arms-of-the-target-trial" class="slide level2">
 <h2>The five arms of the target trial</h2>
 <div class="table-wrap">
 
 <table class="dtable arms">
 <caption>
-Five arms, all drawn from the same population
+Five arms, all drawn from the same population. The gap to be closed is 45.1% against 25.4%, or 19.7 per 100.
 </caption>
 <thead>
 <tr>
@@ -3675,12 +3484,18 @@ Smoking
 <th scope="col">
 Sugary drinks
 </th>
+<th scope="col">
+Caries
+</th>
+<th scope="col">
+Gap closed
+</th>
 </tr>
 </thead>
 <tbody>
 <tr class="ref-hi">
 <th scope="row">
-1 · The comparison
+1 · Unexposed
 </th>
 <td class="hi">
 above the line
@@ -3691,10 +3506,16 @@ as it is <small>above the line</small>
 <td class="hi">
 as it is <small>above the line</small>
 </td>
+<td class="num">
+25.4%
+</td>
+<td class="num">
+target
+</td>
 </tr>
 <tr class="ref-lo">
 <th scope="row">
-2 · As things are
+2 · Exposed
 </th>
 <td class="lo">
 below the line
@@ -3704,6 +3525,12 @@ as it is <small>below the line</small>
 </td>
 <td class="lo">
 as it is <small>below the line</small>
+</td>
+<td class="num">
+45.1%
+</td>
+<td class="num">
+reference
 </td>
 </tr>
 <tr class="fragment">
@@ -3719,6 +3546,12 @@ shifted <small>above the line</small>
 <td class="lo">
 as it is <small>below the line</small>
 </td>
+<td class="num">
+41.7%
+</td>
+<td class="num close">
+17%
+</td>
 </tr>
 <tr class="fragment">
 <th scope="row">
@@ -3732,6 +3565,12 @@ as it is <small>below the line</small>
 </td>
 <td class="hi">
 shifted <small>above the line</small>
+</td>
+<td class="num">
+37.6%
+</td>
+<td class="num close">
+38%
 </td>
 </tr>
 <tr class="fragment">
@@ -3747,68 +3586,32 @@ shifted <small>above the line</small>
 <td class="hi">
 shifted <small>above the line</small>
 </td>
+<td class="num">
+34.4%
+</td>
+<td class="num close">
+54%
+</td>
 </tr>
 </tbody>
 
 </table>
 </div>
 <p class="takeaway fragment">
-Arms 1 and 2 define the gap. Arms 3 to 5 estimate how much of it each pathway closes.
-</p>
-<aside class="notes">
-<p><strong>25:25 to 26:05.</strong></p>
-<p>What “shifted” means precisely: in arm 3, each person keeps their low income and everything else about them. Their smoking status is drawn at random from the pattern among people of the same age, health status, and marital status who are above the poverty line.</p>
-<p>Design from Moreno-Betancur and colleagues, adapted to this example.</p>
-<p>[Sources]</p>
-<ul>
-<li>Session 4 Activity 4, <code>activity-4.qmd</code>, section “The trial being described”.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-</section>
-<section id="share-of-the-disparity-closed-by-each-pathway" class="slide level2">
-<h2>Share of the disparity closed by each pathway</h2>
-<div id="gapviz" class="gapviz">
-<div class="gv-row gv-head">
-<span class="gv-lab"></span><span class="gv-bararea"><span class="gv-ref hi">25.4%</span><span class="gv-ref lo">45.1%</span></span><span class="gv-close">Gap closed</span>
-</div>
-<div class="gv-row baseline">
-<span class="gv-lab"><b>As things are</b><small>arm 2</small></span><span class="gv-bararea"><span class="gv-bar lo" style="--w:100%">45.1%</span></span><span class="gv-close">—</span>
-</div>
-<div class="gv-row">
-<span class="gv-lab"><b>Shift smoking</b><small>arm 3</small></span><span class="gv-bararea"><span class="gv-bar" style="--w:83%">41.7%</span></span><span class="gv-close"><b>17%</b></span>
-</div>
-<div class="gv-row">
-<span class="gv-lab"><b>Shift sugary drinks</b><small>arm 4</small></span><span class="gv-bararea"><span class="gv-bar best" style="--w:62%">37.6%</span></span><span class="gv-close"><b>38%</b></span>
-</div>
-<div class="gv-row">
-<span class="gv-lab"><b>Shift both</b><small>arm 5</small></span><span class="gv-bararea"><span class="gv-bar all" style="--w:46%">34.4%</span></span><span class="gv-close"><b>54%</b></span>
-</div>
-<div class="gv-row target">
-<span class="gv-lab"><b>If income were higher</b><small>arm 1</small></span><span class="gv-bararea"><span class="gv-goal">25.4%</span></span><span class="gv-close"><b>100%</b></span>
-</div>
-</div>
-<p class="takeaway fragment">
 A strategy built entirely on behaviour, even one that succeeded completely, would leave <strong>46%</strong> of the disparity in place. That is an argument for treating income itself as a target.
 </p>
 <p><span class="chip teaching">Simulated teaching data</span></p>
 <aside class="notes">
-<p><strong>26:05 to 26:50.</strong></p>
+<p><strong>24:45 to 25:55.</strong></p>
+<p>Arms 1 and 2 define the gap. Arms 3 to 5 keep the exposure at “below the line” and shift one pathway at a time, so the last column reads as the share of the disparity each pathway would remove.</p>
+<p>What “shifted” means precisely: in arm 3, each person keeps their low income and everything else about them. Their smoking status is drawn at random from the pattern among people of the same age, health status, and marital status who are above the poverty line. Nobody is assigned to be a non-smoker; the group’s rate moves and individuals fall where chance places them. This is the same substitution used earlier for income, applied to a pathway instead of the exposure, and it is why the causal order of the two pathways need not be known.</p>
 <p>Say twice that these are simulated teaching results, not estimates from the published poverty paper.</p>
 <p>Smoking is the pathway most often assumed to dominate in this literature. Here it closes under half as much of the gap as sugary drinks.</p>
 <p>Whatever produces the remaining 46% is not in these data. It might be chronic stress, housing quality, working conditions, or the timing of childhood disadvantage. It might also be confounding that was never controlled, and this analysis cannot separate the two.</p>
+<p>Design from Moreno-Betancur and colleagues, adapted to this example.</p>
 <p>[Sources]</p>
 <ul>
-<li>Session 4 Activity 4, <code>activity-4.qmd</code>, section “Estimates from the teaching data”.</li>
+<li>Session 4 Activity 4, <code>activity-4.qmd</code>, sections “The trial being described” and “Estimates from the teaching data”.</li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -3859,7 +3662,7 @@ A total effect needs no unmeasured confounding of exposure and outcome. Mediatio
 </div>
 </div>
 <aside class="notes">
-<p><strong>26:50 to 27:30.</strong></p>
+<p><strong>25:55 to 26:35.</strong></p>
 <p>The indefensible sentence claims a mechanism, implies a decomposition that does not hold, and assumes the cross-world quantity the whole section was built to avoid.</p>
 <p>Any paper reporting mediated proportions that sum neatly to 100% deserves suspicion.</p>
 <p>[Sources]</p>
@@ -3952,174 +3755,13 @@ High · Moderate · Low · Very low certainty
 <p><b>A quality score is a different exercise.</b> Quality tools ask whether a study was well conducted and usually return a sum. A risk of bias tool asks whether the estimated effect is likely to be a valid estimate of the causal effect, and returns a judgement per domain. Adding items up lets good practice in five domains cancel a fatal flaw in the sixth.</p>
 </div>
 <aside class="notes">
-<p><strong>27:30 to 28:10.</strong></p>
+<p><strong>26:35 to 27:25.</strong></p>
 <p>The poverty study is an observational study of a circumstance, so ROBINS-E is the relevant tool.</p>
 <p>The Newcastle-Ottawa Scale is the quality tool most often met in oral health systematic reviews, and it scores studies rather than asking what could have gone wrong.</p>
 <p>Note on versions: ROBINS-I V2, released in November 2024, has six domains rather than seven. Always cite the version used.</p>
 <p>[Sources]</p>
 <ul>
 <li>Session 4 Activity 5, <code>activity-5.qmd</code>, sections “Which tool for which study” and “Quality assessment is not risk of bias”.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-</section>
-<section id="specifying-the-target-trial-before-appraisal" class="slide level2">
-<h2>Specifying the target trial before appraisal</h2>
-<div class="flow five protocol">
-<div class="flow-step">
-<span class="p-lab">Who</span>
-<p>
-US adults aged 30 to 70.
-</p>
-</div>
-<div class="flow-step">
-<span class="p-lab">What we compare</span>
-<p>
-Household income lifted above the poverty line, or left as it is.
-</p>
-</div>
-<div class="flow-step">
-<span class="p-lab">How they got there</span>
-<p>
-In a trial, at random. In these data, by circumstance.
-</p>
-</div>
-<div class="flow-step alert">
-<span class="p-lab">What we measure</span>
-<p>
-Untreated caries, periodontal disease, and dental pain, <b>some years later</b>.
-</p>
-</div>
-<div class="flow-step">
-<span class="p-lab">The answer</span>
-<p>
-The difference in prevalence between the two options.
-</p>
-</div>
-</div>
-<div class="keynote warn fragment">
-<p>The study measured income and oral health <b>at the same visit</b>. Untreated caries accumulates over years, and poor oral health can reduce earning capacity. That single discrepancy decides the confounding domain.</p>
-</div>
-<p class="takeaway fragment">
-Bias is the distance between what a study obtained and what it was aiming at, so the target has to be written down first.
-</p>
-<aside class="notes">
-<p><strong>28:10 to 28:55.</strong></p>
-<p>Target trial emulation, from Session 3, appearing as the first step of a risk of bias tool. A study cannot be called biased until what it was trying to estimate has been stated.</p>
-<p>[Sources]</p>
-<ul>
-<li>Session 4 Activity 5, <code>activity-5.qmd</code>, section “Specifying the target trial first”.</li>
-<li>Hernán MA, Robins JM. Using Big Data to Emulate a Target Trial. American Journal of Epidemiology. 2016.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-</section>
-<section id="robins-e-seven-domains-and-the-overall-rating" class="slide level2">
-<h2>ROBINS-E: seven domains and the overall rating</h2>
-<div id="rob-grid" class="rob-grid">
-<div class="rob-item fragment some">
-<span class="rob-n">1</span>
-<h3>
-Confounding
-</h3>
-<p>
-A wide adjustment set, modelled flexibly. Education, occupation, and childhood circumstances were unavailable, and income and disease were measured together.
-</p>
-<b class="rob-j">SOME</b>
-</div>
-<div class="rob-item fragment some">
-<span class="rob-n">2</span>
-<h3>
-Exposure measurement
-</h3>
-<p>
-One snapshot of household income standing in for decades of circumstance.
-</p>
-<b class="rob-j">SOME</b>
-</div>
-<div class="rob-item fragment some">
-<span class="rob-n">3</span>
-<h3>
-Selection
-</h3>
-<p>
-A national probability sample, and examinations in only half the cycles. People with no teeth excluded.
-</p>
-<b class="rob-j">SOME</b>
-</div>
-<div class="rob-item fragment low">
-<span class="rob-n">4</span>
-<h3>
-Post-exposure
-</h3>
-<p>
-Nothing happened to participants between exposure and outcome.
-</p>
-<b class="rob-j">LOW</b>
-</div>
-<div class="rob-item fragment low">
-<span class="rob-n">5</span>
-<h3>
-Missing data
-</h3>
-<p>
-Multiple imputation with random forests, pooled by standard rules, pattern documented.
-</p>
-<b class="rob-j">LOW</b>
-</div>
-<div class="rob-item fragment some">
-<span class="rob-n">6</span>
-<h3>
-Outcome measurement
-</h3>
-<p>
-Examined by trained dentists. Dental pain self-reported over 12 months.
-</p>
-<b class="rob-j">SOME</b>
-</div>
-<div class="rob-item fragment low">
-<span class="rob-n">7</span>
-<h3>
-Reported result
-</h3>
-<p>
-All six scenarios reported for all three outcomes, code public, no registered protocol.
-</p>
-<b class="rob-j">LOW</b>
-</div>
-</div>
-<div class="rob-overall some fragment">
-<span>Overall</span><b>SOME CONCERNS</b><small>driven by domains 1, 2, 3, and 6</small>
-</div>
-<p><span class="chip published">Worked assessment</span></p>
-<aside class="notes">
-<p><strong>28:55 to 29:50.</strong></p>
-<p>Three domains at low risk and four at some concerns gives an overall judgement of some concerns, not “mostly fine”. The rule is the worst domain, never the average, because averaging would let careful work in five domains disguise a flaw in the sixth.</p>
-<p>Domain 1 is the one to argue about, and it is worth saying why it lands at some concerns rather than high. The adjustment set covers age, sex, race and ethnicity, comorbidity, and marital status, and it is modelled flexibly with machine learning inside a doubly robust estimator. What pulls the other way is that education, occupation, and childhood circumstances were unavailable, and that the cross-sectional design cannot establish that income came first. A reviewer who rates this domain high should say explicitly why they find reverse causation likely rather than merely possible.</p>
-<p>If asked how much unmeasured confounding it would take: the paper reports E-values of 1.58 for caries, 1.52 for periodontal disease, and 1.74 for dental pain. Those are not large, so a confounder of ordinary strength could account for the finding. That framing supports describing the result as consistent with a causal effect rather than as evidence of one.</p>
-<p>Rating a study changes none of its numbers. It guides how much weight the estimate carries and what the next study would need to measure.</p>
-<p>[Sources]</p>
-<ul>
-<li>Session 4 Activity 5, <code>activity-5.qmd</code>, the seven domains and the worked assessment.</li>
-<li>Morgan RL et al. A Risk of Bias Instrument for Non-Randomized Studies of Exposures. Environment International. 2019.</li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -4149,7 +3791,7 @@ A large sample
 A narrow interval
 </h3>
 <p>
-Confidence intervals describe sampling variation. They say nothing about the other six domains.
+Confidence intervals describe sampling variation. They say nothing about confounding, selection, or measurement.
 </p>
 </div>
 <div class="tile myth fragment">
@@ -4173,58 +3815,15 @@ Peer review checks some domains inconsistently and none of them reliably.
 Regression, weighting, standardisation, modified treatment policies, and interventional mediation are all better ways of using the data you have. None of them repairs a confounder you did not measure.
 </p>
 <aside class="notes">
-<p><strong>29:50 to 30:30.</strong></p>
-<p>This is where the session comes together. Everything taught today improves the analysis. None of it touches domain 1.</p>
+<p><strong>27:25 to 28:15. This is the closing slide.</strong></p>
+<p>This is where the session comes together. Everything taught today improves the analysis. None of it touches the confounding domain.</p>
 <p>The professional version of this point, for a reviewer who asks for “a more advanced causal method”: a flexible estimator improves how measured confounders are modelled and reduces dependence on an arbitrary functional form. No estimator adjusts for a variable that was not collected.</p>
+<p>To close, return to the opening claim. A defensible reading is that halving relative poverty was estimated to avert around 3.8 million cases of untreated caries, that the interval quantifies sampling uncertainty, and that the causal interpretation is limited by unmeasured confounding and by income and disease having been measured at the same visit.</p>
+<p>Then leave the room with the question: which of today’s five steps is weakest in one of your own analyses? Specifying two futures, reporting the estimate with its range, making the comparison fair, describing a policy that could be delivered, or appraising the result candidly. The fifth answer usually determines how much the first four are worth.</p>
 <p>[Sources]</p>
 <ul>
 <li>Session 4 Activity 5, <code>activity-5.qmd</code>, section “What does not reduce risk of bias”.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-</section>
-<section id="five-questions-for-appraising-a-causal-estimate" class="slide level2 closing-slide">
-<h2>Five questions for appraising a causal estimate</h2>
-<div class="closing-flow">
-<div class="fragment">
-<b>1</b><span>What changes?</span><small>Specify two futures, and say whether either could occur.</small>
-</div>
-<div class="fragment">
-<b>2</b><span>How uncertain?</span><small>Report the estimate with its range, not a verdict.</small>
-</div>
-<div class="fragment">
-<b>3</b><span>Is the comparison fair?</span><small>Control measured confounding, and show that you did.</small>
-</div>
-<div class="fragment">
-<b>4</b><span>Could the policy be delivered?</span><small>Shift exposures and pathways instead of setting them.</small>
-</div>
-<div class="fragment">
-<b>5</b><span>Should we believe it?</span><small>Appraise the weakest domain, candidly.</small>
-</div>
-</div>
-<blockquote class="final-message fragment">
-Sophisticated methods improve how we use the data we have. They cannot rescue a vague intervention or missing information.
-</blockquote>
-<p class="reflection fragment">
-Which of these five is weakest in one of your own analyses?
-</p>
-<aside class="notes">
-<p><strong>30:30 to 31:30.</strong></p>
-<p>Return to the opening claim. A defensible reading is that halving relative poverty was estimated to avert around 3.8 million cases of untreated caries, that the interval quantifies sampling uncertainty, and that the causal interpretation is limited by unmeasured confounding and by income and disease having been measured at the same visit.</p>
-<p>The fifth answer usually determines how much the first four are worth.</p>
-<p>[Sources]</p>
-<ul>
 <li>Session 4 summary, <code>summary.qmd</code>.</li>
-<li>Cooray et al. 2025. https://doi.org/10.1177/00220345251323183</li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -5322,18 +4921,6 @@ window.QuartoSupport = function () {
         });
       }
 
-      function fillPeopleStrips() {
-        all(".people-strip").forEach(function (strip) {
-          if (strip.children.length) return;
-          var isTarget = strip.classList.contains("target-strip");
-          for (var i = 0; i < 20; i += 1) {
-            var person = document.createElement("span");
-            if (isTarget ? i < 4 : i < 9) person.classList.add("on");
-            strip.appendChild(person);
-          }
-        });
-      }
-
       /* --------------------------------------------------- scene · intervals  */
 
       function buildCiScene() {
@@ -5649,13 +5236,6 @@ window.QuartoSupport = function () {
         }, 160);
       }
 
-      function growBars(slide) {
-        var viz = el(slide, "#gapviz");
-        if (!viz) return;
-        viz.classList.remove("animated");
-        window.setTimeout(function () { viz.classList.add("animated"); }, 220);
-      }
-
       /* Set every scene on this slide from the cues currently visible. */
       function syncScenes(slide) {
         var seen = {};
@@ -5675,7 +5255,6 @@ window.QuartoSupport = function () {
         if (!slide) return;
         countUp(slide);
         revealDots(slide);
-        growBars(slide);
         syncScenes(slide);
       }
 
@@ -5693,7 +5272,6 @@ window.QuartoSupport = function () {
         flagChipSlides();
         fillDotGrids();
         fillCrowd();
-        fillPeopleStrips();
         buildCiScene();
         buildIpwScene();
         buildMtpScene();
