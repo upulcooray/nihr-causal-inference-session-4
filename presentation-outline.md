@@ -3,7 +3,7 @@
 ## From a fair comparison to a realistic policy
 
 **Format:** Quarto RevealJS presentation (`presentation.qmd`)
-**Teaching time:** about 31 minutes, inside a 30 to 40 minute window
+**Teaching time:** about 28 minutes of material, leaving room for questions inside a 30 to 40 minute slot
 **Audience:** Public health learners with varied experience
 **Organising case study:** Would reducing poverty improve oral health?
 **Core argument:** A useful causal analysis must make a fair comparison, describe an intervention that could plausibly occur, and state honestly how much the resulting estimate deserves to be believed.
@@ -17,11 +17,11 @@ By the end of the presentation, learners should be able to:
 3. recognise regression, weighting, and standardisation as three routes to the same fair comparison, and state what each one has to get right;
 4. explain why shifting an exposure distribution can be more defensible than setting everyone to one value;
 5. distinguish an interventional mediation estimate from a claim about mechanism; and
-6. apply a structured risk-of-bias tool and explain why sophisticated analysis cannot repair unmeasured confounding.
+6. choose the risk-of-bias tool that matches a study design, and explain why sophisticated analysis cannot repair unmeasured confounding.
 
 ## Structure
 
-Thirty-four content slides after the title, at roughly 50 seconds each. The deck runs one idea per slide rather than a few dense slides, because a slide that has to carry three ideas ends up teaching none of them well.
+Thirty-one content slides after the title, at roughly 50 seconds each. The deck runs one idea per slide rather than a few dense slides, because a slide that has to carry three ideas ends up teaching none of them well.
 
 | Time | Slides | Section | What it does |
 |---|---|---|---|
@@ -30,10 +30,9 @@ Thirty-four content slides after the title, at roughly 50 seconds each. The deck
 | 8:40–16:30 | 11–18 | The fair comparison | The crude confounded comparison, three ways of confounder adjustment, regression with its two limits, weighting step by step, covariate balance, standardisation, the three adjusted estimates, the assumptions none of them removes. |
 | 16:30–21:15 | 19–23 | A policy that could be delivered | The intervention a binary exposure implies, positivity failure under a static intervention, static interventions against modified treatment policies, the distribution animation, absolute against relative poverty reduction. |
 | 21:15–26:35 | 24–30 | Pathways | Intervening on pathways, the limits of Baron and Kenny, exposure-induced mediator-outcome confounding, cross-world quantities, three mediation frameworks, the five trial arms with the share of the disparity each closes, reporting without overclaiming. |
-| 26:35–29:35 | 31–34 | Appraisal | Choosing a risk-of-bias tool, specifying the target trial first, the seven ROBINS-E domains and the overall rating, what does not reduce risk of bias. |
-| 29:35–30:35 | 35 | Close | Five questions for appraising a causal estimate, the closing message, the reflection prompt. |
+| 26:35–28:15 | 31–32 | Appraisal | Choosing a risk-of-bias tool, then what does not reduce risk of bias. The second of these is the closing slide. |
 
-Points held in the speaker notes rather than given their own slide: the three reporting scales and the warning that a ratio alone misleads (notes for slide 23), how support varies inside a confidence interval (slide 10), the three things a modified treatment policy does not give you (slide 23), what "shifted" means for a mediator and why it is the same substitution used earlier for income (slide 29), and the published E-values (slide 33).
+Points held in the speaker notes rather than given their own slide: the three reporting scales and the warning that a ratio alone misleads (notes for slide 23), how support varies inside a confidence interval (slide 10), the three things a modified treatment policy does not give you (slide 23), what "shifted" means for a mediator and why it is the same substitution used earlier for income (slide 29), the published E-values, and the return to the opening claim with the five-question reflection prompt that closes the session (slide 32).
 
 The five trial arms and the share of the disparity each one closes sit in a single table on slide 29, so the design and its results can be explained together. Arms 1 and 2 are named unexposed and exposed rather than by income level, because the exposure in this analysis is poverty.
 
@@ -68,10 +67,10 @@ Left to the website, the notes, or a longer workshop:
 - all R code and the formulas behind each method;
 - the technical comparison of model dependence and doubly robust estimators beyond one sentence;
 - controlled, natural, and interventional direct and indirect effects treated in full;
-- the ROBINS-E signalling questions and the full tool-selection table; and
-- E-values, which are named in the speaker notes for the domains slide rather than shown.
+- the ROBINS-E domains, the worked assessment of the poverty study, and target-trial specification as a step of appraisal, all of which stay on the Activity 5 page; and
+- E-values, which are named in the speaker notes rather than shown.
 
-The worked ROBINS-E assessment in this deck rates confounding as **some concerns** and the study overall as **some concerns**. Activity 5 on the website still records that domain as high risk, so the two need reconciling before the session runs.
+The appraisal section is deliberately short. It establishes which tool matches which design, and then makes the one point the rest of the session has been building towards: better analysis does not repair a confounder nobody measured.
 
 ## Files
 

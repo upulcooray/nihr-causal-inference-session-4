@@ -117,7 +117,6 @@
 .reveal .sv-q { margin: 0 0 18px; }
 .reveal .mtp-axis-lab { margin: 2px 0 0; }
 .reveal .cv-arrow { margin: 0 0 16px; }
-.reveal .reflection { margin: 18px 0 0; }
 .reveal .eyebrow { margin: 0 0 8px; }
 .reveal .source-line { margin: 0; }
 
@@ -322,7 +321,6 @@ b.tile-num {
 .flow { display: grid; gap: 20px; align-items: stretch; }
 .flow.three { grid-template-columns: repeat(3, 1fr); }
 .flow.four { grid-template-columns: repeat(4, 1fr); }
-.flow.five { grid-template-columns: repeat(5, 1fr); }
 
 .flow-step {
   position: relative;
@@ -345,14 +343,6 @@ b.tile-num {
 .flow.compare .flow-step.crude { border-left-color: var(--red); background: #fefaf9; }
 .flow.compare .flow-step.crude .big { color: var(--red); }
 .flow.bk .flow-step { border-left-color: var(--dim); }
-.flow.protocol .flow-step { border-left-color: var(--blue); }
-.flow.protocol .flow-step.alert { border-left-color: var(--gold); background: #fefcf8; }
-.p-lab {
-  display: block; margin-bottom: 8px;
-  color: var(--dim); font-size: 16px; font-weight: 700;
-  letter-spacing: 0.08em; text-transform: uppercase;
-}
-.flow.protocol .flow-step p { font-size: 21px; color: var(--ink); }
 
 /* term reveal box */
 .term-reveal {
@@ -847,41 +837,6 @@ b.tile-num {
 .cw-verdict b { display: block; color: var(--white); font-size: 30px; margin-bottom: 6px; }
 .cw-verdict span { font-size: 22px; color: #b7c6c5; }
 
-/* ---------- risk of bias grid ---------- */
-
-.rob-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.rob-item {
-  position: relative; padding: 17px 20px 44px; border-radius: 12px;
-  background: var(--white); border: 1px solid var(--line-soft); border-top: 5px solid var(--line);
-}
-.rob-item h3 { font-size: 21px; margin: 4px 0 6px; }
-.rob-item p { margin: 0; font-size: 18.5px; color: var(--muted); line-height: 1.24; }
-.rob-n {
-  display: inline-block; width: 27px; height: 27px; line-height: 27px; text-align: center;
-  border-radius: 50%; background: #eef3f2; color: var(--muted); font-size: 16px; font-weight: 700;
-}
-.rob-j {
-  position: absolute; left: 20px; bottom: 13px;
-  padding: 3px 13px; border-radius: 5px;
-  font-size: 16px; font-weight: 700; letter-spacing: 0.06em;
-}
-.rob-item.high { border-top-color: var(--red); background: #fefaf9; }
-.rob-item.high .rob-j { background: var(--red); color: var(--white); }
-.rob-item.some { border-top-color: var(--gold); }
-.rob-item.some .rob-j { background: var(--gold-soft); color: #7d4a10; }
-.rob-item.low { border-top-color: var(--teal); }
-.rob-item.low .rob-j { background: var(--teal-soft); color: var(--teal-dark); }
-
-.rob-overall {
-  display: flex; align-items: center; justify-content: center; gap: 22px;
-  margin-top: 18px; padding: 17px 32px; border-radius: 12px;
-  background: var(--red); color: var(--white);
-}
-.rob-overall.some { background: var(--gold); }
-.rob-overall span { font-size: 20px; opacity: 0.85; letter-spacing: 0.08em; text-transform: uppercase; }
-.rob-overall b { font-size: 36px; font-weight: 700; }
-.rob-overall small { color: rgba(255,255,255,0.82); font-size: 20px; }
-
 /* ---------- E-value ---------- */
 
 .eval-viz { padding: 22px 32px; border-radius: 14px; background: var(--white); border: 1px solid var(--line-soft); }
@@ -907,29 +862,6 @@ b.tile-num {
 }
 .ev-list span { display: block; color: var(--muted); font-size: 19px; }
 .ev-list b { font-size: 36px; color: var(--teal-dark); }
-
-/* ---------- closing ---------- */
-
-.closing-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
-.closing-flow > div {
-  padding: 22px 22px 20px; border-radius: 14px;
-  background: var(--white); border: 1px solid var(--line-soft); border-top: 5px solid var(--teal);
-}
-.closing-flow b {
-  display: inline-block; margin-bottom: 10px;
-  width: 36px; height: 36px; line-height: 36px; text-align: center; border-radius: 50%;
-  background: var(--teal); color: var(--white); font-size: 20px;
-}
-.closing-flow span { display: block; font-size: 24px; font-weight: 650; margin-bottom: 6px; }
-.closing-flow small { font-size: 19px; }
-
-.reveal .final-message {
-  max-width: 1220px; margin: 26px auto 0; padding: 19px 34px;
-  border: none; border-left: 5px solid var(--teal-dark);
-  background: var(--teal-soft);
-  color: var(--ink); font-size: 28px; font-style: normal; line-height: 1.28;
-}
-.reflection { margin: 18px 0 0; color: var(--teal-dark); font-size: 26px; font-weight: 650; text-align: center; }
 
 /* ---------- optional slides, flagged for the presenter ---------- */
 
