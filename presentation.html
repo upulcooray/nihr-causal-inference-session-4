@@ -765,12 +765,6 @@ font-size: 20px; font-weight: 700;
 }
 .flow-step h3 { font-size: 25px; margin: 0 0 8px; }
 .flow-step p { margin: 0; font-size: 21px; color: var(--muted); line-height: 1.28; }
-.flow-step .big {
-display: block; margin: 6px 0 8px;
-color: var(--teal-dark); font-size: 50px; font-weight: 700; letter-spacing: -0.03em;
-}
-.flow.compare .flow-step.crude { border-left-color: var(--red); background: #fefaf9; }
-.flow.compare .flow-step.crude .big { color: var(--red); }
 .flow.bk .flow-step { border-left-color: var(--dim); }
 
 .term-reveal {
@@ -2529,8 +2523,9 @@ Standardisation
 Different machinery, one causal aim: <strong>exchangeability</strong>. The third approach is Session 3’s standardisation, so one of the three is already familiar.
 </p>
 <aside class="notes">
-<p><strong>9:50 to 10:30.</strong></p>
-<p>Do not teach three recipes. Teach one purpose with three implementations. The note at the foot of each card is the thing each method has to get right, and it explains why the three answers differ slightly later on.</p>
+<p><strong>9:50 to 10:45.</strong></p>
+<p>Do not teach three recipes. Teach one purpose with three implementations. The note at the foot of each card is the thing each method has to get right.</p>
+<p>Worth saying aloud here, because it is the payoff of the whole section. Applied to the teaching data, the crude difference of 27.2 per 100 falls to 20.7 by regression, 20.3 by weighting, and 19.9 by standardisation. No one of the three is the correct one. Roughly seven of the 27 cases per 100 were never attributable to income, and all three methods show it. They scatter slightly because none of the underlying models is exactly right, and a large scatter would be a signal that one of them is badly wrong. Doubly robust estimators combine both models and are correct if either one is adequate; the published study used one, TMLE, with machine learning for both.</p>
 <p>[Sources]</p>
 <ul>
 <li>Session 4 Activity 2, <code>activity-2.qmd</code>, section “Three ways of controlling confounding”.</li>
@@ -2589,7 +2584,7 @@ The coefficient describes the effect <b>within</b> groups sharing an age, health
 </div>
 <p><span class="chip teaching">Teaching data</span></p>
 <aside class="notes">
-<p><strong>10:30 to 11:40.</strong></p>
+<p><strong>10:45 to 11:55.</strong></p>
 <p>Regression is the most familiar of the three, and the strata picture is what it is doing. Say it in one sentence: among people of the same age, health status, and marital status, how much of the income gap remains.</p>
 <p>The odds ratio is the limitation the audience will meet in their own reading. An odds ratio of 2.75 with an outcome affecting 30% of people corresponds to a risk ratio nearer 1.8, so “nearly triples the risk” overstates it considerably.</p>
 <p>The second limitation is the deeper one and connects to the modified treatment policy section. Within-group and population effects coincide only when income acts identically in every subgroup, and a health minister needs the population answer.</p>
@@ -2636,7 +2631,7 @@ Step 1 of 5 · The problem
 <p><span class="cue fragment" data-scene="ipw" data-step="1"></span> <span class="cue fragment" data-scene="ipw" data-step="2"></span> <span class="cue fragment" data-scene="ipw" data-step="3"></span> <span class="cue fragment" data-scene="ipw" data-step="4"></span></p>
 <p><span class="chip teaching">Teaching data</span></p>
 <aside class="notes">
-<p><strong>11:40 to 13:15. The longest single slide in the deck.</strong></p>
+<p><strong>11:55 to 13:30. The longest single slide in the deck.</strong></p>
 <p>Space bar advances the steps. Talk through them:</p>
 <ol type="1">
 <li>Three of the four people below the line have a long-term condition, against one of six above it.</li>
@@ -2760,7 +2755,7 @@ Married or with partner
 A regression coefficient cannot demonstrate to a reader that the comparison became fair. This table can.
 </p>
 <aside class="notes">
-<p><strong>13:15 to 14:00.</strong></p>
+<p><strong>13:30 to 14:15.</strong></p>
 <p>An extreme weight is Session 3’s positivity assumption appearing as a practical symptom. A weight of 340 means one person is standing in for 340 people, and their single yes or no is driving the estimate.</p>
 <p>Truncating weights is the common response and it is a patch. It quietly changes the question being answered.</p>
 <p>[Sources]</p>
@@ -2829,80 +2824,12 @@ Three names for this procedure. The published study calls it g-computation and i
 The model is identical to the regression model. Only what happens afterwards differs: regression reads a coefficient out of it, standardisation uses it to predict every person twice.
 </p>
 <aside class="notes">
-<p><strong>14:00 to 14:45.</strong></p>
+<p><strong>14:15 to 15:00.</strong></p>
 <p>Everybody appears in both worlds carrying their own age, health status, and marital status, so the two worlds cannot differ on those.</p>
 <p>That second step converts a within-group comparison into a population one, which is what allows the answer to be expressed as a prevalence.</p>
 <p>[Sources]</p>
 <ul>
 <li>Session 4 Activity 2, <code>activity-2.qmd</code>, section “Standardisation”.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-</section>
-<section id="the-three-adjusted-estimates-compared" class="slide level2">
-<h2>The three adjusted estimates compared</h2>
-<div class="flow four compare">
-<div class="flow-step crude">
-<h3>
-Crude
-</h3>
-<span class="big">27.2</span>
-<p>
-No adjustment. Contains illness and living arrangements as well as income.
-</p>
-</div>
-<div class="flow-step fragment">
-<h3>
-Regression
-</h3>
-<span class="big">20.7</span>
-<p>
-Confounders in the model, coefficient read off.
-</p>
-</div>
-<div class="flow-step fragment">
-<h3>
-Weighting
-</h3>
-<span class="big">20.3</span>
-<p>
-Population rebuilt so the groups match.
-</p>
-</div>
-<div class="flow-step fragment">
-<h3>
-Standardisation
-</h3>
-<span class="big">19.9</span>
-<p>
-Everybody predicted under both options.
-</p>
-</div>
-</div>
-<div class="keynote fragment">
-<p><b>Why they are not identical.</b> Weighting depends on modelling who ends up poor. Standardisation depends on modelling who gets caries. Regression depends on the outcome model and additionally assumes the effect is the same in every subgroup. None of these models is exactly right, so the answers scatter. A large scatter would signal that one model is badly wrong.</p>
-</div>
-<p class="takeaway fragment">
-<strong>Doubly robust</strong> methods combine both models and are correct if either one is adequate. The published study used one, TMLE, with machine learning for both models.
-</p>
-<p><span class="chip teaching">Teaching data</span></p>
-<aside class="notes">
-<p><strong>14:45 to 15:45.</strong></p>
-<p>The point is not that one method is correct. Roughly seven of the 27 cases per 100 were never attributable to income, and all three methods show it.</p>
-<p>The regression figure comes from a linear model so that it sits on the same scale as the other two.</p>
-<p>[Sources]</p>
-<ul>
-<li>Session 4 Activity 2, <code>activity-2.qmd</code>, section “The three estimates compared”.</li>
-<li>Cooray et al. 2025. https://doi.org/10.1177/00220345251323183</li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -2951,7 +2878,7 @@ The exposure means one specific thing
 Confounding is now controlled three ways, giving a defensible estimate for a question that was never properly specified.
 </p>
 <aside class="notes">
-<p><strong>15:45 to 16:30.</strong></p>
+<p><strong>15:00 to 15:45.</strong></p>
 <p>This is the hinge of the talk. The last two cards are the reason the session continues rather than ending here.</p>
 <p>Deliver the closing line deliberately. It sets up everything that follows.</p>
 <p>[Sources]</p>
@@ -2999,7 +2926,7 @@ A worthy aspiration, and not something any government has achieved or knows how 
 Our carefully adjusted 20 cases per 100 is the difference between two fictions. An estimate is useful only if you can state what would have to happen for it to apply.
 </p>
 <aside class="notes">
-<p><strong>16:30 to 17:20.</strong></p>
+<p><strong>15:45 to 16:35.</strong></p>
 <p>The objection is not technical. Nobody in the room will defend either world once it is stated aloud, and most published analyses of a social exposure imply exactly this contrast.</p>
 <p>The callout is the consistency problem from the previous slide, made concrete. Households at 0.95 and 1.05 are in nearly identical circumstances and land in different categories; households at 1.05 and 4.8 land in the same one and are not.</p>
 <p>[Sources]</p>
@@ -3039,7 +2966,7 @@ Who in the data tells us what a PIR of 4 looks like for a disadvantaged person?
 </div>
 <p><span class="chip teaching">Teaching data</span></p>
 <aside class="notes">
-<p><strong>17:20 to 18:15.</strong></p>
+<p><strong>16:35 to 17:30.</strong></p>
 <p>Forty-one people out of 193. The 20.9% is reported with the same apparent precision as any other estimate, and a reader has no way of telling the difference.</p>
 <p>This is the practical face of positivity. Ask the room whether they have ever seen “if everyone had a BMI of 22” in a paper.</p>
 <p>[Sources]</p>
@@ -3095,7 +3022,7 @@ A rule that changes each person’s exposure relative to their own current value
 </p>
 </div>
 <aside class="notes">
-<p><strong>18:15 to 19:15.</strong></p>
+<p><strong>17:30 to 18:30.</strong></p>
 <p>Reveal the technical term only after the picture has landed.</p>
 <p>Spell out the recipe if there is time: identify every household below the chosen line; select the stated share of them, and note that which half is unspecified, which is the third source of chance from earlier; raise each selected household to somewhere just above the line; leave everybody else exactly as they are; then run the standardisation machinery on the new income distribution.</p>
 <p>A shift rule can be written down, argued about, and costed. “Reduce poverty” supports none of that.</p>
@@ -3136,7 +3063,7 @@ The distribution as it actually is
 <p><span class="cue fragment" data-scene="mtp" data-step="1"></span> <span class="cue fragment" data-scene="mtp" data-step="2"></span> <span class="cue fragment" data-scene="mtp" data-step="3"></span></p>
 <p><span class="chip teaching">Teaching data</span></p>
 <aside class="notes">
-<p><strong>19:15 to 20:30.</strong></p>
+<p><strong>18:30 to 19:45.</strong></p>
 <p>Space bar advances: the observed distribution with the absolute line, then a 50% reduction aimed at the absolute line, then the relative line, then a 50% reduction aimed at the relative line.</p>
 <p>The pale bars behind every chart keep showing the starting point, so the audience can see exactly what moved. Nothing above PIR 2.75 ever changes and no household moves far. That is what keeps the question answerable.</p>
 <p>The only thing that changes between the two policies in the code is the number 1.00 becoming 1.73.</p>
@@ -3177,7 +3104,7 @@ This is Geoffrey Rose’s population strategy, worked through. A modest improvem
 </p>
 <p><span class="chip published">Published</span></p>
 <aside class="notes">
-<p><strong>20:30 to 21:15.</strong></p>
+<p><strong>19:45 to 20:30.</strong></p>
 <p>The comparison is between two policies of different sizes, not between two kinds of poverty of different severity. Comparing harmfulness per household would need the number of households moved held constant, which neither analysis reports.</p>
 <p>The correct practical reading: for the same headline percentage target, aiming at relative poverty reaches more people and prevents more disease.</p>
 <p>Note that this slide pairs a ratio with a count. A ratio on its own can mislead, because halving an outcome affecting 2 people per 100 prevents one case while halving one affecting 40 per 100 prevents twenty. The study reports both scales, which is what makes 0.87 meaningful to a minister.</p>
@@ -3216,7 +3143,7 @@ display:block!important;
 </p>
 </div>
 <aside class="notes">
-<p><strong>21:15 to 22:00.</strong></p>
+<p><strong>20:30 to 21:15.</strong></p>
 <p>A health department cannot raise wages and a dental service certainly cannot, so the pathway question is the one that gets asked in practice.</p>
 <p>The dashed arrow accounts for more of the effect than its position suggests, and the results slide will show that.</p>
 <p>[Sources]</p>
@@ -3281,7 +3208,7 @@ Baron and Kenny, 1986. The shrinkage between steps 1 and 3 is read as the indire
 </p>
 </div>
 <aside class="notes">
-<p><strong>22:00 to 22:45.</strong></p>
+<p><strong>21:15 to 22:00.</strong></p>
 <p>This procedure remains the most common one in the oral health literature. It was written before the potential outcomes framework reached the problem, so it specifies a procedure without defining the causal effect the procedure estimates.</p>
 <p>The next two slides take the second and third failures in turn.</p>
 <p>[Sources]</p>
@@ -3336,7 +3263,7 @@ The exposure’s effect stays intact. The sugar to caries comparison is now conf
 </div>
 </div>
 <aside class="notes">
-<p><strong>22:45 to 23:30.</strong></p>
+<p><strong>22:00 to 22:45.</strong></p>
 <p>Say clearly that this is not a modelling choice. It is a definitional failure. That distinction is the one people miss.</p>
 <p>[Sources]</p>
 <ul>
@@ -3380,7 +3307,7 @@ Ana smokes as she <b>would have smoked</b> if her income were above the line
 Quantities defined this way are called <strong>cross-world</strong>, because they take one component from each of two futures that cannot both occur.
 </p>
 <aside class="notes">
-<p><strong>23:30 to 24:00.</strong></p>
+<p><strong>22:45 to 23:15.</strong></p>
 <p>This is the deepest of the three failures and the one the rest of the section is built to avoid.</p>
 <p>Two further problems bite just as hard in practice. With several mediators the classical approach needs them placed in a causal order, and we do not know whether smoking leads to sugary drinks or the reverse. And “remove smoking” is not an intervention: taxes, cessation services, and bans do different things to people and to the other pathways.</p>
 <p>[Sources]</p>
@@ -3443,7 +3370,7 @@ What would happen if sugary drink consumption among poorer adults were brought t
 The Baron and Kenny procedure is usually read as though it estimated the middle one.
 </p>
 <aside class="notes">
-<p><strong>24:00 to 24:45.</strong></p>
+<p><strong>23:15 to 24:00.</strong></p>
 <p>The choice between frameworks changes the question, and therefore what the estimate means. The third is the one increasingly recommended when the aim is to find intervention targets.</p>
 <p>[Sources]</p>
 <ul>
@@ -3602,7 +3529,7 @@ A strategy built entirely on behaviour, even one that succeeded completely, woul
 </p>
 <p><span class="chip teaching">Simulated teaching data</span></p>
 <aside class="notes">
-<p><strong>24:45 to 25:55.</strong></p>
+<p><strong>24:00 to 25:10.</strong></p>
 <p>Arms 1 and 2 define the gap. Arms 3 to 5 keep the exposure at “below the line” and shift one pathway at a time, so the last column reads as the share of the disparity each pathway would remove.</p>
 <p>What “shifted” means precisely: in arm 3, each person keeps their low income and everything else about them. Their smoking status is drawn at random from the pattern among people of the same age, health status, and marital status who are above the poverty line. Nobody is assigned to be a non-smoker; the group’s rate moves and individuals fall where chance places them. This is the same substitution used earlier for income, applied to a pathway instead of the exposure, and it is why the causal order of the two pathways need not be known.</p>
 <p>Say twice that these are simulated teaching results, not estimates from the published poverty paper.</p>
@@ -3662,7 +3589,7 @@ A total effect needs no unmeasured confounding of exposure and outcome. Mediatio
 </div>
 </div>
 <aside class="notes">
-<p><strong>25:55 to 26:35.</strong></p>
+<p><strong>25:10 to 25:50.</strong></p>
 <p>The indefensible sentence claims a mechanism, implies a decomposition that does not hold, and assumes the cross-world quantity the whole section was built to avoid.</p>
 <p>Any paper reporting mediated proportions that sum neatly to 100% deserves suspicion.</p>
 <p>[Sources]</p>
@@ -3755,7 +3682,7 @@ High · Moderate · Low · Very low certainty
 <p><b>A quality score is a different exercise.</b> Quality tools ask whether a study was well conducted and usually return a sum. A risk of bias tool asks whether the estimated effect is likely to be a valid estimate of the causal effect, and returns a judgement per domain. Adding items up lets good practice in five domains cancel a fatal flaw in the sixth.</p>
 </div>
 <aside class="notes">
-<p><strong>26:35 to 27:25.</strong></p>
+<p><strong>25:50 to 26:40.</strong></p>
 <p>The poverty study is an observational study of a circumstance, so ROBINS-E is the relevant tool.</p>
 <p>The Newcastle-Ottawa Scale is the quality tool most often met in oral health systematic reviews, and it scores studies rather than asking what could have gone wrong.</p>
 <p>Note on versions: ROBINS-I V2, released in November 2024, has six domains rather than seven. Always cite the version used.</p>
@@ -3815,7 +3742,7 @@ Peer review checks some domains inconsistently and none of them reliably.
 Regression, weighting, standardisation, modified treatment policies, and interventional mediation are all better ways of using the data you have. None of them repairs a confounder you did not measure.
 </p>
 <aside class="notes">
-<p><strong>27:25 to 28:15. This is the closing slide.</strong></p>
+<p><strong>26:40 to 27:30. This is the closing slide.</strong></p>
 <p>This is where the session comes together. Everything taught today improves the analysis. None of it touches the confounding domain.</p>
 <p>The professional version of this point, for a reviewer who asks for “a more advanced causal method”: a flexible estimator improves how measured confounders are modelled and reduces dependence on an arbitrary functional form. No estimator adjusts for a variable that was not collected.</p>
 <p>To close, return to the opening claim. A defensible reading is that halving relative poverty was estimated to avert around 3.8 million cases of untreated caries, that the interval quantifies sampling uncertainty, and that the causal interpretation is limited by unmeasured confounding and by income and disease having been measured at the same visit.</p>
