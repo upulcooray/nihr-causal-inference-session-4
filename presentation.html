@@ -576,7 +576,6 @@ font-size: 15px;
 .reveal .scene-read { margin: 12px 0 0; }
 .reveal .nl-read { margin: 52px 0 0; }
 .reveal .strata-read { margin: 18px 0 20px; }
-.reveal .sv-q { margin: 0 0 18px; }
 .reveal .mtp-axis-lab { margin: 2px 0 0; }
 .reveal .cv-arrow { margin: 0 0 16px; }
 .reveal .eyebrow { margin: 0 0 8px; }
@@ -902,7 +901,6 @@ transition: background 0.3s ease;
 .sw.cross { background: var(--gold); }
 .sw.cond { background: var(--red); }
 .sw.well { background: #7fa8ae; }
-.sw.none { background: #d5ded9; }
 .std-mean {
 flex: 1; padding: 11px 18px; border-radius: 10px;
 background: #f4f8f7; border: 1px solid var(--line-soft);
@@ -1098,19 +1096,6 @@ color: var(--red); font-size: 18px; font-weight: 700; white-space: nowrap;
 .cv-box.poor b { color: #7d2c24; }
 .cv-box.rich { background: var(--blue-soft); }
 .cv-box.rich b { color: var(--blue); }
-
-.support-viz { padding: 24px 32px; border-radius: 14px; background: var(--white); border: 1px solid var(--line-soft); }
-.sv-q { margin: 0 0 18px; font-size: 25px; font-weight: 650; }
-.sv-bar { display: flex; height: 58px; border-radius: 8px; overflow: hidden; }
-.sv-have {
-width: 21.2%; background: var(--teal); color: var(--white);
-font-size: 23px; font-weight: 700; line-height: 58px; text-align: center;
-}
-.sv-none {
-width: 78.8%; background: #d5ded9; color: var(--muted);
-font-size: 23px; font-weight: 700; line-height: 58px; text-align: center;
-}
-.sv-key { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; color: var(--muted); font-size: 20px; }
 
 .shift-mini { position: relative; height: 108px; margin: 16px 0 20px; border-bottom: 2px solid var(--line); }
 .sm-dot {
@@ -2945,46 +2930,6 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="positivity-failure-under-a-static-intervention" class="slide level2">
-<h2>Positivity failure under a static intervention</h2>
-<p class="lead">
-Suppose we ask what would happen if everybody had a comfortable income, a PIR of 4. The model returns a prevalence of <b>20.9%</b>, in the same form as any other estimate.
-</p>
-<div class="support-viz" role="img" aria-label="Among 193 adults in the teaching data with a long-term condition and no partner, only 41 have an income above three times the poverty line.">
-<p class="sv-q">
-Who in the data tells us what a PIR of 4 looks like for a disadvantaged person?
-</p>
-<div class="sv-bar">
-<span class="sv-have">41</span><span class="sv-none">152</span>
-</div>
-<div class="sv-key">
-<p><span><i class="sw ok"></i>adults with a long-term condition, no partner, and income above 3× the line</span> <span><i class="sw none"></i>the rest of that group, for whom the model is guessing</span></p>
-</div>
-</div>
-<div class="keynote warn fragment">
-<p>An intervention assigning everyone the same fixed value regardless of where they started is a <b>static</b> intervention. On income, weight, or blood pressure it almost always fails positivity. The model produces a number anyway, and most of that number is the model’s shape rather than evidence.</p>
-</div>
-<p><span class="chip teaching">Teaching data</span></p>
-<aside class="notes">
-<p><strong>16:35 to 17:30.</strong></p>
-<p>Forty-one people out of 193. The 20.9% is reported with the same apparent precision as any other estimate, and a reader has no way of telling the difference.</p>
-<p>This is the practical face of positivity. Ask the room whether they have ever seen “if everyone had a BMI of 22” in a paper.</p>
-<p>[Sources]</p>
-<ul>
-<li>Session 4 Activity 3, <code>activity-3.qmd</code>, section “It asks about people the data know nothing about”.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-</section>
 <section id="static-interventions-and-modified-treatment-policies" class="slide level2">
 <h2>Static interventions and modified treatment policies</h2>
 <div class="two-col policy">
@@ -3022,13 +2967,14 @@ A rule that changes each person’s exposure relative to their own current value
 </p>
 </div>
 <aside class="notes">
-<p><strong>17:30 to 18:30.</strong></p>
+<p><strong>16:35 to 17:50.</strong></p>
 <p>Reveal the technical term only after the picture has landed.</p>
+<p>Make the positivity failure concrete before moving right. Ask the model what would happen if everybody had a PIR of 4 and it returns a prevalence of 20.9%, reported with the same apparent precision as any other estimate. Then look at who in the data supports that question: of the 193 adults with a long-term condition and no partner, only 41 have an income anywhere near three times the poverty line. For the other 152 the model is guessing, and most of the 20.9% is the model’s shape rather than evidence. Ask the room whether they have ever seen “if everyone had a BMI of 22” in a paper.</p>
 <p>Spell out the recipe if there is time: identify every household below the chosen line; select the stated share of them, and note that which half is unspecified, which is the third source of chance from earlier; raise each selected household to somewhere just above the line; leave everybody else exactly as they are; then run the standardisation machinery on the new income distribution.</p>
 <p>A shift rule can be written down, argued about, and costed. “Reduce poverty” supports none of that.</p>
 <p>[Sources]</p>
 <ul>
-<li>Session 4 Activity 3, <code>activity-3.qmd</code>, section “Shifting the exposure rather than setting it”.</li>
+<li>Session 4 Activity 3, <code>activity-3.qmd</code>, sections “It asks about people the data know nothing about” and “Shifting the exposure rather than setting it”.</li>
 <li>Díaz I et al. Nonparametric Causal Effects Based on Longitudinal Modified Treatment Policies. JASA. 2023. https://doi.org/10.1080/01621459.2021.1955691</li>
 </ul>
 <style type="text/css">
@@ -3063,7 +3009,7 @@ The distribution as it actually is
 <p><span class="cue fragment" data-scene="mtp" data-step="1"></span> <span class="cue fragment" data-scene="mtp" data-step="2"></span> <span class="cue fragment" data-scene="mtp" data-step="3"></span></p>
 <p><span class="chip teaching">Teaching data</span></p>
 <aside class="notes">
-<p><strong>18:30 to 19:45.</strong></p>
+<p><strong>17:50 to 19:05.</strong></p>
 <p>Space bar advances: the observed distribution with the absolute line, then a 50% reduction aimed at the absolute line, then the relative line, then a 50% reduction aimed at the relative line.</p>
 <p>The pale bars behind every chart keep showing the starting point, so the audience can see exactly what moved. Nothing above PIR 2.75 ever changes and no household moves far. That is what keeps the question answerable.</p>
 <p>The only thing that changes between the two policies in the code is the number 1.00 becoming 1.73.</p>
@@ -3104,7 +3050,7 @@ This is Geoffrey Rose’s population strategy, worked through. A modest improvem
 </p>
 <p><span class="chip published">Published</span></p>
 <aside class="notes">
-<p><strong>19:45 to 20:30.</strong></p>
+<p><strong>19:05 to 19:50.</strong></p>
 <p>The comparison is between two policies of different sizes, not between two kinds of poverty of different severity. Comparing harmfulness per household would need the number of households moved held constant, which neither analysis reports.</p>
 <p>The correct practical reading: for the same headline percentage target, aiming at relative poverty reaches more people and prevents more disease.</p>
 <p>Note that this slide pairs a ratio with a count. A ratio on its own can mislead, because halving an outcome affecting 2 people per 100 prevents one case while halving one affecting 40 per 100 prevents twenty. The study reports both scales, which is what makes 0.87 meaningful to a minister.</p>
@@ -3143,7 +3089,7 @@ display:block!important;
 </p>
 </div>
 <aside class="notes">
-<p><strong>20:30 to 21:15.</strong></p>
+<p><strong>19:50 to 20:35.</strong></p>
 <p>A health department cannot raise wages and a dental service certainly cannot, so the pathway question is the one that gets asked in practice.</p>
 <p>The dashed arrow accounts for more of the effect than its position suggests, and the results slide will show that.</p>
 <p>[Sources]</p>
@@ -3208,7 +3154,7 @@ Baron and Kenny, 1986. The shrinkage between steps 1 and 3 is read as the indire
 </p>
 </div>
 <aside class="notes">
-<p><strong>21:15 to 22:00.</strong></p>
+<p><strong>20:35 to 21:20.</strong></p>
 <p>This procedure remains the most common one in the oral health literature. It was written before the potential outcomes framework reached the problem, so it specifies a procedure without defining the causal effect the procedure estimates.</p>
 <p>The next two slides take the second and third failures in turn.</p>
 <p>[Sources]</p>
@@ -3263,7 +3209,7 @@ The exposure’s effect stays intact. The sugar to caries comparison is now conf
 </div>
 </div>
 <aside class="notes">
-<p><strong>22:00 to 22:45.</strong></p>
+<p><strong>21:20 to 22:05.</strong></p>
 <p>Say clearly that this is not a modelling choice. It is a definitional failure. That distinction is the one people miss.</p>
 <p>[Sources]</p>
 <ul>
@@ -3307,7 +3253,7 @@ Ana smokes as she <b>would have smoked</b> if her income were above the line
 Quantities defined this way are called <strong>cross-world</strong>, because they take one component from each of two futures that cannot both occur.
 </p>
 <aside class="notes">
-<p><strong>22:45 to 23:15.</strong></p>
+<p><strong>22:05 to 22:35.</strong></p>
 <p>This is the deepest of the three failures and the one the rest of the section is built to avoid.</p>
 <p>Two further problems bite just as hard in practice. With several mediators the classical approach needs them placed in a causal order, and we do not know whether smoking leads to sugary drinks or the reverse. And “remove smoking” is not an intervention: taxes, cessation services, and bans do different things to people and to the other pathways.</p>
 <p>[Sources]</p>
@@ -3370,7 +3316,7 @@ What would happen if sugary drink consumption among poorer adults were brought t
 The Baron and Kenny procedure is usually read as though it estimated the middle one.
 </p>
 <aside class="notes">
-<p><strong>23:15 to 24:00.</strong></p>
+<p><strong>22:35 to 23:20.</strong></p>
 <p>The choice between frameworks changes the question, and therefore what the estimate means. The third is the one increasingly recommended when the aim is to find intervention targets.</p>
 <p>[Sources]</p>
 <ul>
@@ -3529,7 +3475,7 @@ A strategy built entirely on behaviour, even one that succeeded completely, woul
 </p>
 <p><span class="chip teaching">Simulated teaching data</span></p>
 <aside class="notes">
-<p><strong>24:00 to 25:10.</strong></p>
+<p><strong>23:20 to 24:30.</strong></p>
 <p>Arms 1 and 2 define the gap. Arms 3 to 5 keep the exposure at “below the line” and shift one pathway at a time, so the last column reads as the share of the disparity each pathway would remove.</p>
 <p>What “shifted” means precisely: in arm 3, each person keeps their low income and everything else about them. Their smoking status is drawn at random from the pattern among people of the same age, health status, and marital status who are above the poverty line. Nobody is assigned to be a non-smoker; the group’s rate moves and individuals fall where chance places them. This is the same substitution used earlier for income, applied to a pathway instead of the exposure, and it is why the causal order of the two pathways need not be known.</p>
 <p>Say twice that these are simulated teaching results, not estimates from the published poverty paper.</p>
@@ -3589,7 +3535,7 @@ A total effect needs no unmeasured confounding of exposure and outcome. Mediatio
 </div>
 </div>
 <aside class="notes">
-<p><strong>25:10 to 25:50.</strong></p>
+<p><strong>24:30 to 25:10.</strong></p>
 <p>The indefensible sentence claims a mechanism, implies a decomposition that does not hold, and assumes the cross-world quantity the whole section was built to avoid.</p>
 <p>Any paper reporting mediated proportions that sum neatly to 100% deserves suspicion.</p>
 <p>[Sources]</p>
@@ -3682,7 +3628,7 @@ High · Moderate · Low · Very low certainty
 <p><b>A quality score is a different exercise.</b> Quality tools ask whether a study was well conducted and usually return a sum. A risk of bias tool asks whether the estimated effect is likely to be a valid estimate of the causal effect, and returns a judgement per domain. Adding items up lets good practice in five domains cancel a fatal flaw in the sixth.</p>
 </div>
 <aside class="notes">
-<p><strong>25:50 to 26:40.</strong></p>
+<p><strong>25:10 to 26:00.</strong></p>
 <p>The poverty study is an observational study of a circumstance, so ROBINS-E is the relevant tool.</p>
 <p>The Newcastle-Ottawa Scale is the quality tool most often met in oral health systematic reviews, and it scores studies rather than asking what could have gone wrong.</p>
 <p>Note on versions: ROBINS-I V2, released in November 2024, has six domains rather than seven. Always cite the version used.</p>
@@ -3742,7 +3688,7 @@ Peer review checks some domains inconsistently and none of them reliably.
 Regression, weighting, standardisation, modified treatment policies, and interventional mediation are all better ways of using the data you have. None of them repairs a confounder you did not measure.
 </p>
 <aside class="notes">
-<p><strong>26:40 to 27:30. This is the closing slide.</strong></p>
+<p><strong>26:00 to 26:50. This is the closing slide.</strong></p>
 <p>This is where the session comes together. Everything taught today improves the analysis. None of it touches the confounding domain.</p>
 <p>The professional version of this point, for a reviewer who asks for “a more advanced causal method”: a flexible estimator improves how measured confounders are modelled and reduces dependence on an arbitrary functional form. No estimator adjusts for a variable that was not collected.</p>
 <p>To close, return to the opening claim. A defensible reading is that halving relative poverty was estimated to avert around 3.8 million cases of untreated caries, that the interval quantifies sampling uncertainty, and that the causal interpretation is limited by unmeasured confounding and by income and disease having been measured at the same visit.</p>

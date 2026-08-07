@@ -114,7 +114,6 @@
 .reveal .scene-read { margin: 12px 0 0; }
 .reveal .nl-read { margin: 52px 0 0; }
 .reveal .strata-read { margin: 18px 0 20px; }
-.reveal .sv-q { margin: 0 0 18px; }
 .reveal .mtp-axis-lab { margin: 2px 0 0; }
 .reveal .cv-arrow { margin: 0 0 16px; }
 .reveal .eyebrow { margin: 0 0 8px; }
@@ -491,7 +490,6 @@ b.tile-num {
 .sw.cross { background: var(--gold); }
 .sw.cond { background: var(--red); }
 .sw.well { background: #7fa8ae; }
-.sw.none { background: #d5ded9; }
 
 .std-mean {
   flex: 1; padding: 11px 18px; border-radius: 10px;
@@ -711,21 +709,6 @@ b.tile-num {
 .cv-box.poor b { color: #7d2c24; }
 .cv-box.rich { background: var(--blue-soft); }
 .cv-box.rich b { color: var(--blue); }
-
-/* ---------- positivity support bar ---------- */
-
-.support-viz { padding: 24px 32px; border-radius: 14px; background: var(--white); border: 1px solid var(--line-soft); }
-.sv-q { margin: 0 0 18px; font-size: 25px; font-weight: 650; }
-.sv-bar { display: flex; height: 58px; border-radius: 8px; overflow: hidden; }
-.sv-have {
-  width: 21.2%; background: var(--teal); color: var(--white);
-  font-size: 23px; font-weight: 700; line-height: 58px; text-align: center;
-}
-.sv-none {
-  width: 78.8%; background: #d5ded9; color: var(--muted);
-  font-size: 23px; font-weight: 700; line-height: 58px; text-align: center;
-}
-.sv-key { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; color: var(--muted); font-size: 20px; }
 
 /* ---------- set vs shift mini axes ---------- */
 

@@ -21,20 +21,20 @@ By the end of the presentation, learners should be able to:
 
 ## Structure
 
-Thirty content slides after the title, at roughly 50 seconds each. The deck runs one idea per slide rather than a few dense slides, because a slide that has to carry three ideas ends up teaching none of them well.
+Twenty-nine content slides after the title, at roughly 55 seconds each. The deck runs one idea per slide rather than a few dense slides, because a slide that has to carry three ideas ends up teaching none of them well.
 
 | Time | Slides | Section | What it does |
 |---|---|---|---|
 | 0:00–3:10 | 2–5 | Setup | The published estimate, the bridge from Session 3, the study with PIR and the two poverty lines, the three obstacles. |
 | 3:10–8:40 | 6–10 | Chance and what a number means | Potential outcomes as probabilities, why the question is asked of populations, three sources of chance, what a confidence interval means, intervals that cross 1.00. |
 | 8:40–15:45 | 11–17 | The fair comparison | The crude confounded comparison, three ways of confounder adjustment, regression with its two limits, weighting step by step, covariate balance, standardisation, the assumptions none of them removes. |
-| 15:45–20:30 | 18–22 | A policy that could be delivered | The intervention a binary exposure implies, positivity failure under a static intervention, static interventions against modified treatment policies, the distribution animation, absolute against relative poverty reduction. |
-| 20:30–25:50 | 23–29 | Pathways | Intervening on pathways, the limits of Baron and Kenny, exposure-induced mediator-outcome confounding, cross-world quantities, three mediation frameworks, the five trial arms with the share of the disparity each closes, reporting without overclaiming. |
-| 25:50–27:30 | 30–31 | Appraisal | Choosing a risk-of-bias tool, then what does not reduce risk of bias. The second of these is the closing slide. |
+| 15:45–19:50 | 18–21 | A policy that could be delivered | The intervention a binary exposure implies, static interventions against modified treatment policies, the distribution animation, absolute against relative poverty reduction. |
+| 19:50–25:10 | 22–28 | Pathways | Intervening on pathways, the limits of Baron and Kenny, exposure-induced mediator-outcome confounding, cross-world quantities, three mediation frameworks, the five trial arms with the share of the disparity each closes, reporting without overclaiming. |
+| 25:10–26:50 | 29–30 | Appraisal | Choosing a risk-of-bias tool, then what does not reduce risk of bias. The second of these is the closing slide. |
 
-Points held in the speaker notes rather than given their own slide: the three reporting scales and the warning that a ratio alone misleads (notes for slide 22), how support varies inside a confidence interval (slide 10), the three adjusted estimates compared, 27.2 crude against 20.7, 20.3, and 19.9, with the doubly robust argument that follows from their scatter (slide 12), the three things a modified treatment policy does not give you (slide 22), what "shifted" means for a mediator and why it is the same substitution used earlier for income (slide 28), the published E-values, and the return to the opening claim with the five-question reflection prompt that closes the session (slide 31).
+Points held in the speaker notes rather than given their own slide: the three reporting scales and the warning that a ratio alone misleads (notes for slide 21), how support varies inside a confidence interval (slide 10), the three adjusted estimates compared, 27.2 crude against 20.7, 20.3, and 19.9, with the doubly robust argument that follows from their scatter (slide 12), the positivity failure made concrete, 41 of 193 adults supporting a PIR of 4 while the model returns 20.9% regardless (slide 19), the three things a modified treatment policy does not give you (slide 21), what "shifted" means for a mediator and why it is the same substitution used earlier for income (slide 27), the published E-values, and the return to the opening claim with the five-question reflection prompt that closes the session (slide 30).
 
-The five trial arms and the share of the disparity each one closes sit in a single table on slide 29, so the design and its results can be explained together. Arms 1 and 2 are named unexposed and exposed rather than by income level, because the exposure in this analysis is poverty.
+The five trial arms and the share of the disparity each one closes sit in a single table on slide 28, so the design and its results can be explained together. Arms 1 and 2 are named unexposed and exposed rather than by income level, because the exposure in this analysis is poverty.
 
 ## Explainer animations
 
@@ -45,7 +45,7 @@ Every staged animation is driven by the space bar through invisible RevealJS fra
 | Dot grids | 6 | entrance | 100 squares fill in for each of Ana's two futures, 45 against 28. |
 | `ci` | 9 | 4 | Five studies, then all twenty, then the interval that misses the truth, then the five that cross 1.00 while the effect is real in every one. |
 | `ipw` | 14 | 4 | The imbalance, the propensity score, the weight, each person scaled to the population they stand in for, then the balanced comparison. |
-| `mtp` | 21 | 3 | The observed income histogram, a 50% cut in absolute poverty, the target moved to the relative line, a 50% cut in relative poverty. Pale ghost bars keep the starting point visible. |
+| `mtp` | 20 | 3 | The observed income histogram, a 50% cut in absolute poverty, the target moved to the relative line, a 50% cut in relative poverty. Pale ghost bars keep the starting point visible. |
 | Count-up | 2 | entrance | 0 to 3.8 million. |
 
 Everything else is built from RevealJS fragments and CSS, including the ROBINS-E domain build, the balance table, and the five-arm table.

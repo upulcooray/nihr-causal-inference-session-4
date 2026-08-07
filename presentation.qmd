@@ -632,37 +632,6 @@ The callout is the consistency problem from the previous slide, made concrete. H
 - Session 4 Activity 3, `activity-3.qmd`, sections "The intervention Activity 2 implied" and "It throws away most of what we know about income".
 :::
 
-## Positivity failure under a static intervention
-
-<p class="lead">Suppose we ask what would happen if everybody had a comfortable income, a PIR of 4. The model returns a prevalence of <b>20.9%</b>, in the same form as any other estimate.</p>
-
-<div class="support-viz" role="img" aria-label="Among 193 adults in the teaching data with a long-term condition and no partner, only 41 have an income above three times the poverty line.">
-<p class="sv-q">Who in the data tells us what a PIR of 4 looks like for a disadvantaged person?</p>
-<div class="sv-bar"><span class="sv-have">41</span><span class="sv-none">152</span></div>
-<div class="sv-key">
-<span><i class="sw ok"></i>adults with a long-term condition, no partner, and income above 3× the line</span>
-<span><i class="sw none"></i>the rest of that group, for whom the model is guessing</span>
-</div>
-</div>
-
-<div class="keynote warn fragment">
-An intervention assigning everyone the same fixed value regardless of where they started is a <b>static</b> intervention. On income, weight, or blood pressure it almost always fails positivity. The model produces a number anyway, and most of that number is the model's shape rather than evidence.
-</div>
-
-<span class="chip teaching">Teaching data</span>
-
-::: {.notes}
-**16:35 to 17:30.**
-
-Forty-one people out of 193. The 20.9% is reported with the same apparent precision as any other estimate, and a reader has no way of telling the difference.
-
-This is the practical face of positivity. Ask the room whether they have ever seen "if everyone had a BMI of 22" in a paper.
-
-[Sources]
-
-- Session 4 Activity 3, `activity-3.qmd`, section "It asks about people the data know nothing about".
-:::
-
 ## Static interventions and modified treatment policies
 
 <div class="two-col policy">
@@ -696,9 +665,11 @@ This is the practical face of positivity. Ask the room whether they have ever se
 </div>
 
 ::: {.notes}
-**17:30 to 18:30.**
+**16:35 to 17:50.**
 
 Reveal the technical term only after the picture has landed.
+
+Make the positivity failure concrete before moving right. Ask the model what would happen if everybody had a PIR of 4 and it returns a prevalence of 20.9%, reported with the same apparent precision as any other estimate. Then look at who in the data supports that question: of the 193 adults with a long-term condition and no partner, only 41 have an income anywhere near three times the poverty line. For the other 152 the model is guessing, and most of the 20.9% is the model's shape rather than evidence. Ask the room whether they have ever seen "if everyone had a BMI of 22" in a paper.
 
 Spell out the recipe if there is time: identify every household below the chosen line; select the stated share of them, and note that which half is unspecified, which is the third source of chance from earlier; raise each selected household to somewhere just above the line; leave everybody else exactly as they are; then run the standardisation machinery on the new income distribution.
 
@@ -706,7 +677,7 @@ A shift rule can be written down, argued about, and costed. "Reduce poverty" sup
 
 [Sources]
 
-- Session 4 Activity 3, `activity-3.qmd`, section "Shifting the exposure rather than setting it".
+- Session 4 Activity 3, `activity-3.qmd`, sections "It asks about people the data know nothing about" and "Shifting the exposure rather than setting it".
 - Díaz I et al. Nonparametric Causal Effects Based on Longitudinal Modified Treatment Policies. JASA. 2023. https://doi.org/10.1080/01621459.2021.1955691
 :::
 
@@ -726,7 +697,7 @@ A shift rule can be written down, argued about, and costed. "Reduce poverty" sup
 <span class="chip teaching">Teaching data</span>
 
 ::: {.notes}
-**18:30 to 19:45.**
+**17:50 to 19:05.**
 
 Space bar advances: the observed distribution with the absolute line, then a 50% reduction aimed at the absolute line, then the relative line, then a 50% reduction aimed at the relative line.
 
@@ -756,7 +727,7 @@ The only thing that changes between the two policies in the code is the number 1
 <span class="chip published">Published</span>
 
 ::: {.notes}
-**19:45 to 20:30.**
+**19:05 to 19:50.**
 
 The comparison is between two policies of different sizes, not between two kinds of poverty of different severity. Comparing harmfulness per household would need the number of households moved held constant, which neither analysis reports.
 
@@ -806,7 +777,7 @@ Three things a modified treatment policy still does not give you, worth saying a
 </div>
 
 ::: {.notes}
-**20:30 to 21:15.**
+**19:50 to 20:35.**
 
 A health department cannot raise wages and a dental service certainly cannot, so the pathway question is the one that gets asked in practice.
 
@@ -834,7 +805,7 @@ The dashed arrow accounts for more of the effect than its position suggests, and
 </div>
 
 ::: {.notes}
-**21:15 to 22:00.**
+**20:35 to 21:20.**
 
 This procedure remains the most common one in the oral health literature. It was written before the potential outcomes framework reached the problem, so it specifies a procedure without defining the causal effect the procedure estimates.
 
@@ -880,7 +851,7 @@ The next two slides take the second and third failures in turn.
 </div>
 
 ::: {.notes}
-**22:00 to 22:45.**
+**21:20 to 22:05.**
 
 Say clearly that this is not a modelling choice. It is a definitional failure. That distinction is the one people miss.
 
@@ -901,7 +872,7 @@ Say clearly that this is not a modelling choice. It is a definitional failure. T
 <p class="takeaway fragment">Quantities defined this way are called <strong>cross-world</strong>, because they take one component from each of two futures that cannot both occur.</p>
 
 ::: {.notes}
-**22:45 to 23:15.**
+**22:05 to 22:35.**
 
 This is the deepest of the three failures and the one the rest of the section is built to avoid.
 
@@ -938,7 +909,7 @@ Two further problems bite just as hard in practice. With several mediators the c
 <p class="takeaway fragment">The Baron and Kenny procedure is usually read as though it estimated the middle one.</p>
 
 ::: {.notes}
-**23:15 to 24:00.**
+**22:35 to 23:20.**
 
 The choice between frameworks changes the question, and therefore what the estimate means. The third is the one increasingly recommended when the aim is to find intervention targets.
 
@@ -969,7 +940,7 @@ The choice between frameworks changes the question, and therefore what the estim
 <span class="chip teaching">Simulated teaching data</span>
 
 ::: {.notes}
-**24:00 to 25:10.**
+**23:20 to 24:30.**
 
 Arms 1 and 2 define the gap. Arms 3 to 5 keep the exposure at "below the line" and shift one pathway at a time, so the last column reads as the share of the disparity each pathway would remove.
 
@@ -1002,7 +973,7 @@ Design from Moreno-Betancur and colleagues, adapted to this example.
 </div>
 
 ::: {.notes}
-**25:10 to 25:50.**
+**24:30 to 25:10.**
 
 The indefensible sentence claims a mechanism, implies a decomposition that does not hold, and assumes the cross-world quantity the whole section was built to avoid.
 
@@ -1033,7 +1004,7 @@ Any paper reporting mediated proportions that sum neatly to 100% deserves suspic
 </div>
 
 ::: {.notes}
-**25:50 to 26:40.**
+**25:10 to 26:00.**
 
 The poverty study is an observational study of a circumstance, so ROBINS-E is the relevant tool.
 
@@ -1058,7 +1029,7 @@ Note on versions: ROBINS-I V2, released in November 2024, has six domains rather
 <p class="takeaway fragment">Regression, weighting, standardisation, modified treatment policies, and interventional mediation are all better ways of using the data you have. None of them repairs a confounder you did not measure.</p>
 
 ::: {.notes}
-**26:40 to 27:30. This is the closing slide.**
+**26:00 to 26:50. This is the closing slide.**
 
 This is where the session comes together. Everything taught today improves the analysis. None of it touches the confounding domain.
 
