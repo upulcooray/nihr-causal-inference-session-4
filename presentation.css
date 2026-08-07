@@ -644,10 +644,10 @@ b.tile-num {
 .dtable tr.ours { background: var(--teal-soft); }
 .dtable tr.ours th { color: var(--teal-dark); }
 
-.dtable.parallel td.bad { background: var(--red-soft); }
-.dtable.parallel td.good { background: var(--teal-soft); }
 .dtable.tools { font-size: 21px; }
 .dtable.arms { font-size: 21px; }
+.dtable.arms td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dtable.arms td.num.close { color: var(--teal-dark); font-weight: 700; font-size: 23px; }
 .dtable.wide { font-size: 22px; }
 
 /* ---------- regression strata ---------- */
@@ -846,53 +846,6 @@ b.tile-num {
 }
 .cw-verdict b { display: block; color: var(--white); font-size: 30px; margin-bottom: 6px; }
 .cw-verdict span { font-size: 22px; color: #b7c6c5; }
-
-/* ---------- mediator distribution shift ---------- */
-
-.mediator-shift { display: flex; align-items: center; gap: 28px; margin-top: 22px; }
-.mediator-group {
-  flex: 1 1 0; min-width: 0; padding: 18px 24px; border-radius: 14px;
-  background: var(--white); border: 1px solid var(--line-soft); border-top: 5px solid var(--teal);
-}
-.people-strip { display: grid; grid-template-columns: repeat(20, 1fr); gap: 6px; margin: 10px 0; }
-.people-strip span { aspect-ratio: 1/1; border-radius: 50%; background: #dde5e3; }
-.people-strip span.on { background: var(--gold); }
-.shift-arrow { color: var(--teal-dark); font-size: 20px; font-weight: 650; text-align: center; width: 140px; }
-.shift-arrow b { display: block; font-size: 36px; }
-
-/* ---------- gap closing bars ---------- */
-
-.gapviz { display: flex; flex-direction: column; gap: 10px; }
-.gv-row { display: grid; grid-template-columns: 270px 1fr 140px; gap: 20px; align-items: center; }
-.gv-lab b { display: block; font-size: 23px; }
-.gv-lab small { font-size: 17px; }
-.gv-bararea { position: relative; height: 46px; background: #f0f4f3; border-radius: 8px; }
-.gv-bar {
-  position: absolute; top: 0; bottom: 0; left: 0; width: 0;
-  border-radius: 8px; background: var(--teal); opacity: 0.75;
-  color: var(--white); font-size: 20px; font-weight: 700; line-height: 46px; text-align: right;
-  padding-right: 15px; box-sizing: border-box; overflow: hidden; white-space: nowrap;
-  transition: width 0.7s cubic-bezier(.4,0,.2,1);
-}
-.gapviz.animated .gv-bar { width: var(--w); }
-.gv-bar.lo { background: var(--red); opacity: 0.8; }
-.gv-bar.best { background: var(--teal); }
-.gv-bar.all { background: var(--teal-dark); }
-.gv-goal {
-  position: absolute; left: 0; top: 0; bottom: 0;
-  color: var(--teal-dark); font-size: 20px; font-weight: 700; line-height: 46px; padding-left: 15px;
-}
-.gv-close { color: var(--ink); font-size: 23px; text-align: right; }
-.gv-close b { font-size: 28px; color: var(--teal-dark); }
-.gv-head { color: var(--muted); font-size: 17px; }
-.gv-head .gv-close { font-size: 17px; }
-.gv-ref { position: absolute; top: -2px; font-size: 16px; font-weight: 700; }
-.gv-ref.hi { left: 0; color: var(--teal-dark); }
-.gv-ref.lo { right: 0; color: var(--red); }
-.gv-row.gv-head .gv-bararea { background: transparent; height: 22px; }
-.gv-row.target .gv-bararea {
-  background: repeating-linear-gradient(45deg, #eef3f2, #eef3f2 5px, #f6f9f8 5px, #f6f9f8 10px);
-}
 
 /* ---------- risk of bias grid ---------- */
 

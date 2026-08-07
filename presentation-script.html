@@ -50,18 +50,6 @@
     });
   }
 
-  function fillPeopleStrips() {
-    all(".people-strip").forEach(function (strip) {
-      if (strip.children.length) return;
-      var isTarget = strip.classList.contains("target-strip");
-      for (var i = 0; i < 20; i += 1) {
-        var person = document.createElement("span");
-        if (isTarget ? i < 4 : i < 9) person.classList.add("on");
-        strip.appendChild(person);
-      }
-    });
-  }
-
   /* --------------------------------------------------- scene · intervals  */
 
   function buildCiScene() {
@@ -377,13 +365,6 @@
     }, 160);
   }
 
-  function growBars(slide) {
-    var viz = el(slide, "#gapviz");
-    if (!viz) return;
-    viz.classList.remove("animated");
-    window.setTimeout(function () { viz.classList.add("animated"); }, 220);
-  }
-
   /* Set every scene on this slide from the cues currently visible. */
   function syncScenes(slide) {
     var seen = {};
@@ -403,7 +384,6 @@
     if (!slide) return;
     countUp(slide);
     revealDots(slide);
-    growBars(slide);
     syncScenes(slide);
   }
 
@@ -421,7 +401,6 @@
     flagChipSlides();
     fillDotGrids();
     fillCrowd();
-    fillPeopleStrips();
     buildCiScene();
     buildIpwScene();
     buildMtpScene();

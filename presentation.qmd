@@ -976,77 +976,20 @@ The choice between frameworks changes the question, and therefore what the estim
 - Moreno-Betancur M et al. Mediation Effects That Emulate a Target Randomised Trial. Statistical Methods in Medical Research. 2021. https://doi.org/10.1177/0962280221998409
 :::
 
-## Shifting a mediator distribution
-
-<div class="table-wrap">
-<table class="dtable parallel">
-<thead><tr><th scope="col"></th><th scope="col">The question that cannot be answered</th><th scope="col">The question that can</th></tr></thead>
-<tbody>
-<tr><th scope="row">The exposure<br><small>earlier in this talk</small></th><td class="bad">Set everyone's income to 4.</td><td class="good">Shift the income distribution by lifting households over the line.</td></tr>
-<tr class="fragment"><th scope="row">The pathway<br><small>now</small></th><td class="bad">Set everyone's smoking to zero.</td><td class="good">Shift the smoking distribution among poorer adults to match better-off adults.</td></tr>
-</tbody>
-</table>
-</div>
-
-<div class="mediator-shift" id="mediator-shift" role="img" aria-label="The smoking distribution among poorer adults is shifted to match the distribution among adults with higher incomes, without assigning any individual a smoking value.">
-<div class="mediator-group"><span class="eyebrow">Poorer adults</span><div class="people-strip source-strip"></div><small>observed pattern</small></div>
-<div class="shift-arrow">shift the<br>distribution <b>→</b></div>
-<div class="mediator-group fragment"><span class="eyebrow">Adults with higher incomes</span><div class="people-strip target-strip"></div><small>the target pattern</small></div>
-</div>
-
-<p class="takeaway fragment">Nobody is assigned to be a non-smoker. The group's rate moves, and individuals fall where chance places them.</p>
-
-::: {.notes}
-**24:45 to 25:25.**
-
-Replacing an impossible assignment with a plausible shift makes the question answerable and the answer usable. It is the central idea of the session, and it appears in two places.
-
-This is also why the causal order of the two pathways need not be known. Each is shifted on its own terms.
-
-[Sources]
-
-- Session 4 Activity 4, `activity-4.qmd`, section "Shifting the distribution of a mediator".
-:::
-
 ## The five arms of the target trial
 
 <div class="table-wrap">
 <table class="dtable arms">
-<caption>Five arms, all drawn from the same population</caption>
-<thead><tr><th scope="col">Arm</th><th scope="col">Income</th><th scope="col">Smoking</th><th scope="col">Sugary drinks</th></tr></thead>
+<caption>Five arms, all drawn from the same population. The gap to be closed is 45.1% against 25.4%, or 19.7 per 100.</caption>
+<thead><tr><th scope="col">Arm</th><th scope="col">Income</th><th scope="col">Smoking</th><th scope="col">Sugary drinks</th><th scope="col">Caries</th><th scope="col">Gap closed</th></tr></thead>
 <tbody>
-<tr class="ref-hi"><th scope="row">1 · The comparison</th><td class="hi">above the line</td><td class="hi">as it is <small>above the line</small></td><td class="hi">as it is <small>above the line</small></td></tr>
-<tr class="ref-lo"><th scope="row">2 · As things are</th><td class="lo">below the line</td><td class="lo">as it is <small>below the line</small></td><td class="lo">as it is <small>below the line</small></td></tr>
-<tr class="fragment"><th scope="row">3 · Shift smoking</th><td class="lo">below the line</td><td class="hi">shifted <small>above the line</small></td><td class="lo">as it is <small>below the line</small></td></tr>
-<tr class="fragment"><th scope="row">4 · Shift sugary drinks</th><td class="lo">below the line</td><td class="lo">as it is <small>below the line</small></td><td class="hi">shifted <small>above the line</small></td></tr>
-<tr class="fragment"><th scope="row">5 · Shift both</th><td class="lo">below the line</td><td class="hi">shifted <small>above the line</small></td><td class="hi">shifted <small>above the line</small></td></tr>
+<tr class="ref-hi"><th scope="row">1 · Unexposed</th><td class="hi">above the line</td><td class="hi">as it is <small>above the line</small></td><td class="hi">as it is <small>above the line</small></td><td class="num">25.4%</td><td class="num">target</td></tr>
+<tr class="ref-lo"><th scope="row">2 · Exposed</th><td class="lo">below the line</td><td class="lo">as it is <small>below the line</small></td><td class="lo">as it is <small>below the line</small></td><td class="num">45.1%</td><td class="num">reference</td></tr>
+<tr class="fragment"><th scope="row">3 · Shift smoking</th><td class="lo">below the line</td><td class="hi">shifted <small>above the line</small></td><td class="lo">as it is <small>below the line</small></td><td class="num">41.7%</td><td class="num close">17%</td></tr>
+<tr class="fragment"><th scope="row">4 · Shift sugary drinks</th><td class="lo">below the line</td><td class="lo">as it is <small>below the line</small></td><td class="hi">shifted <small>above the line</small></td><td class="num">37.6%</td><td class="num close">38%</td></tr>
+<tr class="fragment"><th scope="row">5 · Shift both</th><td class="lo">below the line</td><td class="hi">shifted <small>above the line</small></td><td class="hi">shifted <small>above the line</small></td><td class="num">34.4%</td><td class="num close">54%</td></tr>
 </tbody>
 </table>
-</div>
-
-<p class="takeaway fragment">Arms 1 and 2 define the gap. Arms 3 to 5 estimate how much of it each pathway closes.</p>
-
-::: {.notes}
-**25:25 to 26:05.**
-
-What "shifted" means precisely: in arm 3, each person keeps their low income and everything else about them. Their smoking status is drawn at random from the pattern among people of the same age, health status, and marital status who are above the poverty line.
-
-Design from Moreno-Betancur and colleagues, adapted to this example.
-
-[Sources]
-
-- Session 4 Activity 4, `activity-4.qmd`, section "The trial being described".
-:::
-
-## Share of the disparity closed by each pathway
-
-<div class="gapviz" id="gapviz">
-<div class="gv-row gv-head"><span class="gv-lab"></span><span class="gv-bararea"><span class="gv-ref hi">25.4%</span><span class="gv-ref lo">45.1%</span></span><span class="gv-close">Gap closed</span></div>
-<div class="gv-row baseline"><span class="gv-lab"><b>As things are</b><small>arm 2</small></span><span class="gv-bararea"><span class="gv-bar lo" style="--w:100%">45.1%</span></span><span class="gv-close">—</span></div>
-<div class="gv-row"><span class="gv-lab"><b>Shift smoking</b><small>arm 3</small></span><span class="gv-bararea"><span class="gv-bar" style="--w:83%">41.7%</span></span><span class="gv-close"><b>17%</b></span></div>
-<div class="gv-row"><span class="gv-lab"><b>Shift sugary drinks</b><small>arm 4</small></span><span class="gv-bararea"><span class="gv-bar best" style="--w:62%">37.6%</span></span><span class="gv-close"><b>38%</b></span></div>
-<div class="gv-row"><span class="gv-lab"><b>Shift both</b><small>arm 5</small></span><span class="gv-bararea"><span class="gv-bar all" style="--w:46%">34.4%</span></span><span class="gv-close"><b>54%</b></span></div>
-<div class="gv-row target"><span class="gv-lab"><b>If income were higher</b><small>arm 1</small></span><span class="gv-bararea"><span class="gv-goal">25.4%</span></span><span class="gv-close"><b>100%</b></span></div>
 </div>
 
 <p class="takeaway fragment">A strategy built entirely on behaviour, even one that succeeded completely, would leave <strong>46%</strong> of the disparity in place. That is an argument for treating income itself as a target.</p>
@@ -1054,7 +997,11 @@ Design from Moreno-Betancur and colleagues, adapted to this example.
 <span class="chip teaching">Simulated teaching data</span>
 
 ::: {.notes}
-**26:05 to 26:50.**
+**24:45 to 25:55.**
+
+Arms 1 and 2 define the gap. Arms 3 to 5 keep the exposure at "below the line" and shift one pathway at a time, so the last column reads as the share of the disparity each pathway would remove.
+
+What "shifted" means precisely: in arm 3, each person keeps their low income and everything else about them. Their smoking status is drawn at random from the pattern among people of the same age, health status, and marital status who are above the poverty line. Nobody is assigned to be a non-smoker; the group's rate moves and individuals fall where chance places them. This is the same substitution used earlier for income, applied to a pathway instead of the exposure, and it is why the causal order of the two pathways need not be known.
 
 Say twice that these are simulated teaching results, not estimates from the published poverty paper.
 
@@ -1062,9 +1009,11 @@ Smoking is the pathway most often assumed to dominate in this literature. Here i
 
 Whatever produces the remaining 46% is not in these data. It might be chronic stress, housing quality, working conditions, or the timing of childhood disadvantage. It might also be confounding that was never controlled, and this analysis cannot separate the two.
 
+Design from Moreno-Betancur and colleagues, adapted to this example.
+
 [Sources]
 
-- Session 4 Activity 4, `activity-4.qmd`, section "Estimates from the teaching data".
+- Session 4 Activity 4, `activity-4.qmd`, sections "The trial being described" and "Estimates from the teaching data".
 :::
 
 ## Reporting interventional effects without overclaiming
@@ -1081,7 +1030,7 @@ Whatever produces the remaining 46% is not in these data. It might be chronic st
 </div>
 
 ::: {.notes}
-**26:50 to 27:30.**
+**25:55 to 26:35.**
 
 The indefensible sentence claims a mechanism, implies a decomposition that does not hold, and assumes the cross-world quantity the whole section was built to avoid.
 
@@ -1112,7 +1061,7 @@ Any paper reporting mediated proportions that sum neatly to 100% deserves suspic
 </div>
 
 ::: {.notes}
-**27:30 to 28:10.**
+**26:35 to 27:15.**
 
 The poverty study is an observational study of a circumstance, so ROBINS-E is the relevant tool.
 
@@ -1142,7 +1091,7 @@ The study measured income and oral health <b>at the same visit</b>. Untreated ca
 <p class="takeaway fragment">Bias is the distance between what a study obtained and what it was aiming at, so the target has to be written down first.</p>
 
 ::: {.notes}
-**28:10 to 28:55.**
+**27:15 to 28:00.**
 
 Target trial emulation, from Session 3, appearing as the first step of a risk of bias tool. A study cannot be called biased until what it was trying to estimate has been stated.
 
@@ -1169,7 +1118,7 @@ Target trial emulation, from Session 3, appearing as the first step of a risk of
 <span class="chip published">Worked assessment</span>
 
 ::: {.notes}
-**28:55 to 29:50.**
+**28:00 to 28:55.**
 
 Three domains at low risk and four at some concerns gives an overall judgement of some concerns, not "mostly fine". The rule is the worst domain, never the average, because averaging would let careful work in five domains disguise a flaw in the sixth.
 
@@ -1197,7 +1146,7 @@ Rating a study changes none of its numbers. It guides how much weight the estima
 <p class="takeaway fragment">Regression, weighting, standardisation, modified treatment policies, and interventional mediation are all better ways of using the data you have. None of them repairs a confounder you did not measure.</p>
 
 ::: {.notes}
-**29:50 to 30:30.**
+**28:55 to 29:35.**
 
 This is where the session comes together. Everything taught today improves the analysis. None of it touches domain 1.
 
@@ -1223,7 +1172,7 @@ The professional version of this point, for a reviewer who asks for "a more adva
 <p class="reflection fragment">Which of these five is weakest in one of your own analyses?</p>
 
 ::: {.notes}
-**30:30 to 31:30.**
+**29:35 to 30:35.**
 
 Return to the opening claim. A defensible reading is that halving relative poverty was estimated to avert around 3.8 million cases of untreated caries, that the interval quantifies sampling uncertainty, and that the causal interpretation is limited by unmeasured confounding and by income and disease having been measured at the same visit.
 
